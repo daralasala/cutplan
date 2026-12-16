@@ -178,17 +178,28 @@ background:var(--accent-soft);border:1px dashed var(--accent);border-radius:12px
             <button data-ks="U" id="t-kit-su">یو (U)</button>
           </div>
         </div>
-        <div id="kitWallsBox"></div>
         <div class="row2">
-          <div class="field"><label id="t-kit-gap">فاصله‌ی زیر دیواری (mm)</label><input type="number" id="kitGap" value="600"></div>
-          <div class="field" id="kitCornerField"><label id="t-kit-corner">کسر گوشه (mm)</label><input type="number" id="kitCorner" value="0"></div>
+          <div class="field"><label id="t-kit-totalh">ارتفاع کل دیوار (mm)</label><input type="number" id="kitTotalH" value="2700"></div>
+          <div class="field"><label id="t-kit-gap">فاصله‌ی زیر دیواری (mm)</label><input type="number" id="kitGap" value="650"></div>
         </div>
+        <div class="field" id="kitCornerField"><label id="t-kit-corner">کسر گوشه (mm)</label><input type="number" id="kitCorner" value="0"></div>
         <div class="hint" id="t-kit-cornerhint" style="margin-top:-4px">در گوشه، عمق کابینت زمینی از دیوار روبه‌رو کم می‌شود، به‌علاوه‌ی این عدد</div>
+
+        <div class="field">
+          <label id="t-kit-body">بدنه‌ها</label>
+          <div class="seg" id="kitBodySeg">
+            <button data-kb="shared" class="on" id="t-kit-bshared">مشترک (یک تیکه)</button>
+            <button data-kb="separate" id="t-kit-bsep">جدا (هر یونیت بدنه‌ی خودش)</button>
+          </div>
+          <div class="hint" id="t-kit-bodyhint">مشترک: دو بدنه‌ی کناری و بین هر دو قسمت یک بدنه‌ی ۱۸</div>
+        </div>
+
+        <div id="kitWallsBox"></div>
 
         <div style="border:1px solid var(--line);border-radius:10px;padding:11px;margin:9px 0;background:var(--paper)">
           <label class="tvchk" style="font-weight:600;color:var(--accent)"><input type="checkbox" id="kitBaseOn" checked> <span id="t-kit-base">کابینت زمینی</span></label>
           <div class="row2">
-            <div class="field"><label id="t-kit-baseh">ارتفاع بدنه</label><input type="number" id="kitBaseH" value="720"></div>
+            <div class="field"><label id="t-kit-baseh">ارتفاع کل با صفحه</label><input type="number" id="kitBaseH" value="920"></div>
             <div class="field"><label id="t-kit-based">عمق</label><input type="number" id="kitBaseD" value="600"></div>
           </div>
           <div class="row2">
@@ -196,39 +207,41 @@ background:var(--accent-soft);border:1px dashed var(--accent);border-radius:12px
             <div class="field"><label id="t-kit-dwcut">کسر عمق کشو</label><input type="number" id="kitDwCut" value="100"></div>
           </div>
           <div class="row2">
-            <div class="field"><label id="t-kit-baseshelf">طبقه در هر یونیت</label><input type="number" id="kitBaseShelf" value="1" min="0" max="6"></div>
-            <div class="field"><label id="t-kit-basedoors">درب در هر یونیت</label><input type="number" id="kitBaseDoors" value="1" min="0" max="4"></div>
+            <div class="field"><label id="t-kit-baseshelf">طبقه (پیش‌فرض)</label><input type="number" id="kitBaseShelf" value="1" min="0" max="6"></div>
+            <div class="field"><label id="t-kit-basedoors">درب (پیش‌فرض)</label><input type="number" id="kitBaseDoors" value="1" min="0" max="4"></div>
           </div>
-          <div class="hint" id="t-kit-basehint">بالای یونیت زمینی دو کلاف ۱۰۰ می‌خورد، نه سقف کامل • پاتی (کیک‌پلیت) به ارتفاع پایه</div>
+          <div class="hint" id="kitBaseInfo"></div>
+        </div>
+
+        <div style="border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:9px;background:var(--paper)">
+          <label class="tvchk" style="font-weight:600;color:var(--accent)"><input type="checkbox" id="kitTallOn"> <span id="t-kit-tall">ستون قدبلند (یخچال / فر / آذوقه)</span></label>
+          <div class="row2">
+            <div class="field"><label id="t-kit-tallh">ارتفاع کل ستون</label><input type="number" id="kitTallH" placeholder="خودکار"></div>
+            <div class="field"><label id="t-kit-talld">عمق</label><input type="number" id="kitTallD" value="600"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label id="t-kit-tallw">عرض هر ستون</label><input type="number" id="kitTallW" value="600"></div>
+            <div class="field"><label id="t-kit-tallside">سمت ستون</label>
+              <select id="kitTallSide">
+                <option value="end" id="t-kit-tside-r">راست</option>
+                <option value="start" id="t-kit-tside-l">چپ</option>
+              </select>
+            </div>
+          </div>
+          <div class="hint" id="t-kit-tallhint">عرض ستون‌ها از دیوار روبه‌رو کم می‌شود • خالی بگذاری تا سقف می‌رود</div>
         </div>
 
         <div style="border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:9px;background:var(--paper)">
           <label class="tvchk" style="font-weight:600;color:var(--accent)"><input type="checkbox" id="kitWallOn" checked> <span id="t-kit-wall">کابینت دیواری</span></label>
           <div class="row2">
-            <div class="field"><label id="t-kit-wallh">ارتفاع</label><input type="number" id="kitWallH" value="720"></div>
+            <div class="field"><label id="t-kit-wallh">ارتفاع</label><input type="number" id="kitWallH" placeholder="خودکار"></div>
             <div class="field"><label id="t-kit-walld">عمق</label><input type="number" id="kitWallD" value="320"></div>
           </div>
           <div class="row2">
-            <div class="field"><label id="t-kit-wallshelf">طبقه در هر یونیت</label><input type="number" id="kitWallShelf" value="1" min="0" max="6"></div>
-            <div class="field"><label id="t-kit-walldoors">درب در هر یونیت</label><input type="number" id="kitWallDoors" value="1" min="0" max="4"></div>
+            <div class="field"><label id="t-kit-wallshelf">طبقه (پیش‌فرض)</label><input type="number" id="kitWallShelf" value="1" min="0" max="6"></div>
+            <div class="field"><label id="t-kit-walldoors">درب (پیش‌فرض)</label><input type="number" id="kitWallDoors" value="1" min="0" max="4"></div>
           </div>
-        </div>
-
-        <div style="border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:9px;background:var(--paper)">
-          <label class="tvchk" style="font-weight:600;color:var(--accent)"><input type="checkbox" id="kitTallOn"> <span id="t-kit-tall">ستون قدبلند (فر / یخچال / آذوقه)</span></label>
-          <div class="row2">
-            <div class="field"><label id="t-kit-tallh">ارتفاع</label><input type="number" id="kitTallH" value="2200"></div>
-            <div class="field"><label id="t-kit-talld">عمق</label><input type="number" id="kitTallD" value="600"></div>
-          </div>
-          <div class="row2">
-            <div class="field"><label id="t-kit-tallw">عرض هر ستون</label><input type="number" id="kitTallW" value="600"></div>
-            <div class="field"><label id="t-kit-talln">تعداد ستون</label><input type="number" id="kitTallN" value="1" min="1" max="6"></div>
-          </div>
-          <div class="row2">
-            <div class="field"><label id="t-kit-tallshelf">طبقه در هر ستون</label><input type="number" id="kitTallShelf" value="4" min="0" max="10"></div>
-            <div class="field"><label id="t-kit-talldoors">درب در هر ستون</label><input type="number" id="kitTallDoors" value="2" min="0" max="4"></div>
-          </div>
-          <div class="hint" id="t-kit-tallhint">عرض ستون‌ها از دیوار روبه‌رو کم می‌شود</div>
+          <div class="hint" id="kitWallInfo"></div>
         </div>
 
         <div style="border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:9px;background:var(--paper)">
@@ -245,7 +258,7 @@ background:var(--accent-soft);border:1px dashed var(--accent);border-radius:12px
             <button data-kd="simple" class="on" id="t-kit-dsimple">ساده (همه یکسان)</button>
             <button data-kd="perunit" id="t-kit-dper">هر یونیت جدا</button>
           </div>
-          <div class="hint" id="t-kit-designhint">در حالت «هر یونیت جدا» عرض و محتوای هر یونیت را خودت می‌زنی</div>
+          <div class="hint" id="t-kit-designhint">در حالت «هر یونیت جدا» عرض هر یونیت و تقسیم‌های داخلش را خودت می‌زنی</div>
         </div>
         <div id="kitDesigner"></div>
         <div class="hint" id="kitSum"></div>
@@ -338,13 +351,33 @@ background:var(--accent-soft);border:1px dashed var(--accent);border-radius:12px
         </div>
       </div>
 
+      <div id="cornerOwnerBox" style="display:none">
+        <div class="field">
+          <label id="t-cornerowner">گوشه: کدام کمد سرتاسری باشد؟</label>
+          <select id="cornerOwner">
+            <option value="side" id="t-co-side">دیوار کناری (روبه‌رو کوتاه می‌شود)</option>
+            <option value="front" id="t-co-front">دیوار روبه‌رو دیوار تا دیوار (کناری کوتاه می‌شود)</option>
+          </select>
+          <div class="hint" id="t-cornerownerhint">دیوار تا دیوار: عمق + فیلر از دیوارهای کناری کم می‌شود</div>
+        </div>
+      </div>
+
       <div id="wallsBox"></div>
 
       <div id="cornerBox" style="display:none">
+        <div class="field">
+          <label id="t-fillerseen">۱۸ فیلر کناری</label>
+          <select id="fillerSeen">
+            <option value="hidden" id="t-fs-hidden">پنهان — فیلر جلوی ۱۸ بدنه می‌آید (۶۸)</option>
+            <option value="seen" id="t-fs-seen">دیده شود — ۱۸ بدنه پیدا می‌ماند (۵۰)</option>
+          </select>
+          <div class="hint" id="fsHint"></div>
+        </div>
         <div class="row2">
           <div class="field">
-            <label id="t-cornerfiller">فیلر گوشه (mm)</label>
+            <label id="t-cornerfiller">فاصله‌ی گوشه (mm)</label>
             <input type="number" id="cornerFiller" value="50">
+            <div class="hint" id="cfHint"></div>
           </div>
           <div class="field">
             <label id="t-cornermin">عرض کمد زاویه (mm)</label>
@@ -356,10 +389,21 @@ background:var(--accent-soft);border:1px dashed var(--accent);border-radius:12px
           <input type="number" id="cornerMidFiller" value="50">
           <div class="hint" id="t-cornermidhint">بعد از عمقی که در گوشه می‌میرد، برای باز شدن درب‌ها</div>
         </div>
+        <div class="row2">
+          <div class="field">
+            <label id="t-frontfiller">پاتی کمد روبه‌رو (mm)</label>
+            <input type="number" id="frontFillerW" value="150" min="0">
+          </div>
+          <div class="field">
+            <label id="t-cornerdoorcut">کسر جاگذاری روبه‌رو (mm)</label>
+            <input type="number" id="cornerDoorCut" value="50" min="0">
+          </div>
+        </div>
+        <div class="hint" id="t-frontfillerhint">فقط در حالت «دیوار روبه‌رو دیوار تا دیوار» • ۰ یعنی ندارد</div>
       </div>
 
       <div class="field" id="wallClearField">
-        <label id="t-wallclear">کسر پاتی کناری (mm) — ۰ یعنی بدون کسر</label>
+        <label id="t-wallclear">کسر فاصله (mm) — ۰ یعنی بدون کسر</label>
         <input type="number" id="wallClear" value="100" min="0">
       </div>
 
@@ -429,6 +473,14 @@ background:var(--accent-soft);border:1px dashed var(--accent);border-radius:12px
           <input type="number" id="cornice" value="100">
         </div>
       </div>
+      <div class="field" id="corniceModeBox">
+        <label id="t-cornicemode">۱۸ سقف</label>
+        <select id="corniceMode">
+          <option value="above" id="t-cm-above">دیده می‌شود — تاج روی ۱۸ می‌نشیند</option>
+          <option value="front" id="t-cm-front">پنهان — تاج جلوی ۱۸ می‌آید</option>
+        </select>
+        <div class="hint" id="cmHint"></div>
+      </div>
 
       <div class="field" id="pattyHField">
         <label id="t-pattyh">پاتی پایین — ارتفاع (mm)</label>
@@ -466,12 +518,12 @@ background:var(--accent-soft);border:1px dashed var(--accent);border-radius:12px
       </div>
 
       <div class="field" id="floorField">
-        <label id="t-floormode">کف نسبت به پاتی</label>
+        <label id="t-floormode">۱۸ پاتی پایین</label>
         <div class="seg" id="floorSeg">
-          <button data-fl="on" class="on" id="t-floor-on">روی پاتی (۱۸ دیده می‌شود)</button>
-          <button data-fl="front" id="t-floor-fr">روبه‌رو (۱۸ پنهان)</button>
+          <button data-fl="on" class="on" id="t-floor-on">دیده می‌شود — کف روی پاتی</button>
+          <button data-fl="front" id="t-floor-fr">پنهان — پاتی جلوی کف</button>
         </div>
-        <div class="hint" id="t-floorhint">اگر پاتی روبه‌رو و عمق ۶۰۰ باشد، عمق کف ۱۸ کم می‌شود</div>
+        <div class="hint" id="t-floorhint">پنهان: ۱۸ از عمق کف کم می‌شود • در هر سه محل پاتی کار می‌کند</div>
       </div>
 
       <div id="drawerBlock">
@@ -556,12 +608,12 @@ const I18N={
   unithint:"خودکار بر اساس بازه ۸۰۰ تا ۱۰۰۰",sheet:"ورق MDF",bodydepth:"عمق بدنه (mm)",bodyth:"بدنه‌ی یونیت",bodyth_s:"سینگل (۱۸)",bodyth_d:"دوبل (۳۶)",bodythhint:"دوبل: عرض صافی هر یونیت ۳۶ از هر طرف کم می‌شود",bodydepthhint:"۵۸۲ (با فیلر، کل ۶۰۰) • ۶۰۰ (بدون فیلر) • ۳۰۰ (کمد کفش)",
   fillery:"با فیلر (۵۸۲)",fillern:"بدون فیلر (۶۰۰)",fillerhint:"با فیلر: بدنه ۵۸۲ + فیلر ۱۸ = عمق ۶۰۰",
   shelves:"طبقه در هر یونیت",doors:"درب در هر یونیت",rail:"آویز لباس",
-  raily:"دارد",railn:"ندارد",cornice:"تاج بالا (mm)",skirt:"اکارتینگ پایین (mm)",
+  raily:"دارد",railn:"ندارد",cornicemode:"۱۸ سقف",cm_above:"دیده می‌شود — تاج روی ۱۸ می‌نشیند",cm_front:"پنهان — تاج جلوی ۱۸ می‌آید",cornice:"تاج بالا (mm)",skirt:"اکارتینگ پایین (mm)",
   calc:"محاسبه",empty:"ابعاد را وارد کن و «محاسبه» را بزن",auto:"خودکار",
   c_units:"یونیت",c_uw:"عرض هر یونیت",c_bh:"ارتفاع بدنه",c_sheets:"ورق لازم",c_waste:"پرت",
   part:"قطعه",len:"طول",wid:"عرض",qty:"تعداد",grain:"رگه",unit:"یونیت",mat:"جنس",
   p_body:"بدنه",p_ceil:"سقف",p_floor:"کف",p_shelf:"طبقه",p_back:"فیبر پشت",
-  p_filler:"فیلر",p_cornice:"تاج",p_cornice_side:"تاج کناری",p_patty:"پاتی (اسکارتینگ)",p_rail:"چوب آویز",p_door:"درب",
+  p_filler:"فیلر",p_cornice:"تاج",p_cornice_side:"تاج برگشت (عمق)",p_patty:"پاتی (اسکارتینگ)",p_cornice_f:"تاج کمد روبه‌رو",p_cornice_s:"تاج کمد کناری",p_patty_f:"اسکارتینگ کمد روبه‌رو",p_patty_s:"اسکارتینگ کمد کناری",p_rail:"چوب آویز",p_door:"درب",
   grain_v:"طولی",grain_h:"عرضی",mdf:"ام‌دی‌اف ۱۸",fiber:"فیبر ۴",door_mat:"درب (رنگ جدا)",
   mdf_double:"ام‌دی‌اف دوبل ۳۶",mdf_pvc:"ام‌دی‌اف + PVC",
   p_dw:"دیوار دوبل کشو",p_side:"دیوار کناری",p_toppanel:"صفحه بالا",p_topin:"سقف توکار",p_boxtop:"سقف باکس کشو",p_head:"سرکشو",p_fb:"جلو/عقب کشو",
@@ -574,13 +626,13 @@ const I18N={
   designhint:"در حالت «هر یونیت جدا» محتوای داخل هر یونیت را از پایین به بالا می‌چینی",
   sum_width:"جمع عرض یونیت‌ها",from_bottom:"از پایین به بالا",add_seg:"افزودن بخش",count:"تعداد",
   seg_shelf:"رف",seg_drawer:"کشو",seg_raillong:"آویز بلند",seg_railhalf:"آویز نصف",seg_shoe:"جاکفشی",
-  side_filler:"فیلر کناری",filler_none:"ندارد",filler_left:"چپ",filler_right:"راست",
+  side_filler:"فیلر کناری",filler_none:"ندارد",filler_left:"چپ",filler_right:"راست",filler_both:"هر دو طرف",
   door_design:"دیزاین درب",door_plain:"ساده",door_glass:"شیشه‌دار + فریم",door_frame:"فریم‌دار + چوب",door_mirror:"آینه",
   p_sidefiller:"فیلر کناری",mirror_mat:"آینه",glass_mat:"شیشه + فریم",
   ceilth:"ضخامت سقف (mm)",pattyh:"پاتی پایین — ارتفاع (mm)",pattymode:"محل پاتی",
-  pattyhhint:"۰ یعنی بدون پاتی",tape_legend:"خط زیر عدد = آن لبه نوار PVC می‌خورد (یک خط: یک طرف • دو خط: دو طرف)",tape_total:"جمع نوار",p_skirt:"اسکرتینگ",p_tvpanel:"صفحه ام‌دی‌اف (بک‌گراند)",tv_part:"قسمت",tv_secw:"عرض قسمت",tv_low:"کابینت پایین",tv_lowh:"ارتفاع پایین",tv_up:"کمد بالا",tv_uph:"ارتفاع بالا",tv_count:"تعداد",tv_none:"ندارد",tv_door:"درب",tv_drawer:"کشو",tv_open:"طبقه باز",tv_top:"سقف بگذار",tv_pattylr:"پاتی چپ و راست",tv_hint:"ارتفاع هر بلوک را داخل خود قسمت می‌زنی",tv_pattyh:"ارتفاع پاتی کناری (mm)",tvk_mirror:"آینه",tv_join:"مرز با قسمت بعدی",tvj_separate:"دیوار جدا (ستونی)",tvj_shared:"دیوار مشترک",tvj_gap:"فاصله با پاتی روبه‌رو",tv_gapw:"عرض فاصله",tv_okh:"ارتفاع پر شد",inset:"توکار",overlay:"روکار",doors_per_l:"تعداد درب هر یونیت",tv_single:"سینگل ۱۸",tv_double:"دوبل ۳۶",tv_perunit:"تقسیم داخل هر یونیت",tv_addseg:"تقسیم",tv_tvtype:"تلویزیون",tv_pattyr:"پاتی راست",tv_pattyl:"پاتی چپ",tv_type:"نوع قسمت",tv_sech:"ارتفاع قسمت",tv_hasdrawer:"کشو دارد",tv_dcount:"تعداد کشو",tv_shelves:"رف",tv_rail:"آویز",tv_dcols:"کشو کنار هم",tv_mount:"سرکشو",solo_dh_each:"یا ارتفاع هر کشو را جدا بزن (از بالا)",solo_dh_row:"کشو",solo_col:"ستون",solo_wsum:"جمع عرض ستون‌ها",pattyh_short:"پاتی",solo_colhint:"ارتفاع • تعداد کشو",solo_col_each:"هر ستون: ارتفاع، تعداد کشو، و ارتفاع تک‌تک کشوها (از راست)",tv_auto:"خودکار",tv_autohint:"کادر ارتفاع را خالی بگذار تا بقیه‌ی دیوار را بگیرد",p_mirror:"آینه",p_gapfiller:"پاتی روبه‌رو (فاصله)",tvk_patty:"پاتی / اسکرتینگ",tvk_door:"کمد درب‌دار",tvk_drawer:"کشو",tvk_open:"طبقه باز",tvk_panel:"صفحه ام‌دی‌اف (بک‌گراند)",tvk_desk:"صفحه میز",tvk_empty:"فضای خالی",tvk_cornice:"تاج",tvk_ceil:"سقف / کف افقی",tv_secd:"عمق قسمت",tv_shared:"دیوار مشترک با قسمت بعدی",tv_blocks:"بلوک‌ها (از پایین به بالا)",tv_addblock:"بلوک",tv_h:"ارتفاع",p_desk:"صفحه میز",tv_pattyside:"پاتی کناری",tv_right:"راست",tv_left_s:"چپ",tv_both:"هر دو طرف",tv_base:"پایه",tv_skirting:"اسکرتینگ",tv_lown:"تعداد پایین",tv_upn:"تعداد بالا",tv_ok:"جمع عرض‌ها درست است",tv_left:"باقی‌مانده",tv_over:"بیشتر از دیوار",g_body:"کمد / بدنه",g_drawer:"کشو",g_door:"درب",g_other:"متفرقه",tape_click:"روی هر عدد بزن تا نوارش عوض شود: بدون خط ← یک خط ← دو خط",qty_click:"تعداد را می‌توانی دستی عوض کنی",sets:"تعداد دست",sets_hint:"همه‌ی تعدادها ضرب در این عدد می‌شود",print_hint:"مرورگر اجازه‌ی چاپ نداد. اپ را در یک تب جدا باز کن، یا از منوی مرورگر Print → Save as PDF بگیر.",pattyio:"بین بدنه — خارج",pattyin:"بین بدنه — ساده",pattyfr:"روبه‌رو",project:"نوع پروژه",proj_title:"پروژه‌ها",proj_name:"اسم مشتری…",proj_save:"ذخیره",proj_open:"باز کردن",proj_copy:"کپی",proj_export:"فایل",proj_del:"حذف",proj_import:"↥ ورودی فایل",proj_empty:"هنوز پروژه‌ای ذخیره نشده",proj_over:"پروژه‌ای با این اسم هست. جایگزین شود؟",proj_delq:"این پروژه پاک شود؟",proj_noname:"اول یک اسم بنویس",proj_loaded:"باز شد",pjw:"کمد",pjd:"کشو (مستقل)",pjk:"آشپزخانه",kit_w:"عرض دیوار (mm)",kit_shape:"شکل آشپزخانه",kit_si:"صاف (I)",kit_sl:"گوشه (L)",kit_su:"یو (U)",kit_corner:"کسر گوشه (mm)",kit_cornerhint:"در هر گوشه عمق همان ردیف کم می‌شود (زمینی ۶۰۰ • دیواری ۳۲۰) به‌علاوه‌ی این عدد",kit_wall_a:"دیوار اصلی",kit_wall_b:"دیوار دوم",kit_wall_c:"دیوار سوم",kit_len:"طول دیوار (mm)",kit_units:"یونیت‌ها",kit_design:"طراحی یونیت‌ها",kit_dsimple:"ساده (همه یکسان)",kit_dper:"هر یونیت جدا",kit_designhint:"در حالت «هر یونیت جدا» عرض و محتوای هر یونیت را خودت می‌زنی",kit_add:"+ یونیت",kit_equal:"تقسیم مساوی",kit_sum:"جمع عرض",kit_type:"نوع",kit_cnt:"تعداد",kit_doors2:"درب",kit_wid:"عرض",kit_k_shelf:"رف",kit_k_drawer:"کشو",kit_k_open:"باز (بدون درب)",kit_dwcut:"کسر عمق کشو",kit_nbase:"تعداد زمینی",kit_nwall:"تعداد دیواری",kit_gap:"فاصله‌ی زیر دیواری (mm)",kit_base:"کابینت زمینی",kit_baseh:"ارتفاع بدنه",kit_based:"عمق",kit_basen:"تعداد یونیت",kit_legh:"ارتفاع پایه",kit_baseshelf:"طبقه در هر یونیت",kit_basedoors:"درب در هر یونیت",kit_basehint:"بالای یونیت زمینی دو کلاف ۱۰۰ می‌خورد، نه سقف کامل • پاتی (کیک‌پلیت) به ارتفاع پایه",kit_wall:"کابینت دیواری",kit_wallh:"ارتفاع",kit_walld:"عمق",kit_walln:"تعداد یونیت",kit_wallshelf:"طبقه در هر یونیت",kit_walldoors:"درب در هر یونیت",kit_tall:"ستون قدبلند (فر / یخچال / آذوقه)",kit_tallh:"ارتفاع",kit_talld:"عمق",kit_tallw:"عرض هر ستون",kit_talln:"تعداد ستون",kit_tallshelf:"طبقه در هر ستون",kit_talldoors:"درب در هر ستون",kit_tallhint:"عرض ستون‌ها از عرض دیوار کم می‌شود و بقیه بین یونیت‌های زمینی و دیواری تقسیم می‌شود",kit_top:"صفحه‌ی کار",kit_topd:"عمق صفحه",kit_topth:"ضخامت صفحه",p_counter:"صفحه کار",p_kick:"پاتی (کیک‌پلیت)",p_rail_k:"کلاف",counter_mat:"صفحه کار",g_base:"زمینی",g_wall:"دیواری",g_tall:"قدبلند",kit_rowsum:"زمینی و دیواری از این عرض تقسیم می‌شوند",solo_w:"عرض (mm)",solo_h:"ارتفاع (mm)",solo_d:"عمق (mm)",solo_n:"تعداد کشو",solo_boxes:"تعداد ستون (کنار هم)",solo_top:"صفحه بالا — ضخامت",solo_side:"دیوار کناری",solo_dh:"ارتفاع هر کشو (mm)",solo_hm:"نصب سرکشو",solo_topmode:"نصب سقف",solo_topout:"فقط صفحه",solo_topin:"صفحه + سقف توکار هر ستون",solo_hin:"توکار (بین بدنه)",solo_hov:"روکار (روی بدنه)",solo_hint:"ارتفاع کشوها از ارتفاع کل تقسیم بر تعداد حساب می‌شود",shape:"شکل کمد",shapei:"صاف (I)",shapel:"گوشه (L)",shapeu:"یو (U)",wall_a:"دیوار",wall_b:"دیوار دوم",l_side:"دیوار کناری در کدام سمت؟",usable:"مفید",corner_unit:"زاویه",mid_panel:"بدنه وسط",cell:"خانه",save_png:"ذخیره عکس",save_pdf:"خروجی PDF",unit_width:"یونیت اضافی (اختیاری)",optional:"اختیاری",side_start:"چپ",side_end:"راست",has_door:"با درب",no_door:"بدون درب",unitwidth_i:"یونیت اضافی (اختیاری)",add_unit:"افزودن یونیت",del_unit:"حذف یونیت",p_midpanel:"بدنه وسط",wall_left:"دیوار چپ",wall_front:"دیوار روبه‌رو",wall_right:"دیوار راست",cornerfiller:"فیلر گوشه (mm)",cornermin:"عرض کمد زاویه (mm)",cornermid:"فیلر وسط کمد زاویه (mm)",cornermidhint:"بعد از عمقی که در گوشه می‌میرد، برای باز شدن درب‌ها",wallclear:"کسر پاتی کناری (mm) — ۰ یعنی بدون کسر",p_cornerfiller:"فیلر گوشه",p_cornermid:"فیلر وسط زاویه",doormount:"نصب درب",dmov:"روکار",dmin:"توکار",doormounthint:"روکار: عرض درب از عرض کامل یونیت • توکار: از عرض داخلی",pattysplit:"تقسیم پاتی",psplitu:"یک یونیت",psplitc:"متصل",psplitb:"هر دو",pattysplithint:"متصل: یک تکه سرتاسری، اگر از طول ورق بلندتر شد دو تکه مساوی",floormode:"کف نسبت به پاتی",
-  flooron:"روی پاتی (۱۸ دیده می‌شود)",floorfr:"روبه‌رو (۱۸ پنهان)",
-  floorhint:"اگر پاتی روبه‌رو و عمق ۶۰۰ باشد، عمق کف ۱۸ کم می‌شود",
+  pattyhhint:"۰ یعنی بدون پاتی",tape_legend:"خط زیر عدد = آن لبه نوار PVC می‌خورد (یک خط: یک طرف • دو خط: دو طرف)",tape_total:"جمع نوار",p_skirt:"اسکرتینگ",p_tvpanel:"صفحه ام‌دی‌اف (بک‌گراند)",tv_part:"قسمت",tv_secw:"عرض قسمت",tv_low:"کابینت پایین",tv_lowh:"ارتفاع پایین",tv_up:"کمد بالا",tv_uph:"ارتفاع بالا",tv_count:"تعداد",tv_none:"ندارد",tv_door:"درب",tv_drawer:"کشو",tv_open:"طبقه باز",tv_top:"سقف بگذار",tv_pattylr:"پاتی چپ و راست",tv_hint:"ارتفاع هر بلوک را داخل خود قسمت می‌زنی",tv_pattyh:"ارتفاع پاتی کناری (mm)",tvk_mirror:"آینه",tv_join:"مرز با قسمت بعدی",tvj_separate:"دیوار جدا (ستونی)",tvj_shared:"دیوار مشترک",tvj_gap:"فاصله با پاتی روبه‌رو",tv_gapw:"عرض فاصله",tv_okh:"ارتفاع پر شد",inset:"توکار",overlay:"روکار",doors_per_l:"تعداد درب هر یونیت",tv_single:"سینگل ۱۸",tv_double:"دوبل ۳۶",tv_perunit:"تقسیم داخل هر یونیت",tv_addseg:"تقسیم",tv_tvtype:"تلویزیون",tv_pattyr:"پاتی راست",tv_pattyl:"پاتی چپ",tv_type:"نوع قسمت",tv_sech:"ارتفاع قسمت",tv_hasdrawer:"کشو دارد",tv_dcount:"تعداد کشو",tv_shelves:"رف",tv_rail:"آویز",tv_dcols:"کشو کنار هم",tv_mount:"سرکشو",solo_dh_each:"یا ارتفاع هر کشو را جدا بزن (از بالا)",solo_dh_row:"کشو",solo_col:"ستون",solo_wsum:"جمع عرض ستون‌ها",pattyh_short:"پاتی",solo_colhint:"ارتفاع • تعداد کشو",solo_col_each:"هر ستون: ارتفاع، تعداد کشو، و ارتفاع تک‌تک کشوها (از راست)",tv_auto:"خودکار",tv_autohint:"کادر ارتفاع را خالی بگذار تا بقیه‌ی دیوار را بگیرد",p_mirror:"آینه",p_gapfiller:"پاتی روبه‌رو (فاصله)",tvk_patty:"پاتی / اسکرتینگ",tvk_door:"کمد درب‌دار",tvk_drawer:"کشو",tvk_open:"طبقه باز",tvk_panel:"صفحه ام‌دی‌اف (بک‌گراند)",tvk_desk:"صفحه میز",tvk_empty:"فضای خالی",tvk_cornice:"تاج",tvk_ceil:"سقف / کف افقی",tv_secd:"عمق قسمت",tv_shared:"دیوار مشترک با قسمت بعدی",tv_blocks:"بلوک‌ها (از پایین به بالا)",tv_addblock:"بلوک",tv_h:"ارتفاع",p_desk:"صفحه میز",tv_pattyside:"پاتی کناری",tv_right:"راست",tv_left_s:"چپ",tv_both:"هر دو طرف",tv_base:"پایه",tv_skirting:"اسکرتینگ",tv_lown:"تعداد پایین",tv_upn:"تعداد بالا",tv_ok:"جمع عرض‌ها درست است",tv_left:"باقی‌مانده",tv_over:"بیشتر از دیوار",g_body:"کمد / بدنه",g_drawer:"کشو",g_door:"درب",g_other:"متفرقه",tape_click:"روی هر عدد بزن تا نوارش عوض شود: بدون خط ← یک خط ← دو خط",qty_click:"تعداد را می‌توانی دستی عوض کنی",sets:"تعداد دست",sets_hint:"همه‌ی تعدادها ضرب در این عدد می‌شود",print_hint:"مرورگر اجازه‌ی چاپ نداد. اپ را در یک تب جدا باز کن، یا از منوی مرورگر Print → Save as PDF بگیر.",pattyio:"بین بدنه — خارج",pattyin:"بین بدنه — ساده",pattyfr:"روبه‌رو",project:"نوع پروژه",proj_title:"پروژه‌ها",proj_name:"اسم مشتری…",proj_save:"ذخیره",proj_open:"باز کردن",proj_copy:"کپی",proj_export:"فایل",proj_del:"حذف",proj_import:"↥ ورودی فایل",proj_empty:"هنوز پروژه‌ای ذخیره نشده",proj_over:"پروژه‌ای با این اسم هست. جایگزین شود؟",proj_delq:"این پروژه پاک شود؟",proj_noname:"اول یک اسم بنویس",proj_loaded:"باز شد",pjw:"کمد",pjd:"کشو (مستقل)",pjk:"آشپزخانه",kit_w:"عرض دیوار (mm)",kit_shape:"شکل آشپزخانه",kit_si:"صاف (I)",kit_sl:"گوشه (L)",kit_su:"یو (U)",kit_corner:"کسر گوشه (mm)",kit_cornerhint:"در گوشه، عمق کابینت زمینی از دیوار روبه‌رو کم می‌شود، به‌علاوه‌ی این عدد",kit_wall_a:"دیوار اصلی",kit_wall_b:"دیوار دوم",kit_wall_c:"دیوار سوم",kit_len:"طول دیوار (mm)",kit_units:"یونیت‌ها",kit_totalh:"ارتفاع کل دیوار (mm)",kit_body:"بدنه‌ها",kit_bshared:"مشترک (یک تیکه)",kit_bsep:"جدا (هر یونیت بدنه‌ی خودش)",kit_bodyhint:"مشترک: دو بدنه‌ی کناری و بین هر دو قسمت یک بدنه‌ی ۱۸",kit_tall_s:"قدبلند",kit_unit:"یونیت",kit_addblock:"+ بلوک",kit_bodyh:"ارتفاع بدنه",kit_autoh:"ارتفاع خودکار",p_hdiv:"کف میانی",kb_door:"کمد با درب",kb_drawer:"کشو",kb_open:"رف باز",kb_fridge:"جای یخچال",kb_oven:"جای فر / ماکروفر",kb_empty:"فضای خالی",kit_design:"طراحی یونیت‌ها",kit_dsimple:"ساده (همه یکسان)",kit_dper:"هر یونیت جدا",kit_designhint:"در حالت «هر یونیت جدا» عرض و محتوای هر یونیت را خودت می‌زنی",kit_add:"+ یونیت",kit_equal:"تقسیم مساوی",kit_sum:"جمع عرض",kit_type:"نوع",kit_cnt:"تعداد",kit_doors2:"درب",kit_wid:"عرض",kit_k_shelf:"رف",kit_k_drawer:"کشو",kit_k_open:"باز (بدون درب)",kit_dwcut:"کسر عمق کشو",kit_nbase:"تعداد زمینی",kit_nwall:"تعداد دیواری",kit_gap:"فاصله‌ی زیر دیواری (mm)",kit_base:"کابینت زمینی",kit_baseh:"ارتفاع کل با صفحه",kit_based:"عمق",kit_basen:"تعداد یونیت",kit_legh:"ارتفاع پایه",kit_baseshelf:"طبقه (پیش‌فرض)",kit_basedoors:"درب (پیش‌فرض)",kit_basehint:"بالای یونیت زمینی دو کلاف ۱۰۰ می‌خورد، نه سقف کامل • پاتی (کیک‌پلیت) به ارتفاع پایه",kit_wall:"کابینت دیواری",kit_wallh:"ارتفاع",kit_walld:"عمق",kit_walln:"تعداد یونیت",kit_wallshelf:"طبقه (پیش‌فرض)",kit_walldoors:"درب (پیش‌فرض)",kit_tall:"ستون قدبلند (یخچال / فر / آذوقه)",kit_tallh:"ارتفاع کل ستون",kit_talld:"عمق",kit_tallw:"عرض هر ستون",kit_tallside:"سمت ستون",kit_talln:"تعداد ستون",kit_tallshelf:"طبقه در هر ستون",kit_talldoors:"درب در هر ستون",kit_tallhint:"عرض ستون‌ها از دیوار روبه‌رو کم می‌شود • ارتفاع را خالی بگذاری تا سقف می‌رود",kit_top:"صفحه‌ی کار",kit_topd:"عمق صفحه",kit_topth:"ضخامت صفحه",p_counter:"صفحه کار",p_kick:"پاتی (کیک‌پلیت)",p_rail_k:"کلاف",counter_mat:"صفحه کار",g_base:"زمینی",g_wall:"دیواری",g_tall:"قدبلند",kit_rowsum:"زمینی و دیواری از این عرض تقسیم می‌شوند",solo_w:"عرض (mm)",solo_h:"ارتفاع (mm)",solo_d:"عمق (mm)",solo_n:"تعداد کشو",solo_boxes:"تعداد ستون (کنار هم)",solo_top:"صفحه بالا — ضخامت",solo_side:"دیوار کناری",solo_dh:"ارتفاع هر کشو (mm)",solo_hm:"نصب سرکشو",solo_topmode:"نصب سقف",solo_topout:"فقط صفحه",solo_topin:"صفحه + سقف توکار هر ستون",solo_hin:"توکار (بین بدنه)",solo_hov:"روکار (روی بدنه)",solo_hint:"ارتفاع کشوها از ارتفاع کل تقسیم بر تعداد حساب می‌شود",shape:"شکل کمد",shapei:"صاف (I)",shapel:"گوشه (L)",shapeu:"یو (U)",wall_a:"دیوار",wall_b:"دیوار دوم",l_side:"دیوار کناری در کدام سمت؟",usable:"مفید",corner_unit:"زاویه",mid_panel:"بدنه وسط",cell:"خانه",save_png:"ذخیره عکس",save_pdf:"خروجی PDF",unit_width:"یونیت اضافی (اختیاری)",optional:"اختیاری",side_start:"چپ",side_end:"راست",has_door:"با درب",no_door:"بدون درب",unitwidth_i:"یونیت اضافی (اختیاری)",add_unit:"افزودن یونیت",del_unit:"حذف یونیت",p_midpanel:"بدنه وسط",wall_left:"دیوار چپ",wall_front:"دیوار روبه‌رو",wall_right:"دیوار راست",frontfiller:"پاتی کمد روبه‌رو (mm)",cornerdoorcut:"کسر جاگذاری روبه‌رو (mm)",frontfillerhint:"فقط در حالت «دیوار روبه‌رو دیوار تا دیوار» • ۰ یعنی ندارد",p_frontfiller:"پاتی کمد روبه‌رو",fillerseen:"۱۸ فیلر کناری",fs_hidden:"پنهان — فیلر جلوی ۱۸ بدنه می‌آید (۶۸)",fs_seen:"دیده شود — ۱۸ بدنه پیدا می‌ماند (۵۰)",cornerowner:"گوشه: کدام کمد سرتاسری باشد؟",co_side:"دیوار کناری (روبه‌رو کوتاه می‌شود)",co_front:"دیوار روبه‌رو دیوار تا دیوار (کناری کوتاه می‌شود)",cornerownerhint:"دیوار تا دیوار: عمق + فیلر از دیوارهای کناری کم می‌شود",cornerfiller:"فاصله‌ی گوشه (mm)",cornermin:"عرض کمد زاویه (mm)",cornermid:"فیلر وسط کمد زاویه (mm)",cornermidhint:"بعد از عمقی که در گوشه می‌میرد، برای باز شدن درب‌ها",wallclear:"کسر فاصله (mm) — ۰ یعنی بدون کسر",p_cornerfiller:"فیلر گوشه",p_cornermid:"فیلر وسط زاویه",doormount:"نصب درب",dmov:"روکار",dmin:"توکار",doormounthint:"روکار: عرض درب از عرض کامل یونیت • توکار: از عرض داخلی",pattysplit:"تقسیم پاتی",psplitu:"یک یونیت",psplitc:"متصل",psplitb:"هر دو",pattysplithint:"متصل: یک تکه سرتاسری، اگر از طول ورق بلندتر شد دو تکه مساوی",floormode:"۱۸ پاتی پایین",
+  flooron:"دیده می‌شود — کف روی پاتی",floorfr:"پنهان — پاتی جلوی کف",
+  floorhint:"پنهان: ۱۸ از عمق کف کم می‌شود • در هر سه محل پاتی کار می‌کند",
   preview:"پیش‌نمایش نقشه",confirm:"تأیید و تقسیم",confirmq:"نقشه درست است؟ برای دیدن کاتینگ‌لیست تأیید کن",
   section:"نمای برش از پهلو",c_depth:"عمق بدنه",depth:"عمق",floor:"کف",view_doors:"درب‌ها",view_inside:"داخل کمد",view_3d:"سه‌بعدی",view_3d_open:"سه‌بعدی باز",view_plan:"پلان",
   xlsx:"خروجی Excel",print:"چاپ / PDF",view:"نمای روبرو",
@@ -597,12 +649,12 @@ const I18N={
   unithint:"تلقائي ضمن نطاق ٨٠٠ إلى ١٠٠٠",sheet:"لوح MDF",bodydepth:"عمق الجسم (mm)",bodyth:"جانب الوحدة",bodyth_s:"مفرد (١٨)",bodyth_d:"مزدوج (٣٦)",bodythhint:"مزدوج: يُخصم ٣٦ من كل جانب من العرض الصافي",bodydepthhint:"٥٨٢ (مع فيلر، الكل ٦٠٠) • ٦٠٠ (بدون) • ٣٠٠ (خزانة أحذية)",
   fillery:"مع فيلر (٥٨٢)",fillern:"بدون فيلر (٦٠٠)",fillerhint:"مع الفيلر: الجسم ٥٨٢ + فيلر ١٨ = عمق ٦٠٠",
   shelves:"رفوف لكل خزانة",doors:"أبواب لكل وحدة",rail:"عصا التعليق",
-  raily:"نعم",railn:"لا",cornice:"التاج العلوي (mm)",skirt:"الحاشية السفلية (mm)",
+  raily:"نعم",railn:"لا",cornicemode:"١٨ السقف",cm_above:"ظاهر — التاج فوق الـ ١٨",cm_front:"مخفي — التاج أمام الـ ١٨",cornice:"التاج العلوي (mm)",skirt:"الحاشية السفلية (mm)",
   calc:"احسب",empty:"أدخل الأبعاد واضغط «احسب»",auto:"تلقائي",
   c_units:"خزانة",c_uw:"عرض الوحدة",c_bh:"ارتفاع الجسم",c_sheets:"ألواح مطلوبة",c_waste:"الهدر",
   part:"القطعة",len:"الطول",wid:"العرض",qty:"العدد",grain:"العرق",unit:"وحدة",mat:"المادة",
   p_body:"جانب",p_ceil:"سقف",p_floor:"أرضية",p_shelf:"رف",p_back:"لوح خلفي",
-  p_filler:"فيلر",p_cornice:"تاج",p_cornice_side:"تاج کناری",p_patty:"باتي (حاشية)",p_rail:"عصا تعليق",p_door:"باب",
+  p_filler:"فيلر",p_cornice:"تاج",p_cornice_side:"تاج الإرجاع (العمق)",p_patty:"باتي (حاشية)",p_cornice_f:"تاج الخزانة الأمامية",p_cornice_s:"تاج الخزانة الجانبية",p_patty_f:"حاشية الخزانة الأمامية",p_patty_s:"حاشية الخزانة الجانبية",p_rail:"عصا تعليق",p_door:"باب",
   grain_v:"طولي",grain_h:"عرضي",mdf:"MDF ١٨",fiber:"لوح ٤",door_mat:"باب (لون منفصل)",
   mdf_double:"MDF مزدوج ٣٦",mdf_pvc:"MDF + PVC",
   p_dw:"جدار مزدوج للدرج",p_side:"جدار جانبي",p_toppanel:"اللوح العلوي",p_topin:"سقف داخلي",p_boxtop:"سقف صندوق الدرج",p_head:"واجهة الدرج",p_fb:"أمام/خلف الدرج",
@@ -615,12 +667,12 @@ const I18N={
   designhint:"في وضع «كل وحدة على حدة» ترتّب محتوى كل وحدة من الأسفل للأعلى",
   sum_width:"مجموع عرض الوحدات",from_bottom:"من الأسفل للأعلى",add_seg:"إضافة قسم",count:"العدد",
   seg_shelf:"رف",seg_drawer:"درج",seg_raillong:"تعليق طويل",seg_railhalf:"تعليق نصفي",seg_shoe:"حذاء",
-  side_filler:"فيلر جانبي",filler_none:"بدون",filler_left:"يسار",filler_right:"يمين",
+  side_filler:"فيلر جانبي",filler_none:"بدون",filler_left:"يسار",filler_right:"يمين",filler_both:"الجانبان",
   door_design:"تصميم الباب",door_plain:"سادة",door_glass:"زجاج + إطار",door_frame:"إطار + خشب",door_mirror:"مرآة",
   p_sidefiller:"فيلر جانبي",mirror_mat:"مرآة",glass_mat:"زجاج + إطار",
   ceilth:"سماكة السقف (mm)",pattyh:"الباتي السفلي — الارتفاع (mm)",pattymode:"موضع الباتي",
-  pattyhhint:"٠ يعني بدون باتي",tape_legend:"الخط تحت الرقم = تلك الحافة تأخذ شريط PVC (خط واحد: جهة • خطان: جهتان)",tape_total:"مجموع الشريط",p_skirt:"وزرة",p_tvpanel:"لوح إم دي إف (خلفية)",tv_part:"قسم",tv_secw:"عرض القسم",tv_low:"خزانة سفلية",tv_lowh:"ارتفاع السفلي",tv_up:"خزانة علوية",tv_uph:"ارتفاع العلوي",tv_count:"العدد",tv_none:"بدون",tv_door:"باب",tv_drawer:"درج",tv_open:"رف مفتوح",tv_top:"ضع سقفاً",tv_pattylr:"باتي يمين ويسار",tv_hint:"ارتفاع كل كتلة يُدخل داخل القسم",tv_pattyh:"ارتفاع الباتي الجانبي (mm)",tvk_mirror:"مرآة",tv_join:"الحد مع القسم التالي",tvj_separate:"جدار منفصل (عمود)",tvj_shared:"جدار مشترك",tvj_gap:"فراغ مع باتي أمامي",tv_gapw:"عرض الفراغ",tv_okh:"اكتمل الارتفاع",inset:"داخلي",overlay:"خارجي",doors_per_l:"عدد الأبواب لكل وحدة",tv_single:"مفرد ١٨",tv_double:"مزدوج ٣٦",tv_perunit:"تقسيم داخل كل وحدة",tv_addseg:"تقسيم",tv_tvtype:"تلفاز",tv_pattyr:"باتي يمين",tv_pattyl:"باتي يسار",tv_type:"نوع القسم",tv_sech:"ارتفاع القسم",tv_hasdrawer:"به أدراج",tv_dcount:"عدد الأدراج",tv_shelves:"رفوف",tv_rail:"علاقة",tv_dcols:"أدراج متجاورة",tv_mount:"واجهة الدرج",solo_dh_each:"أو حدد ارتفاع كل درج (من الأعلى)",solo_dh_row:"درج",solo_col:"عمود",solo_wsum:"مجموع عروض الأعمدة",pattyh_short:"باتي",solo_colhint:"الارتفاع • عدد الأدراج",solo_col_each:"لكل عمود: الارتفاع وعدد الأدراج وارتفاع كل درج (من اليمين)",tv_auto:"تلقائي",tv_autohint:"اترك خانة الارتفاع فارغة ليأخذ باقي الجدار",p_mirror:"مرآة",p_gapfiller:"باتي أمامي (فراغ)",tvk_patty:"باتي / وزرة",tvk_door:"خزانة بأبواب",tvk_drawer:"أدراج",tvk_open:"رف مفتوح",tvk_panel:"لوح إم دي إف (خلفية)",tvk_desk:"سطح المكتب",tvk_empty:"فراغ",tvk_cornice:"تاج",tvk_ceil:"سقف / أرضية",tv_secd:"عمق القسم",tv_shared:"جدار مشترك مع القسم التالي",tv_blocks:"الكتل (من أسفل لأعلى)",tv_addblock:"كتلة",tv_h:"الارتفاع",p_desk:"سطح المكتب",tv_pattyside:"باتي جانبي",tv_right:"يمين",tv_left_s:"يسار",tv_both:"كلا الجانبين",tv_base:"القاعدة",tv_skirting:"وزرة",tv_lown:"عدد السفلي",tv_upn:"عدد العلوي",tv_ok:"مجموع العروض صحيح",tv_left:"المتبقي",tv_over:"أكبر من الجدار",g_body:"الجسم",g_drawer:"الدرج",g_door:"الباب",g_other:"متفرقات",tape_click:"اضغط على أي رقم لتغيير الشريط: بدون خط ← خط ← خطان",qty_click:"يمكنك تعديل العدد يدوياً",sets:"عدد الأطقم",sets_hint:"تُضرب كل الأعداد في هذا الرقم",print_hint:"المتصفح منع الطباعة. افتح التطبيق في تبويب مستقل، أو استخدم Print ← Save as PDF من قائمة المتصفح.",pattyio:"بين الجسم — خارج",pattyin:"بين الجسم — بسيط",pattyfr:"أمامي",project:"نوع المشروع",proj_title:"المشاريع",proj_name:"اسم العميل…",proj_save:"حفظ",proj_open:"فتح",proj_copy:"نسخة",proj_export:"ملف",proj_del:"حذف",proj_import:"↥ استيراد ملف",proj_empty:"لا توجد مشاريع محفوظة",proj_over:"يوجد مشروع بنفس الاسم. هل نستبدله؟",proj_delq:"حذف هذا المشروع؟",proj_noname:"اكتب اسماً أولاً",proj_loaded:"تم الفتح",pjw:"خزانة",pjd:"أدراج (مستقل)",pjk:"المطبخ",kit_w:"عرض الجدار (mm)",kit_shape:"شكل المطبخ",kit_si:"مستقيم (I)",kit_sl:"زاوية (L)",kit_su:"يو (U)",kit_corner:"خصم الزاوية (mm)",kit_cornerhint:"في كل زاوية يُخصم عمق نفس الصف (سفلي ٦٠٠ • علوي ٣٢٠) زائد هذا الرقم",kit_wall_a:"الجدار الرئيسي",kit_wall_b:"الجدار الثاني",kit_wall_c:"الجدار الثالث",kit_len:"طول الجدار (mm)",kit_units:"الوحدات",kit_design:"تصميم الوحدات",kit_dsimple:"بسيط (الكل متساوٍ)",kit_dper:"كل وحدة على حدة",kit_designhint:"في وضع «كل وحدة على حدة» تحدد عرض ومحتوى كل وحدة بنفسك",kit_add:"+ وحدة",kit_equal:"توزيع متساوٍ",kit_sum:"مجموع العرض",kit_type:"النوع",kit_cnt:"العدد",kit_doors2:"أبواب",kit_wid:"العرض",kit_k_shelf:"رفوف",kit_k_drawer:"أدراج",kit_k_open:"مفتوح (بدون باب)",kit_dwcut:"خصم عمق الدرج",kit_nbase:"عدد السفلي",kit_nwall:"عدد العلوي",kit_gap:"المسافة تحت العلوي (mm)",kit_base:"خزانة سفلية",kit_baseh:"ارتفاع الجسم",kit_based:"العمق",kit_basen:"عدد الوحدات",kit_legh:"ارتفاع القاعدة",kit_baseshelf:"رفوف لكل وحدة",kit_basedoors:"أبواب لكل وحدة",kit_basehint:"أعلى الوحدة السفلية شريطان ١٠٠ بدل السقف الكامل • الباتي بارتفاع القاعدة",kit_wall:"خزانة علوية",kit_wallh:"الارتفاع",kit_walld:"العمق",kit_walln:"عدد الوحدات",kit_wallshelf:"رفوف لكل وحدة",kit_walldoors:"أبواب لكل وحدة",kit_tall:"عمود طويل (فرن / ثلاجة / مؤن)",kit_tallh:"الارتفاع",kit_talld:"العمق",kit_tallw:"عرض العمود",kit_talln:"عدد الأعمدة",kit_tallshelf:"رفوف لكل عمود",kit_talldoors:"أبواب لكل عمود",kit_tallhint:"يُخصم عرض الأعمدة من عرض الجدار والباقي يوزع على الوحدات",kit_top:"سطح العمل",kit_topd:"عمق السطح",kit_topth:"سماكة السطح",p_counter:"سطح العمل",p_kick:"باتي (قاعدة)",p_rail_k:"شريط",counter_mat:"سطح العمل",g_base:"سفلي",g_wall:"علوي",g_tall:"عمود طويل",kit_rowsum:"يوزَّع هذا العرض على السفلي والعلوي",solo_w:"العرض (mm)",solo_h:"الارتفاع (mm)",solo_d:"العمق (mm)",solo_n:"عدد الأدراج",solo_boxes:"عدد الأعمدة",solo_top:"اللوح العلوي — السماكة",solo_side:"الجدار الجانبي",solo_dh:"ارتفاع كل درج (mm)",solo_hm:"تركيب واجهة الدرج",solo_topmode:"تركيب السقف",solo_topout:"اللوح فقط",solo_topin:"اللوح + سقف داخلي لكل عمود",solo_hin:"داخلي",solo_hov:"خارجي",solo_hint:"ارتفاع الأدراج = الارتفاع ÷ العدد",shape:"شكل الخزانة",shapei:"مستقيم (I)",shapel:"زاوية (L)",shapeu:"يو (U)",wall_a:"الجدار",wall_b:"الجدار الثاني",l_side:"الجدار الجانبي في أي جهة؟",usable:"صالح",corner_unit:"زاوية",mid_panel:"جسم أوسط",cell:"خانة",save_png:"حفظ صورة",save_pdf:"تصدير PDF",unit_width:"وحدة إضافية (اختياري)",optional:"اختياري",side_start:"يسار",side_end:"يمين",has_door:"مع باب",no_door:"بدون باب",unitwidth_i:"وحدة إضافية (اختياري)",add_unit:"إضافة وحدة",del_unit:"حذف وحدة",p_midpanel:"جسم أوسط",wall_left:"الجدار الأيسر",wall_front:"الجدار الأمامي",wall_right:"الجدار الأيمن",cornerfiller:"فيلر الزاوية (mm)",cornermin:"عرض خزانة الزاوية (mm)",cornermid:"فيلر وسط خزانة الزاوية (mm)",cornermidhint:"بعد العمق الميت في الزاوية، لفتح الأبواب",wallclear:"خصم الباتي الجانبي (mm) — ٠ بدون خصم",p_cornerfiller:"فيلر الزاوية",p_cornermid:"فيلر وسط الزاوية",doormount:"تركيب الباب",dmov:"خارجي",dmin:"داخلي",doormounthint:"خارجي: من العرض الكامل • داخلي: من العرض الداخلي",pattysplit:"تقسيم الباتي",psplitu:"وحدة واحدة",psplitc:"متصل",psplitb:"كلاهما",pattysplithint:"متصل: قطعة واحدة، إذا تجاوز طول اللوح قطعتان متساويتان",floormode:"الأرضية بالنسبة للباتي",
-  flooron:"فوق الباتي (١٨ ظاهر)",floorfr:"أمامي (١٨ مخفي)",
+  pattyhhint:"٠ يعني بدون باتي",tape_legend:"الخط تحت الرقم = تلك الحافة تأخذ شريط PVC (خط واحد: جهة • خطان: جهتان)",tape_total:"مجموع الشريط",p_skirt:"وزرة",p_tvpanel:"لوح إم دي إف (خلفية)",tv_part:"قسم",tv_secw:"عرض القسم",tv_low:"خزانة سفلية",tv_lowh:"ارتفاع السفلي",tv_up:"خزانة علوية",tv_uph:"ارتفاع العلوي",tv_count:"العدد",tv_none:"بدون",tv_door:"باب",tv_drawer:"درج",tv_open:"رف مفتوح",tv_top:"ضع سقفاً",tv_pattylr:"باتي يمين ويسار",tv_hint:"ارتفاع كل كتلة يُدخل داخل القسم",tv_pattyh:"ارتفاع الباتي الجانبي (mm)",tvk_mirror:"مرآة",tv_join:"الحد مع القسم التالي",tvj_separate:"جدار منفصل (عمود)",tvj_shared:"جدار مشترك",tvj_gap:"فراغ مع باتي أمامي",tv_gapw:"عرض الفراغ",tv_okh:"اكتمل الارتفاع",inset:"داخلي",overlay:"خارجي",doors_per_l:"عدد الأبواب لكل وحدة",tv_single:"مفرد ١٨",tv_double:"مزدوج ٣٦",tv_perunit:"تقسيم داخل كل وحدة",tv_addseg:"تقسيم",tv_tvtype:"تلفاز",tv_pattyr:"باتي يمين",tv_pattyl:"باتي يسار",tv_type:"نوع القسم",tv_sech:"ارتفاع القسم",tv_hasdrawer:"به أدراج",tv_dcount:"عدد الأدراج",tv_shelves:"رفوف",tv_rail:"علاقة",tv_dcols:"أدراج متجاورة",tv_mount:"واجهة الدرج",solo_dh_each:"أو حدد ارتفاع كل درج (من الأعلى)",solo_dh_row:"درج",solo_col:"عمود",solo_wsum:"مجموع عروض الأعمدة",pattyh_short:"باتي",solo_colhint:"الارتفاع • عدد الأدراج",solo_col_each:"لكل عمود: الارتفاع وعدد الأدراج وارتفاع كل درج (من اليمين)",tv_auto:"تلقائي",tv_autohint:"اترك خانة الارتفاع فارغة ليأخذ باقي الجدار",p_mirror:"مرآة",p_gapfiller:"باتي أمامي (فراغ)",tvk_patty:"باتي / وزرة",tvk_door:"خزانة بأبواب",tvk_drawer:"أدراج",tvk_open:"رف مفتوح",tvk_panel:"لوح إم دي إف (خلفية)",tvk_desk:"سطح المكتب",tvk_empty:"فراغ",tvk_cornice:"تاج",tvk_ceil:"سقف / أرضية",tv_secd:"عمق القسم",tv_shared:"جدار مشترك مع القسم التالي",tv_blocks:"الكتل (من أسفل لأعلى)",tv_addblock:"كتلة",tv_h:"الارتفاع",p_desk:"سطح المكتب",tv_pattyside:"باتي جانبي",tv_right:"يمين",tv_left_s:"يسار",tv_both:"كلا الجانبين",tv_base:"القاعدة",tv_skirting:"وزرة",tv_lown:"عدد السفلي",tv_upn:"عدد العلوي",tv_ok:"مجموع العروض صحيح",tv_left:"المتبقي",tv_over:"أكبر من الجدار",g_body:"الجسم",g_drawer:"الدرج",g_door:"الباب",g_other:"متفرقات",tape_click:"اضغط على أي رقم لتغيير الشريط: بدون خط ← خط ← خطان",qty_click:"يمكنك تعديل العدد يدوياً",sets:"عدد الأطقم",sets_hint:"تُضرب كل الأعداد في هذا الرقم",print_hint:"المتصفح منع الطباعة. افتح التطبيق في تبويب مستقل، أو استخدم Print ← Save as PDF من قائمة المتصفح.",pattyio:"بين الجسم — خارج",pattyin:"بين الجسم — بسيط",pattyfr:"أمامي",project:"نوع المشروع",proj_title:"المشاريع",proj_name:"اسم العميل…",proj_save:"حفظ",proj_open:"فتح",proj_copy:"نسخة",proj_export:"ملف",proj_del:"حذف",proj_import:"↥ استيراد ملف",proj_empty:"لا توجد مشاريع محفوظة",proj_over:"يوجد مشروع بنفس الاسم. هل نستبدله؟",proj_delq:"حذف هذا المشروع؟",proj_noname:"اكتب اسماً أولاً",proj_loaded:"تم الفتح",pjw:"خزانة",pjd:"أدراج (مستقل)",pjk:"المطبخ",kit_w:"عرض الجدار (mm)",kit_shape:"شكل المطبخ",kit_si:"مستقيم (I)",kit_sl:"زاوية (L)",kit_su:"يو (U)",kit_corner:"خصم الزاوية (mm)",kit_cornerhint:"في الزاوية يُخصم عمق الخزانة السفلية من الجدار الأمامي، زائد هذا الرقم",kit_wall_a:"الجدار الرئيسي",kit_wall_b:"الجدار الثاني",kit_wall_c:"الجدار الثالث",kit_len:"طول الجدار (mm)",kit_units:"الوحدات",kit_totalh:"ارتفاع الجدار الكلي (mm)",kit_body:"الجوانب",kit_bshared:"مشتركة (قطعة واحدة)",kit_bsep:"منفصلة (لكل وحدة جوانبها)",kit_bodyhint:"مشتركة: جانبان خارجيان وبين كل قسمين جانب ١٨",kit_tall_s:"عمود طويل",kit_unit:"وحدة",kit_addblock:"+ كتلة",kit_bodyh:"ارتفاع الجسم",kit_autoh:"ارتفاع تلقائي",p_hdiv:"أرضية وسطية",kb_door:"خزانة بباب",kb_drawer:"أدراج",kb_open:"رف مفتوح",kb_fridge:"مكان الثلاجة",kb_oven:"مكان الفرن / المايكروويف",kb_empty:"فراغ",kit_design:"تصميم الوحدات",kit_dsimple:"بسيط (الكل متساوٍ)",kit_dper:"كل وحدة على حدة",kit_designhint:"في وضع «كل وحدة على حدة» تحدد عرض ومحتوى كل وحدة بنفسك",kit_add:"+ وحدة",kit_equal:"توزيع متساوٍ",kit_sum:"مجموع العرض",kit_type:"النوع",kit_cnt:"العدد",kit_doors2:"أبواب",kit_wid:"العرض",kit_k_shelf:"رفوف",kit_k_drawer:"أدراج",kit_k_open:"مفتوح (بدون باب)",kit_dwcut:"خصم عمق الدرج",kit_nbase:"عدد السفلي",kit_nwall:"عدد العلوي",kit_gap:"المسافة تحت العلوي (mm)",kit_base:"خزانة سفلية",kit_baseh:"الارتفاع الكلي مع السطح",kit_based:"العمق",kit_basen:"عدد الوحدات",kit_legh:"ارتفاع القاعدة",kit_baseshelf:"رفوف (افتراضي)",kit_basedoors:"أبواب (افتراضي)",kit_basehint:"أعلى الوحدة السفلية شريطان ١٠٠ بدل السقف الكامل • الباتي بارتفاع القاعدة",kit_wall:"خزانة علوية",kit_wallh:"الارتفاع",kit_walld:"العمق",kit_walln:"عدد الوحدات",kit_wallshelf:"رفوف (افتراضي)",kit_walldoors:"أبواب (افتراضي)",kit_tall:"عمود طويل (ثلاجة / فرن / مؤن)",kit_tallh:"ارتفاع العمود الكلي",kit_talld:"العمق",kit_tallw:"عرض العمود",kit_tallside:"جهة العمود",kit_talln:"عدد الأعمدة",kit_tallshelf:"رفوف لكل عمود",kit_talldoors:"أبواب لكل عمود",kit_tallhint:"يُخصم عرض الأعمدة من الجدار الأمامي • اترك الارتفاع فارغاً ليصل للسقف",kit_top:"سطح العمل",kit_topd:"عمق السطح",kit_topth:"سماكة السطح",p_counter:"سطح العمل",p_kick:"باتي (قاعدة)",p_rail_k:"شريط",counter_mat:"سطح العمل",g_base:"سفلي",g_wall:"علوي",g_tall:"عمود طويل",kit_rowsum:"يوزَّع هذا العرض على السفلي والعلوي",solo_w:"العرض (mm)",solo_h:"الارتفاع (mm)",solo_d:"العمق (mm)",solo_n:"عدد الأدراج",solo_boxes:"عدد الأعمدة",solo_top:"اللوح العلوي — السماكة",solo_side:"الجدار الجانبي",solo_dh:"ارتفاع كل درج (mm)",solo_hm:"تركيب واجهة الدرج",solo_topmode:"تركيب السقف",solo_topout:"اللوح فقط",solo_topin:"اللوح + سقف داخلي لكل عمود",solo_hin:"داخلي",solo_hov:"خارجي",solo_hint:"ارتفاع الأدراج = الارتفاع ÷ العدد",shape:"شكل الخزانة",shapei:"مستقيم (I)",shapel:"زاوية (L)",shapeu:"يو (U)",wall_a:"الجدار",wall_b:"الجدار الثاني",l_side:"الجدار الجانبي في أي جهة؟",usable:"صالح",corner_unit:"زاوية",mid_panel:"جسم أوسط",cell:"خانة",save_png:"حفظ صورة",save_pdf:"تصدير PDF",unit_width:"وحدة إضافية (اختياري)",optional:"اختياري",side_start:"يسار",side_end:"يمين",has_door:"مع باب",no_door:"بدون باب",unitwidth_i:"وحدة إضافية (اختياري)",add_unit:"إضافة وحدة",del_unit:"حذف وحدة",p_midpanel:"جسم أوسط",wall_left:"الجدار الأيسر",wall_front:"الجدار الأمامي",wall_right:"الجدار الأيمن",frontfiller:"فيلر داخلي للخزانة الأمامية (mm)",cornerdoorcut:"خصم تركيب الأمامية (mm)",frontfillerhint:"فقط في وضع «الجدار الأمامي من جدار لجدار» • ٠ يعني بدون",p_frontfiller:"فيلر الخزانة الأمامية",fillerseen:"١٨ الفيلر الجانبي",fs_hidden:"مخفي — الفيلر أمام ١٨ الجسم (٦٨)",fs_seen:"ظاهر — تبقى حافة ١٨ ظاهرة (٥٠)",cornerowner:"الزاوية: أي خزانة تكون ممتدة؟",co_side:"الجدار الجانبي (الأمامي يقصر)",co_front:"الجدار الأمامي من جدار لجدار (الجانبي يقصر)",cornerownerhint:"من جدار لجدار: يُخصم العمق + الفيلر من الجدران الجانبية",cornerfiller:"خلوص الزاوية (mm)",cornermin:"عرض خزانة الزاوية (mm)",cornermid:"فيلر وسط خزانة الزاوية (mm)",cornermidhint:"بعد العمق الميت في الزاوية، لفتح الأبواب",wallclear:"خصم الخلوص (mm) — ٠ بدون خصم",p_cornerfiller:"فيلر الزاوية",p_cornermid:"فيلر وسط الزاوية",doormount:"تركيب الباب",dmov:"خارجي",dmin:"داخلي",doormounthint:"خارجي: من العرض الكامل • داخلي: من العرض الداخلي",pattysplit:"تقسيم الباتي",psplitu:"وحدة واحدة",psplitc:"متصل",psplitb:"كلاهما",pattysplithint:"متصل: قطعة واحدة، إذا تجاوز طول اللوح قطعتان متساويتان",floormode:"١٨ الباتي السفلي",
+  flooron:"ظاهر — الأرضية فوق الباتي",floorfr:"مخفي — الباتي أمام الأرضية",
   floorhint:"إذا كان الباتي أمامياً والعمق ٦٠٠، يُنقص عمق الأرضية ١٨",
   preview:"معاينة المخطط",confirm:"تأكيد وتقسيم",confirmq:"هل المخطط صحيح؟ أكّد لعرض قائمة القص",
   section:"مقطع جانبي",c_depth:"عمق الجسم",depth:"العمق",floor:"الأرضية",view_doors:"الأبواب",view_inside:"داخل الخزانة",view_3d:"ثلاثي الأبعاد",view_3d_open:"مفتوح ٣D",view_plan:"مسقط",
@@ -638,12 +690,12 @@ const I18N={
   unithint:"Auto within 800–1000 range",sheet:"MDF sheet",bodydepth:"Body depth (mm)",bodyth:"Unit side panel",bodyth_s:"Single (18)",bodyth_d:"Double (36)",bodythhint:"Double: 36 comes off each side of the clear width",bodydepthhint:"582 (with filler, 600 total) • 600 (no filler) • 300 (shoe cabinet)",
   fillery:"With filler (582)",fillern:"No filler (600)",fillerhint:"With filler: body 582 + filler 18 = 600 depth",
   shelves:"Shelves per unit",doors:"Doors per unit",rail:"Hanging rail",
-  raily:"Yes",railn:"No",cornice:"Top cornice (mm)",skirt:"Bottom skirting (mm)",
+  raily:"Yes",railn:"No",cornicemode:"Top 18",cm_above:"Visible — cornice sits on the 18",cm_front:"Hidden — cornice covers the 18",cornice:"Top cornice (mm)",skirt:"Bottom skirting (mm)",
   calc:"Calculate",empty:"Enter dimensions and hit Calculate",auto:"Auto",
   c_units:"units",c_uw:"Unit width",c_bh:"Body height",c_sheets:"Sheets",c_waste:"Waste",
   part:"Part",len:"Length",wid:"Width",qty:"Qty",grain:"Grain",unit:"Unit",mat:"Material",
   p_body:"Side",p_ceil:"Ceiling",p_floor:"Floor",p_shelf:"Shelf",p_back:"Back fiber",
-  p_filler:"Filler",p_cornice:"Cornice",p_cornice_side:"Side cornice",p_patty:"Patty (skirting)",p_rail:"Rail",p_door:"Door",
+  p_filler:"Filler",p_cornice:"Cornice",p_cornice_side:"Cornice return",p_patty:"Patty (skirting)",p_cornice_f:"Front run cornice",p_cornice_s:"Side run cornice",p_patty_f:"Front run skirting",p_patty_s:"Side run skirting",p_rail:"Rail",p_door:"Door",
   grain_v:"Length",grain_h:"Cross",mdf:"MDF 18",fiber:"Fiber 4",door_mat:"Door (separate color)",
   mdf_double:"MDF double 36",mdf_pvc:"MDF + PVC",
   p_dw:"Drawer double-wall",p_side:"Side wall",p_toppanel:"Top panel",p_topin:"Inset top",p_boxtop:"Drawer box top",p_head:"Drawer head",p_fb:"Drawer front/back",
@@ -656,12 +708,12 @@ const I18N={
   designhint:"In per-unit mode you arrange each unit's content from bottom to top",
   sum_width:"Sum of unit widths",from_bottom:"Bottom to top",add_seg:"Add section",count:"Count",
   seg_shelf:"Shelf",seg_drawer:"Drawer",seg_raillong:"Long rail",seg_railhalf:"Half rail",seg_shoe:"Shoe rack",
-  side_filler:"Side filler",filler_none:"None",filler_left:"Left",filler_right:"Right",
+  side_filler:"Side filler",filler_none:"None",filler_left:"Left",filler_right:"Right",filler_both:"Both sides",
   door_design:"Door design",door_plain:"Plain",door_glass:"Glass + frame",door_frame:"Frame + wood",door_mirror:"Mirror",
   p_sidefiller:"Side filler",mirror_mat:"Mirror",glass_mat:"Glass + frame",
   ceilth:"Ceiling thickness (mm)",pattyh:"Bottom patty — height (mm)",pattymode:"Patty position",
-  pattyhhint:"0 = no patty",tape_legend:"A line under a number = that edge is PVC-banded (one line: one side • two lines: both)",tape_total:"Total tape",p_skirt:"Skirting",p_tvpanel:"MDF panel (background)",tv_part:"Section",tv_secw:"Section width",tv_low:"Lower cabinet",tv_lowh:"Lower height",tv_up:"Upper cabinet",tv_uph:"Upper height",tv_count:"Count",tv_none:"None",tv_door:"Door",tv_drawer:"Drawer",tv_open:"Open shelf",tv_top:"Add top",tv_pattylr:"Patty left & right",tv_hint:"Each block height is set inside its section",tv_pattyh:"Side patty height (mm)",tvk_mirror:"Mirror",tv_join:"Boundary with next section",tvj_separate:"Separate wall (column)",tvj_shared:"Shared wall",tvj_gap:"Gap with front filler",tv_gapw:"Gap width",tv_okh:"height filled",inset:"Inset",overlay:"Overlay",doors_per_l:"Doors per unit",tv_single:"Single 18",tv_double:"Double 36",tv_perunit:"Design each unit inside",tv_addseg:"segment",tv_tvtype:"TV",tv_pattyr:"Patty right",tv_pattyl:"Patty left",tv_type:"Section type",tv_sech:"Section height",tv_hasdrawer:"Has drawers",tv_dcount:"Drawer count",tv_shelves:"Shelves",tv_rail:"Rail",tv_dcols:"Drawers side by side",tv_mount:"Drawer face",solo_dh_each:"Or set each drawer height (top down)",solo_dh_row:"Drawer",solo_col:"Column",solo_wsum:"Sum of column widths",pattyh_short:"Patty",solo_colhint:"height • drawers",solo_col_each:"Each column: height, drawer count, and each drawer height (from right)",tv_auto:"auto",tv_autohint:"leave a height empty to absorb the rest of the wall",p_mirror:"Mirror",p_gapfiller:"Front filler (gap)",tvk_patty:"Patty / skirting",tvk_door:"Door cabinet",tvk_drawer:"Drawers",tvk_open:"Open shelves",tvk_panel:"MDF panel (background)",tvk_desk:"Desk top",tvk_empty:"Empty space",tvk_cornice:"Cornice",tvk_ceil:"Horizontal top/floor",tv_secd:"Section depth",tv_shared:"Shared wall with next section",tv_blocks:"Blocks (bottom to top)",tv_addblock:"block",tv_h:"Height",p_desk:"Desk top",tv_pattyside:"Side patty",tv_right:"Right",tv_left_s:"Left",tv_both:"Both sides",tv_base:"Base",tv_skirting:"Skirting",tv_lown:"Lower count",tv_upn:"Upper count",tv_ok:"Widths add up",tv_left:"Remaining",tv_over:"Over the wall",g_body:"Carcass",g_drawer:"Drawer",g_door:"Doors",g_other:"Other",tape_click:"Tap any number to change its banding: none → one line → two lines",qty_click:"You can edit the quantity by hand",sets:"Sets",sets_hint:"All quantities are multiplied by this",print_hint:"The browser blocked printing. Open the app in its own tab, or use Print → Save as PDF from the browser menu.",pattyio:"Between-out",pattyin:"Between-simple",pattyfr:"Front",project:"Project type",proj_title:"Projects",proj_name:"Customer name…",proj_save:"Save",proj_open:"Open",proj_copy:"Copy",proj_export:"File",proj_del:"Delete",proj_import:"↥ Import file",proj_empty:"No saved projects yet",proj_over:"A project with this name exists. Replace it?",proj_delq:"Delete this project?",proj_noname:"Type a name first",proj_loaded:"Opened",pjw:"Wardrobe",pjd:"Drawer unit",pjk:"Kitchen",kit_w:"Wall width (mm)",kit_shape:"Kitchen shape",kit_si:"Straight (I)",kit_sl:"Corner (L)",kit_su:"U-shape",kit_corner:"Corner deduction (mm)",kit_cornerhint:"Each corner takes that row's own depth (base 600 • wall 320) plus this value",kit_wall_a:"Main wall",kit_wall_b:"Second wall",kit_wall_c:"Third wall",kit_len:"Wall length (mm)",kit_units:"Units",kit_design:"Unit design",kit_dsimple:"Simple (all equal)",kit_dper:"Each unit separately",kit_designhint:"In 'each unit separately' you set every unit's width and contents",kit_add:"+ unit",kit_equal:"Split evenly",kit_sum:"Width sum",kit_type:"Type",kit_cnt:"Count",kit_doors2:"Doors",kit_wid:"Width",kit_k_shelf:"Shelves",kit_k_drawer:"Drawers",kit_k_open:"Open (no door)",kit_dwcut:"Drawer depth deduction",kit_nbase:"Base units",kit_nwall:"Wall units",kit_gap:"Gap under wall units (mm)",kit_base:"Base cabinets",kit_baseh:"Body height",kit_based:"Depth",kit_basen:"Units",kit_legh:"Leg height",kit_baseshelf:"Shelves per unit",kit_basedoors:"Doors per unit",kit_basehint:"Base units get two 100mm rails on top instead of a full top • kick plate at leg height",kit_wall:"Wall cabinets",kit_wallh:"Height",kit_walld:"Depth",kit_walln:"Units",kit_wallshelf:"Shelves per unit",kit_walldoors:"Doors per unit",kit_tall:"Tall column (oven / fridge / pantry)",kit_tallh:"Height",kit_talld:"Depth",kit_tallw:"Column width",kit_talln:"Columns",kit_tallshelf:"Shelves per column",kit_talldoors:"Doors per column",kit_tallhint:"Column widths come off the wall width; the rest is split between base and wall units",kit_top:"Countertop",kit_topd:"Countertop depth",kit_topth:"Countertop thickness",p_counter:"Countertop",p_kick:"Kick plate",p_rail_k:"Rail",counter_mat:"Countertop",g_base:"Base",g_wall:"Wall",g_tall:"Tall",kit_rowsum:"base and wall units are split from this width",solo_w:"Width (mm)",solo_h:"Height (mm)",solo_d:"Depth (mm)",solo_n:"Drawer count",solo_boxes:"Columns side by side",solo_top:"Top panel thickness",solo_side:"Side wall",solo_dh:"Drawer height (mm)",solo_hm:"Drawer front mount",solo_topmode:"Top mount",solo_topout:"Panel only",solo_topin:"Panel + inset top per column",solo_hin:"Inset",solo_hov:"Overlay",solo_hint:"Drawer height = total height ÷ count",shape:"Shape",shapei:"Straight (I)",shapel:"Corner (L)",shapeu:"U-shape",wall_a:"Wall",wall_b:"Wall B",l_side:"Side wall on which side?",usable:"Usable",corner_unit:"Corner",mid_panel:"Mid panel",cell:"Cell",save_png:"Save image",save_pdf:"Export PDF",unit_width:"Extra unit (optional)",optional:"optional",side_start:"Left",side_end:"Right",has_door:"With door",no_door:"No door",unitwidth_i:"Extra unit (optional)",add_unit:"Add unit",del_unit:"Delete unit",p_midpanel:"Middle divider",wall_left:"Left wall",wall_front:"Front wall",wall_right:"Right wall",cornerfiller:"Corner filler (mm)",cornermin:"Corner cabinet width (mm)",cornermid:"Corner mid filler (mm)",cornermidhint:"After the depth lost in the corner, so doors can open",wallclear:"Side patty deduction (mm) — 0 = none",p_cornerfiller:"Corner filler",p_cornermid:"Corner mid filler",doormount:"Door mount",dmov:"Overlay",dmin:"Inset",doormounthint:"Overlay: from full unit width • Inset: from inner width",pattysplit:"Patty split",psplitu:"Per unit",psplitc:"Connected",psplitb:"Both",pattysplithint:"Connected: one piece; if longer than sheet, two equal pieces",floormode:"Floor vs patty",
-  flooron:"On patty (18 visible)",floorfr:"Front (18 hidden)",
+  pattyhhint:"0 = no patty",tape_legend:"A line under a number = that edge is PVC-banded (one line: one side • two lines: both)",tape_total:"Total tape",p_skirt:"Skirting",p_tvpanel:"MDF panel (background)",tv_part:"Section",tv_secw:"Section width",tv_low:"Lower cabinet",tv_lowh:"Lower height",tv_up:"Upper cabinet",tv_uph:"Upper height",tv_count:"Count",tv_none:"None",tv_door:"Door",tv_drawer:"Drawer",tv_open:"Open shelf",tv_top:"Add top",tv_pattylr:"Patty left & right",tv_hint:"Each block height is set inside its section",tv_pattyh:"Side patty height (mm)",tvk_mirror:"Mirror",tv_join:"Boundary with next section",tvj_separate:"Separate wall (column)",tvj_shared:"Shared wall",tvj_gap:"Gap with front filler",tv_gapw:"Gap width",tv_okh:"height filled",inset:"Inset",overlay:"Overlay",doors_per_l:"Doors per unit",tv_single:"Single 18",tv_double:"Double 36",tv_perunit:"Design each unit inside",tv_addseg:"segment",tv_tvtype:"TV",tv_pattyr:"Patty right",tv_pattyl:"Patty left",tv_type:"Section type",tv_sech:"Section height",tv_hasdrawer:"Has drawers",tv_dcount:"Drawer count",tv_shelves:"Shelves",tv_rail:"Rail",tv_dcols:"Drawers side by side",tv_mount:"Drawer face",solo_dh_each:"Or set each drawer height (top down)",solo_dh_row:"Drawer",solo_col:"Column",solo_wsum:"Sum of column widths",pattyh_short:"Patty",solo_colhint:"height • drawers",solo_col_each:"Each column: height, drawer count, and each drawer height (from right)",tv_auto:"auto",tv_autohint:"leave a height empty to absorb the rest of the wall",p_mirror:"Mirror",p_gapfiller:"Front filler (gap)",tvk_patty:"Patty / skirting",tvk_door:"Door cabinet",tvk_drawer:"Drawers",tvk_open:"Open shelves",tvk_panel:"MDF panel (background)",tvk_desk:"Desk top",tvk_empty:"Empty space",tvk_cornice:"Cornice",tvk_ceil:"Horizontal top/floor",tv_secd:"Section depth",tv_shared:"Shared wall with next section",tv_blocks:"Blocks (bottom to top)",tv_addblock:"block",tv_h:"Height",p_desk:"Desk top",tv_pattyside:"Side patty",tv_right:"Right",tv_left_s:"Left",tv_both:"Both sides",tv_base:"Base",tv_skirting:"Skirting",tv_lown:"Lower count",tv_upn:"Upper count",tv_ok:"Widths add up",tv_left:"Remaining",tv_over:"Over the wall",g_body:"Carcass",g_drawer:"Drawer",g_door:"Doors",g_other:"Other",tape_click:"Tap any number to change its banding: none → one line → two lines",qty_click:"You can edit the quantity by hand",sets:"Sets",sets_hint:"All quantities are multiplied by this",print_hint:"The browser blocked printing. Open the app in its own tab, or use Print → Save as PDF from the browser menu.",pattyio:"Between-out",pattyin:"Between-simple",pattyfr:"Front",project:"Project type",proj_title:"Projects",proj_name:"Customer name…",proj_save:"Save",proj_open:"Open",proj_copy:"Copy",proj_export:"File",proj_del:"Delete",proj_import:"↥ Import file",proj_empty:"No saved projects yet",proj_over:"A project with this name exists. Replace it?",proj_delq:"Delete this project?",proj_noname:"Type a name first",proj_loaded:"Opened",pjw:"Wardrobe",pjd:"Drawer unit",pjk:"Kitchen",kit_w:"Wall width (mm)",kit_shape:"Kitchen shape",kit_si:"Straight (I)",kit_sl:"Corner (L)",kit_su:"U-shape",kit_corner:"Corner deduction (mm)",kit_cornerhint:"At a corner the base-cabinet depth comes off the front wall, plus this value",kit_wall_a:"Main wall",kit_wall_b:"Second wall",kit_wall_c:"Third wall",kit_len:"Wall length (mm)",kit_units:"Units",kit_totalh:"Total wall height (mm)",kit_body:"Side panels",kit_bshared:"Shared (one run)",kit_bsep:"Separate (own sides per unit)",kit_bodyhint:"Shared: two outer sides and one 18mm divider between sections",kit_tall_s:"Tall",kit_unit:"Unit",kit_addblock:"+ block",kit_bodyh:"Body height",kit_autoh:"Auto height",p_hdiv:"Mid floor",kb_door:"Door cabinet",kb_drawer:"Drawers",kb_open:"Open shelves",kb_fridge:"Fridge space",kb_oven:"Oven / microwave space",kb_empty:"Empty space",kit_design:"Unit design",kit_dsimple:"Simple (all equal)",kit_dper:"Each unit separately",kit_designhint:"In 'each unit separately' you set every unit's width and contents",kit_add:"+ unit",kit_equal:"Split evenly",kit_sum:"Width sum",kit_type:"Type",kit_cnt:"Count",kit_doors2:"Doors",kit_wid:"Width",kit_k_shelf:"Shelves",kit_k_drawer:"Drawers",kit_k_open:"Open (no door)",kit_dwcut:"Drawer depth deduction",kit_nbase:"Base units",kit_nwall:"Wall units",kit_gap:"Gap under wall units (mm)",kit_base:"Base cabinets",kit_baseh:"Total height with counter",kit_based:"Depth",kit_basen:"Units",kit_legh:"Leg height",kit_baseshelf:"Shelves (default)",kit_basedoors:"Doors (default)",kit_basehint:"Base units get two 100mm rails on top instead of a full top • kick plate at leg height",kit_wall:"Wall cabinets",kit_wallh:"Height",kit_walld:"Depth",kit_walln:"Units",kit_wallshelf:"Shelves (default)",kit_walldoors:"Doors (default)",kit_tall:"Tall column (fridge / oven / pantry)",kit_tallh:"Tall column total height",kit_talld:"Depth",kit_tallw:"Column width",kit_tallside:"Column side",kit_talln:"Columns",kit_tallshelf:"Shelves per column",kit_talldoors:"Doors per column",kit_tallhint:"Column widths come off the front wall • leave the height empty to reach the ceiling",kit_top:"Countertop",kit_topd:"Countertop depth",kit_topth:"Countertop thickness",p_counter:"Countertop",p_kick:"Kick plate",p_rail_k:"Rail",counter_mat:"Countertop",g_base:"Base",g_wall:"Wall",g_tall:"Tall",kit_rowsum:"base and wall units are split from this width",solo_w:"Width (mm)",solo_h:"Height (mm)",solo_d:"Depth (mm)",solo_n:"Drawer count",solo_boxes:"Columns side by side",solo_top:"Top panel thickness",solo_side:"Side wall",solo_dh:"Drawer height (mm)",solo_hm:"Drawer front mount",solo_topmode:"Top mount",solo_topout:"Panel only",solo_topin:"Panel + inset top per column",solo_hin:"Inset",solo_hov:"Overlay",solo_hint:"Drawer height = total height ÷ count",shape:"Shape",shapei:"Straight (I)",shapel:"Corner (L)",shapeu:"U-shape",wall_a:"Wall",wall_b:"Wall B",l_side:"Side wall on which side?",usable:"Usable",corner_unit:"Corner",mid_panel:"Mid panel",cell:"Cell",save_png:"Save image",save_pdf:"Export PDF",unit_width:"Extra unit (optional)",optional:"optional",side_start:"Left",side_end:"Right",has_door:"With door",no_door:"No door",unitwidth_i:"Extra unit (optional)",add_unit:"Add unit",del_unit:"Delete unit",p_midpanel:"Middle divider",wall_left:"Left wall",wall_front:"Front wall",wall_right:"Right wall",frontfiller:"Front inner filler (mm)",cornerdoorcut:"Front run fitting gap (mm)",frontfillerhint:"Only in wall-to-wall mode • 0 = none",p_frontfiller:"Front run filler",fillerseen:"Filler over the 18",fs_hidden:"Hidden — filler covers the body 18 (68)",fs_seen:"Visible — body 18 stays exposed (50)",cornerowner:"Corner: which run is continuous?",co_side:"Side wall (front wall is shortened)",co_front:"Front wall, wall to wall (sides are shortened)",cornerownerhint:"Wall to wall: depth + filler come off the side walls",cornerfiller:"Corner gap (mm)",cornermin:"Corner cabinet width (mm)",cornermid:"Corner mid filler (mm)",cornermidhint:"After the depth lost in the corner, so doors can open",wallclear:"Clearance deduction (mm) — 0 = none",p_cornerfiller:"Corner filler",p_cornermid:"Corner mid filler",doormount:"Door mount",dmov:"Overlay",dmin:"Inset",doormounthint:"Overlay: from full unit width • Inset: from inner width",pattysplit:"Patty split",psplitu:"Per unit",psplitc:"Connected",psplitb:"Both",pattysplithint:"Connected: one piece; if longer than sheet, two equal pieces",floormode:"Bottom patty 18",
+  flooron:"Visible — floor on the patty",floorfr:"Hidden — patty in front of floor",
   floorhint:"If patty is front and depth is 600, floor depth is reduced by 18",
   preview:"Preview layout",confirm:"Confirm & split",confirmq:"Layout correct? Confirm to see the cutting list",
   section:"Side section",c_depth:"Body depth",depth:"Depth",floor:"Floor",view_doors:"Doors",view_inside:"Inside",view_3d:"3D",view_3d_open:"3D open",view_plan:"Plan",
@@ -727,6 +779,7 @@ function renderUnitSeg(){
   chosenN=+b.dataset.n; document.getElementById('unitManual').value=''; unitPlans=[]; manualUnits=false; renderUnitSeg();
   if(typeof renderDesigner==='function') renderDesigner();
   });
+  updateHints();
   const sum=document.getElementById('iSummary');
   if(sum){
   if(shape!=='I'){ sum.style.display='none'; }
@@ -762,19 +815,46 @@ function wallUnitCount(key,len){
   return manual&&manual>0 ? manual : autoUnitCount(len);
 }
 
+/* راهنماهای زیر فیلدها را تازه کن */
+function updateHints(){
+  const cmh=document.getElementById('cmHint');
+  if(cmh){
+  const Hv=+(document.getElementById('wallH')||{}).value||0;
+  const ct=+(document.getElementById('ceilTh')||{}).value||0;
+  const cv=+(document.getElementById('cornice')||{}).value||0;
+  const fr=(document.getElementById('corniceMode')||{value:'above'}).value==='front';
+  cmh.textContent = fr ? `${t('c_bh')} = ${Hv} − ${cv} = ${Math.max(0,Hv-cv)}`
+  : `${t('c_bh')} = ${Hv} − ${ct} − ${cv} = ${Math.max(0,Hv-ct-cv)}`;
+  }
+  const cfh=document.getElementById('cfHint');
+  if(cfh){
+  const cfv=+(document.getElementById('cornerFiller')||{}).value||0;
+  const add = (shape!=='I' && cornerOwner()==='front' && fillerSeenHidden()) ? T : 0;
+  cfh.textContent = add ? `${t('p_cornerfiller')} = ${cfv} + ${T} = ${cfv+T}`
+  : `${t('p_cornerfiller')} = ${cfv}`;
+  }
+}
+(function(){
+  ['wallH','ceilTh','cornice','corniceMode','cornerFiller','fillerSeen'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el){ el.addEventListener('input', updateHints); el.addEventListener('change', updateHints); }
+  });
+  updateHints();
+})();
 function renderWalls(){
   const box=document.getElementById('wallsBox');
   const cbox=document.getElementById('cornerBox');
+  const cobox=document.getElementById('cornerOwnerBox');
   const singleWall=document.getElementById('wallW').parentElement;
   const unitField=document.getElementById('unitSeg').parentElement;
   if(shape==='I'){
-  box.innerHTML=''; cbox.style.display='none'; singleWall.style.display='';
+  box.innerHTML=''; cbox.style.display='none'; if(cobox) cobox.style.display='none'; singleWall.style.display='';
   unitField.style.display='';
   return;
   }
   singleWall.style.display='none';
   unitField.style.display='none';
-  cbox.style.display='block';
+  cbox.style.display='block'; if(cobox) cobox.style.display='block';
 
   const segs=wallSegments();
   let html='';
@@ -794,7 +874,16 @@ function renderWalls(){
   const n=sp.n;
   const uw=sp.w;
   const mine=unitLayout().filter(u=>u.wallKey===k);
-  const summary=mine.length?mine.map(u=>u.width).join(' + '):`${n} × ${uw}`;
+  let summary=mine.length?mine.map(u=>u.width).join(' + '):`${n} × ${uw}`;
+  /* پاتی‌های گوشه را هم در لیست تقسیمات نشان بده */
+  if(shape!=='I' && cornerOwner()==='front'){
+  const cfv=+document.getElementById('cornerFiller').value||50;
+  const ffv=+document.getElementById('frontFillerW').value||0;
+  const nC = shape==='L' ? 1 : 2;
+  const chip=(txt)=>` <span style="opacity:.7;font-size:11px">+ ${txt}</span>`;
+  if(seg.corner){ if(ffv>0) summary+=chip(`${t('p_frontfiller')} ${ffv}${nC>1?` × ${nC}`:''}`); }
+  else if(cfv>0) summary+=chip(`${t('p_cornerfiller')} ${cfv+T}`);
+  }
   html+=`<div style="border:1px solid var(--line);border-radius:9px;padding:10px;margin-bottom:8px;background:var(--paper)">
   <div style="font-size:12px;color:var(--accent);font-weight:600;margin-bottom:6px">${seg.name}${seg.corner?' ⌐':''}</div>
   <div class="row2">
@@ -869,6 +958,50 @@ function wallClearVal(){
   const v=el?+el.value:WALL_CLEAR;
   return isNaN(v)?WALL_CLEAR:Math.max(0,v);
 }
+/* گوشه: کدام دیوار سرتاسری است — side (پیش‌فرض، مثل قبل) یا front (دیوار تا دیوار) */
+function cornerOwner(){
+  const el=document.getElementById('cornerOwner');
+  return (el && el.value==='front') ? 'front' : 'side';
+}
+/* در حالت دیوار تا دیوار: شماره‌ی یونیت‌های سرِ دیوار روبه‌رو (کنار گوشه) */
+/* کسر گوشه بین همه‌ی درهای دیوار روبه‌رو پخش می‌شود تا درها میزون باشند */
+function frontDoorCutShare(layout, doorsOf){
+  if(shape==='I' || cornerOwner()!=='front') return {key:null, per:0};
+  const f=wallSegments().find(x=>x.corner);
+  if(!f) return {key:null, per:0};
+  const ends = f.cornerAt==='both' ? 2 : (f.cornerAt?1:0);
+  let nd=0; layout.forEach((u,i)=>{ if(u.wallKey===f.key) nd+=doorsOf(i); });
+  if(nd<=0||ends<=0) return {key:f.key, per:0};
+  return {key:f.key, per:(cornerDoorCut()*ends)/nd};
+}
+/* همه‌ی یونیت‌های دیوار روبه‌رو (برای عمق رف) */
+/* در حالت دیوار تا دیوار: این یونیت مال کمد روبه‌روست یا کناری */
+function wallTagged(){ return shape!=='I' && cornerOwner()==='front'; }
+function frontWallKey(){ const f=wallSegments().find(x=>x.corner); return f?f.key:null; }
+function frontWallUnits(layout){
+  if(shape==='I' || cornerOwner()!=='front') return [];
+  const f=wallSegments().find(x=>x.corner);
+  if(!f) return [];
+  const idx=[]; layout.forEach((u,i)=>{ if(u.wallKey===f.key) idx.push(i); });
+  return idx;
+}
+function frontEndUnits(layout){
+  if(shape==='I' || cornerOwner()!=='front') return [];
+  const f=wallSegments().find(x=>x.corner);
+  if(!f) return [];
+  const idx=[]; layout.forEach((u,i)=>{ if(u.wallKey===f.key) idx.push(i); });
+  if(!idx.length) return [];
+  const out=[];
+  if(f.cornerAt==='both'||f.cornerAt==='start') out.push(idx[0]);
+  if(f.cornerAt==='both'||f.cornerAt==='end') out.push(idx[idx.length-1]);
+  return [...new Set(out)];
+}
+/* ۱۸ فیلر کناری: پنهان (فیلر روی ۱۸ می‌آید) یا دیده شود (فیلر روی بدنه می‌نشیند) */
+function fillerSeenHidden(){
+  const e=document.getElementById('fillerSeen');
+  return !(e && e.value==='seen');
+}
+function cornerDoorCut(){ const e=document.getElementById('cornerDoorCut'); const v=e?+e.value:50; return isNaN(v)?0:Math.max(0,v); }
 function wallSegments(){
   const depth=+document.getElementById('bodyDepth').value||582;
   const cf=+document.getElementById('cornerFiller').value||50;
@@ -879,40 +1012,52 @@ function wallSegments(){
   return [{key:'A', name:t('wall_a'), len:cut(raw), corner:false, cornerAt:null,
   eq:`${raw}${wc?` − ${wc}`:''} = ${cut(raw)}`}];
   }
+  const fw = cornerOwner()==='front';            // دیوار روبه‌رو سرتاسری
+  const fullD = depth + T;   // عمق کامل کمد روبه‌رو؛ انتخاب ۱۸ فیلر روی سایز کمد اثر ندارد
+  /* کسر پاتی کناری (پیش‌فرض ۱۰۰) هر دو پاتی را پوشانده: ۵۰ سر باز + ۵۰ گوشه،
+     پس فیلر گوشه دوباره کم نمی‌شود */
+  const sideLen=(raw)=> fw ? Math.max(0, cut(raw)-fullD) : cut(raw);
+  const sideEq=(raw)=> fw
+  ? `${raw}${wc?` − ${wc}`:''} − ${depth} − ${T} = ${sideLen(raw)}`
+  : `${raw}${wc?` − ${wc}`:''} = ${cut(raw)}`;
   if(shape==='L'){
-  const fRaw=wallLens.A, fLen=Math.max(0,fRaw-depth-2*cf);
+  const fCut = fw ? cornerDoorCut() : 0;   // کسر جاگذاری کمد روبه‌رو
+  const fRaw=wallLens.A, fLen= fw ? Math.max(0,fRaw-fCut) : Math.max(0,fRaw-depth-2*cf);
   const sRaw=wallLens.B;
-  const front={key:'A', name:t('wall_front'), len:fLen, corner:true, cornerAt:null,
-  eq:`${fRaw} − ${depth} − ${2*cf} = ${fLen}`};
-  const side={key:'B', name:lSide==='left'?t('wall_left'):t('wall_right'), len:cut(sRaw),
-  corner:false, cornerAt: lSide==='left'?'end':'start',
-  eq:`${sRaw}${wc?` − ${wc}`:''} = ${cut(sRaw)}`};
+  const front={key:'A', name:t('wall_front'), len:fLen, corner:true,
+  cornerAt: fw ? (lSide==='left'?'start':'end') : null,
+  eq: fw ? (fCut?`${fRaw} − ${fCut/2} − ${fCut/2} = ${fLen}`:`${fRaw} = ${fLen}`) : `${fRaw} − ${depth} − ${2*cf} = ${fLen}`};
+  const side={key:'B', name:lSide==='left'?t('wall_left'):t('wall_right'), len:sideLen(sRaw),
+  corner:false, cornerAt: fw ? null : (lSide==='left'?'end':'start'),
+  eq:sideEq(sRaw)};
   return lSide==='left' ? [side,front] : [front,side];
   }
-  const fRaw=wallLens.B, fLen=Math.max(0,fRaw-2*depth-2*cf);
+  const fCutU = fw ? cornerDoorCut() : 0;   // کسر جاگذاری کمد روبه‌رو
+  const fRaw=wallLens.B, fLen= fw ? Math.max(0,fRaw-fCutU) : Math.max(0,fRaw-2*depth-2*cf);
   return [
-  {key:'A', name:t('wall_left'),  len:cut(wallLens.A), corner:false, cornerAt:'end',
-  eq:`${wallLens.A}${wc?` − ${wc}`:''} = ${cut(wallLens.A)}`},
-  {key:'B', name:t('wall_front'), len:fLen, corner:true, cornerAt:null,
-  eq:`${fRaw} − ${depth} − ${depth} − ${2*cf} = ${fLen}`},
-  {key:'C', name:t('wall_right'), len:cut(wallLens.C), corner:false, cornerAt:'start',
-  eq:`${wallLens.C}${wc?` − ${wc}`:''} = ${cut(wallLens.C)}`}
+  {key:'A', name:t('wall_left'),  len:sideLen(wallLens.A), corner:false,
+  cornerAt: fw?null:'end', eq:sideEq(wallLens.A)},
+  {key:'B', name:t('wall_front'), len:fLen, corner:true, cornerAt: fw?'both':null,
+  eq: fw ? (fCutU?`${fRaw} − ${fCutU/2} − ${fCutU/2} = ${fLen}`:`${fRaw} = ${fLen}`) : `${fRaw} − ${depth} − ${depth} − ${2*cf} = ${fLen}`},
+  {key:'C', name:t('wall_right'), len:sideLen(wallLens.C), corner:false,
+  cornerAt: fw?null:'start', eq:sideEq(wallLens.C)}
   ];
 }
 function totalUsableWall(){ return wallSegments().reduce((a,w)=>a+w.len,0); }
 
 function wallSplit(seg){
   const cornerMin=+document.getElementById('cornerMin').value||1150;
-  const hasCornerUnit = shape!=='I' && seg.cornerAt && seg.len>cornerMin;
+  const cornerN = seg.cornerAt==='both' ? 2 : (seg.cornerAt?1:0);
+  const hasCornerUnit = shape!=='I' && cornerN>0 && seg.len>cornerMin*cornerN;
   const extraW = shape==='I' ? (+document.getElementById('unitWidthI').value||0) : (wallUnitWidth[seg.key]||0);
   let rem = seg.len;
-  if(hasCornerUnit) rem -= cornerMin;
+  if(hasCornerUnit) rem -= cornerMin*cornerN;
   const hasExtra = extraW>0 && rem>extraW;
   if(hasExtra) rem -= extraW;
   const manual = shape==='I' ? chosenN : (wallUnitCounts[seg.key]||0);
   const n = (manual&&manual>0) ? manual : autoUnitCount(rem);
   const w = rem>0 ? Math.round(rem/n) : 0;
-  return {hasCornerUnit, cornerMin, hasExtra, extraW, n, w};
+  return {hasCornerUnit, cornerMin, cornerN, hasExtra, extraW, n, w};
 }
 
 function unitLayout(){
@@ -920,7 +1065,7 @@ function unitLayout(){
   wallSegments().forEach(seg=>{
   const s=wallSplit(seg);
   const rest=[];
-  let remLen = seg.len - (s.hasCornerUnit?s.cornerMin:0) - (s.hasExtra?s.extraW:0);
+  let remLen = seg.len - (s.hasCornerUnit?s.cornerMin*s.cornerN:0) - (s.hasExtra?s.extraW:0);
   for(let i=0;i<s.n;i++){
   const wid = (i===s.n-1) ? Math.max(0, remLen - s.w*(s.n-1)) : s.w;
   rest.push({wallKey:seg.key, wallName:seg.name, width:wid, isCorner:false});
@@ -930,9 +1075,10 @@ function unitLayout(){
   const side = shape==='I' ? extraSideI : (wallExtraSide[seg.key]||'end');
   if(side==='start') rest.unshift(ex); else rest.push(ex);
   }
-  const cornerUnit={wallKey:seg.key, wallName:seg.name, width:s.cornerMin, isCorner:true};
-  if(s.hasCornerUnit && seg.cornerAt==='start') out.push(cornerUnit, ...rest);
-  else if(s.hasCornerUnit) out.push(...rest, cornerUnit);
+  const cu=()=>({wallKey:seg.key, wallName:seg.name, width:s.cornerMin, isCorner:true});
+  if(s.hasCornerUnit && seg.cornerAt==='both') out.push(cu(), ...rest, cu());
+  else if(s.hasCornerUnit && seg.cornerAt==='start') out.push(cu(), ...rest);
+  else if(s.hasCornerUnit) out.push(...rest, cu());
   else out.push(...rest);
   });
   return out;
@@ -949,6 +1095,36 @@ function segTypeLabel(tp){
   return {drawer:t('seg_drawer'),rail_long:t('seg_raillong'),rail_half:t('seg_railhalf'),shelf:t('seg_shelf'),shoe:t('seg_shoe')}[tp]||tp;
 }
 
+/* فیلرهای کناری خودکار: سر هر دیوار کناری در حالت دیوار تا دیوار */
+/* یونیت سرِ دیوار روبه‌رو: کمد کناری جلویش ایستاده و پاتی ۱۵۰ هم تویش است */
+function frontEndGeom(depthBody){
+  const cf=+(document.getElementById('cornerFiller')||{value:50}).value||0;
+  return { hide: depthBody + T,                 // عمق کمد کناری که جلوی آن است
+           out : cf + (fillerSeenHidden()?T:0)  // آن مقدار از پاتی که بیرون می‌زند
+         };
+}
+function autoFillers(layout){
+  const out=layout.map(()=>'none');
+  if(shape==='I' || cornerOwner()!=='front') return out;
+  wallSegments().filter(sg=>!sg.corner).forEach(sg=>{
+  const idx=[]; layout.forEach((u,i)=>{ if(u.wallKey===sg.key) idx.push(i); });
+  if(!idx.length) return;
+  if(idx.length===1) out[idx[0]]='both';
+  else { out[idx[0]]='left'; out[idx[idx.length-1]]='right'; }
+  });
+  return out;
+}
+function autoFillerW(){
+  const cf=+(document.getElementById('cornerFiller')||{value:50}).value||0;
+  return cf + (fillerSeenHidden()?T:0);
+}
+function applyAutoFillers(){
+  const layout=unitLayout(), auto=autoFillers(layout), fw=autoFillerW();
+  unitPlans.forEach((u,i)=>{
+  if(u.fillerAuto===false) return;          // دستی عوض شده، دست نزن
+  u.filler=auto[i]||'none'; u.fillerW=fw; u.fillerAuto=true;
+  });
+}
 function ensureUnitPlans(){
   const layout=unitLayout();
   if(manualUnits && unitPlans.length){
@@ -959,6 +1135,7 @@ function ensureUnitPlans(){
   if(u.doorCount===undefined) u.doorCount=2;
   if(u.midPanel===undefined) u.midPanel=0;
   });
+  applyAutoFillers();
   return;
   }
   if(unitPlans.length!==layout.length){
@@ -974,6 +1151,7 @@ function ensureUnitPlans(){
   if(u.doorCount===undefined) u.doorCount=2;
   if(u.midPanel===undefined) u.midPanel=0;
   });
+  applyAutoFillers();
 }
 
 function renderDesigner(){
@@ -1052,6 +1230,7 @@ function renderDesigner(){
   <option value="none" ${u.filler==='none'?'selected':''}>${t('filler_none')}</option>
   <option value="left" ${u.filler==='left'?'selected':''}>${t('filler_left')}</option>
   <option value="right" ${u.filler==='right'?'selected':''}>${t('filler_right')}</option>
+  <option value="both" ${u.filler==='both'?'selected':''}>${t('filler_both')}</option>
   </select>
   ${u.filler!=='none'?`<input type="number" data-ufw="${i}" value="${u.fillerW}" title="${t('wid')}" style="width:64px;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-family:inherit;font-size:12.5px">`:'<span style="width:64px"></span>'}
   </div>
@@ -1076,8 +1255,8 @@ function renderDesigner(){
   });
   panel.innerHTML=html;
 
-  panel.querySelectorAll('[data-uf]').forEach(el=>el.onchange=e=>{unitPlans[+e.target.dataset.uf].filler=e.target.value;renderDesigner();});
-  panel.querySelectorAll('[data-ufw]').forEach(el=>el.onchange=e=>{unitPlans[+e.target.dataset.ufw].fillerW=+e.target.value||18;});
+  panel.querySelectorAll('[data-uf]').forEach(el=>el.onchange=e=>{const u=unitPlans[+e.target.dataset.uf];u.filler=e.target.value;u.fillerAuto=false;renderDesigner();});
+  panel.querySelectorAll('[data-ufw]').forEach(el=>el.onchange=e=>{const u=unitPlans[+e.target.dataset.ufw];u.fillerW=+e.target.value||18;u.fillerAuto=false;});
   panel.querySelectorAll('[data-ud]').forEach(el=>el.onchange=e=>{unitPlans[+e.target.dataset.ud].door=e.target.value;});
   panel.querySelectorAll('[data-udc]').forEach(el=>el.onchange=e=>{unitPlans[+e.target.dataset.udc].doorCount=+e.target.value;renderDesigner();});
   panel.querySelectorAll('[data-uhd]').forEach(el=>el.onchange=e=>{
@@ -1146,7 +1325,15 @@ function doorsPerGlobal(){ return +document.getElementById('doorsPer').value||2;
 
 function addPatty(P, split, pattyH, wall, innerWidths, sheetLen){
   if(pattyH<=0) return;
-  const doUnit = ()=> innerWidths.forEach(iw=>P('p_patty', iw, pattyH, 1, 'h', 'mdf'));
+  /* فیلر روی ۱۸ بنشیند (پنهان) → پاتی عرض داخلی (۳۶ کمتر)
+     فیلر کنار بنشیند (۱۸ دیده شود) → پاتی دقیقاً به عرض یونیت */
+  const tagged = wallTagged();
+  const fullW = (tagged && !fillerSeenHidden());
+  const lay = tagged ? unitLayout() : null, fk = tagged ? frontWallKey() : null;
+  const doUnit = ()=> innerWidths.forEach((iw,i)=>{
+  const key = tagged ? ((lay[i]&&lay[i].wallKey===fk)?'p_patty_f':'p_patty_s') : 'p_patty';
+  P(key, fullW?(iw+2*T):iw, pattyH, 1, 'h', 'mdf');
+  });
   const doConnected = ()=>{
   if(wall<=sheetLen){ P('p_patty', wall, pattyH, 1, 'h', 'mdf'); }
   else { const half=Math.round(wall/2); P('p_patty', half, pattyH, 2, 'h', 'mdf'); }
@@ -1664,14 +1851,19 @@ function drawSolo(r){
 
 /* =================== آشپزخانه (پروژه‌ی جدا) ===================
    هیچ ربطی به معادله‌های کمد و کشو ندارد؛ کد خودش را دارد. */
-const KIT_RAIL=100;          // عرض کلاف بالای یونیت زمینی
-let KIT_SHAPE='I', KIT_LSIDE='right', KIT_DESIGN='simple';
-const KIT_W={
-  A:{len:3000,b:true,w:true,nb:0,nw:0,exb:0,exbs:'end',exw:0,exws:'end',bu:[],wu:[]},
-  B:{len:2400,b:true,w:true,nb:0,nw:0,exb:0,exbs:'end',exw:0,exws:'end',bu:[],wu:[]},
-  C:{len:2400,b:true,w:true,nb:0,nw:0,exb:0,exbs:'end',exw:0,exws:'end',bu:[],wu:[]}
-};
-function kitVal(id,d){ const el=document.getElementById(id); const v=el?+el.value:d; return isNaN(v)?d:v; }
+const KIT_RAIL=100;                 // عرض کلاف بالای یونیت زمینی
+const KIT_ROWS=['base','tall','wall'];
+let KIT_SHAPE='I', KIT_LSIDE='right', KIT_DESIGN='simple', KIT_BODY='shared';
+function kitBlank(){ return {len:3000,
+  b:true, t:false, w:true,
+  nb:0, nt:0, nw:0,
+  exb:0, exbs:'end', ext:0, exts:'end', exw:0, exws:'end',
+  bu:[], tu:[], wu:[]}; }
+const KIT_W={A:kitBlank(), B:kitBlank(), C:kitBlank()};
+KIT_W.B.len=2400; KIT_W.C.len=2400;
+
+function kitVal(id,d){ const el=document.getElementById(id); if(!el) return d; const v=+el.value; return (el.value===''||isNaN(v))?d:v; }
+function kitRaw(id){ const el=document.getElementById(id); return el?el.value.trim():''; }
 function kitOn(id){ const el=document.getElementById(id); return !!(el&&el.checked); }
 function kitKeys(){ return KIT_SHAPE==='I'?['A']:(KIT_SHAPE==='L'?['A','B']:['A','B','C']); }
 function kitOrder(){ return KIT_SHAPE==='L' ? (KIT_LSIDE==='left'?['B','A']:['A','B']) : kitKeys(); }
@@ -1682,42 +1874,67 @@ function kitWallName(k){
   return k==='B'?t('wall_right'):t('wall_left');
 }
 function kitCorners(){ return KIT_SHAPE==='L'?1:(KIT_SHAPE==='U'?2:0); }
-function kitTallW(){ return kitOn('kitTallOn') ? kitVal('kitTallW',600)*Math.max(1,kitVal('kitTallN',1)) : 0; }
-function kitHas(key,kind){ return (kind==='base') ? KIT_W[key].b!==false : KIT_W[key].w!==false; }
-/* عمق گوشه = عمق کابینت زمینی، تا زمینی و دیواری هم‌تراز بمانند */
-function kitCornerD(){ return kitOn('kitBaseOn') ? kitVal('kitBaseD',600) : kitVal('kitWallD',320); }
+function kitRowOn(kind){ return kind==='base'?kitOn('kitBaseOn'):(kind==='tall'?kitOn('kitTallOn'):kitOn('kitWallOn')); }
+function kitF(kind,pre){ return pre + (kind==='base'?'b':(kind==='tall'?'t':'w')); }
+function kitListKey(kind){ return kind==='base'?'bu':(kind==='tall'?'tu':'wu'); }
+function kitHas(key,kind){ return kitRowOn(kind) && KIT_W[key][kind==='base'?'b':(kind==='tall'?'t':'w')]!==false; }
+
+/* ---------- ارتفاع‌ها ---------- */
+function kitBaseTotal(){ return kitVal('kitBaseH',920); }          // زمینی با صفحه
+function kitLegH(){ return kitVal('kitLegH',100); }
+function kitTopTh(){ return kitOn('kitTopOn') ? kitVal('kitTopTh',40) : 0; }
+function kitBaseBody(){ return Math.max(0, kitBaseTotal()-kitLegH()-kitTopTh()); }
+function kitTotalH(){ return kitVal('kitTotalH',2700); }
+function kitGap(){ return kitVal('kitGap',650); }
+function kitWallAuto(){ return Math.max(0, kitTotalH()-kitBaseTotal()-kitGap()); }
+function kitWallH(){ return kitRaw('kitWallH')!=='' ? kitVal('kitWallH',kitWallAuto()) : kitWallAuto(); }
+function kitTallTotal(){ return kitRaw('kitTallH')!=='' ? kitVal('kitTallH',kitTotalH()) : kitTotalH(); }
+function kitRowH(kind){
+  if(kind==='base') return kitBaseBody();
+  if(kind==='tall') return Math.max(0, kitTallTotal()-kitLegH());
+  return kitWallH();
+}
+function kitRowD(kind){
+  if(kind==='base') return kitVal('kitBaseD',600);
+  if(kind==='tall') return kitVal('kitTallD',600);
+  return kitVal('kitWallD',320);
+}
+
+/* ---------- عرض‌ها ---------- */
+function kitRunOf(key,kind){
+  const list=kitUnits(key,kind);
+  return list.reduce((a,u)=>a+(+u.w||0),0);
+}
+function kitTallRun(key){ return kitHas(key,'tall') ? kitRunOf(key,'tall') : 0; }
+function kitCornerD(){ return kitRowOn('base') ? kitVal('kitBaseD',600) : kitRowD('wall'); }
 function kitCornerCut(){ return kitCorners()*(kitCornerD()+kitVal('kitCorner',0)); }
-function kitUsable(key){
+/* عرض مفید هر دیوار برای یک ردیف (قدبلند جای زمینی و دیواری را می‌گیرد) */
+function kitUsable(key,kind){
   const len=+KIT_W[key].len||0;
-  if(key!=='A') return Math.max(0,len);
-  return Math.max(0, len - kitCornerCut() - kitTallW());
+  let u = (key==='A') ? len-kitCornerCut() : len;
+  if(kind!=='tall') u -= kitTallRun(key);
+  return Math.max(0,u);
 }
-/* معادله‌ی هر دیوار، مثل کمد */
-function kitEq(key){
-  const len=+KIT_W[key].len||0;
-  if(key!=='A') return `${len}`;
-  const bits=[len];
-  if(kitCornerCut()>0) bits.push(`− ${kitCornerCut()}`);
-  if(kitTallW()>0) bits.push(`− ${kitTallW()}`);
-  return bits.length>1 ? `${bits.join(' ')} = ${kitUsable(key)}` : `${len}`;
+function kitEq(key,kind){
+  const len=+KIT_W[key].len||0, bits=[len];
+  if(key==='A'&&kitCornerCut()>0) bits.push(`− ${kitCornerCut()}`);
+  if(kind!=='tall'&&kitTallRun(key)>0) bits.push(`− ${kitTallRun(key)}`);
+  return bits.length>1 ? `${bits.join(' ')} = ${kitUsable(key,kind)}` : `${len}`;
 }
-/* تعداد خودکار یونیت: بازه‌ی 500 تا 900 */
-function kitAutoN(us){ return Math.max(1, Math.round(us/700)); }
+function kitAutoN(us,kind){ return kind==='tall' ? 1 : Math.max(1, Math.round(us/700)); }
 function kitCount(key,kind){
-  const f=kind==='base'?'nb':'nw';
-  return (+KIT_W[key][f]>0) ? +KIT_W[key][f] : kitAutoN(kitUsable(key));
+  const f=kitF(kind,'n');
+  return (+KIT_W[key][f]>0) ? +KIT_W[key][f] : kitAutoN(kitUsable(key,kind),kind);
 }
 function kitExtra(key,kind){
-  return kind==='base'
-  ? {w:+KIT_W[key].exb||0, side:KIT_W[key].exbs||'end'}
-  : {w:+KIT_W[key].exw||0, side:KIT_W[key].exws||'end'};
+  return {w:+KIT_W[key][kitF(kind,'ex')]||0, side:KIT_W[key][kitF(kind,'ex')+'s']||'end'};
 }
-/* عرض یونیت‌ها در حالت ساده */
 function kitWidths(key,kind){
-  const us=kitUsable(key), n=kitCount(key,kind), ex=kitExtra(key,kind);
-  const out=[];
+  const n=kitCount(key,kind);
+  if(kind==='tall'){ const tw=kitVal('kitTallW',600); return Array.from({length:n},()=>tw); }
+  const us=kitUsable(key,kind), ex=kitExtra(key,kind), out=[];
   if(ex.w>0){
-  const rest=Math.max(0,us-ex.w), w=Math.round(rest/n);
+  const w=Math.round(Math.max(0,us-ex.w)/n);
   for(let i=0;i<n;i++) out.push(w);
   if(ex.side==='start') out.unshift(ex.w); else out.push(ex.w);
   } else {
@@ -1726,37 +1943,74 @@ function kitWidths(key,kind){
   }
   return out;
 }
-function kitRowDefaults(kind){
-  return kind==='base'
-  ? {type:'shelf', n:kitVal('kitBaseShelf',1), doors:kitVal('kitBaseDoors',1)}
-  : {type:'shelf', n:kitVal('kitWallShelf',1), doors:kitVal('kitWallDoors',1)};
+/* عرض صافی داخل هر یونیت */
+function kitClear(w,i,n){
+  if(KIT_BODY!=='shared') return Math.max(0,w-2*T);        // هر یونیت دو بدنه‌ی خودش
+  if(n<=1) return Math.max(0,w-2*T);                       // تک‌یونیت: دو بدنه‌ی کناری
+  return Math.max(0, w - ((i===0||i===n-1) ? 27 : 18));    // کناری: بدنه + نصف تقسیم • وسطی: دو نصف
 }
-/* لیست یونیت‌ها: در حالت ساده از تقسیم، در حالت دستی از آرایه */
+
+/* ---------- بلوک‌های داخل یونیت ---------- */
+function kitNewBlock(kind,type){
+  const d = kind==='wall'
+  ? {n:kitVal('kitWallShelf',1), doors:kitVal('kitWallDoors',1)}
+  : {n:kitVal('kitBaseShelf',1), doors:kitVal('kitBaseDoors',1)};
+  const ty=type||'door';
+  if(ty==='drawer') return {type:'drawer', h:0, n:3, doors:0};
+  if(ty==='fridge') return {type:ty, h:1800, n:0, doors:0};
+  if(ty==='oven') return {type:ty, h:450, n:0, doors:0};
+  if(ty==='empty') return {type:ty, h:0, n:0, doors:0};
+  return {type:ty, h:0, ...d};
+}
+function kitNewUnit(kind,w){ return {w:Math.round(w||600), blocks:[kitNewBlock(kind)]}; }
+/* سازگاری با پروژه‌های قدیمی که یونیتشان بلوک نداشت */
+function kitFixUnit(u,kind){
+  if(u.blocks&&u.blocks.length) return u;
+  const ty = u.type==='drawer' ? 'drawer' : (u.type==='open' ? 'open' : 'door');
+  return {w:u.w, blocks:[{type:ty, h:0, n:+u.n||0, doors:ty==='drawer'?0:(+u.doors||0)}]};
+}
 function kitUnits(key,kind){
-  const f=kind==='base'?'bu':'wu';
-  if(KIT_DESIGN==='perunit' && KIT_W[key][f].length) return KIT_W[key][f];
-  const d=kitRowDefaults(kind);
-  return kitWidths(key,kind).map(w=>({w, ...d}));
+  const lk=kitListKey(kind);
+  if(KIT_DESIGN==='perunit' && KIT_W[key][lk].length) return KIT_W[key][lk].map(u=>kitFixUnit(u,kind));
+  return kitWidths(key,kind).map(w=>kitNewUnit(kind,w));
 }
 function kitBuildPlans(){
-  kitKeys().forEach(k=>{
-  ['base','wall'].forEach(kind=>{
-  const f=kind==='base'?'bu':'wu';
-  if(!KIT_W[k][f].length){
-  const d=kitRowDefaults(kind);
-  KIT_W[k][f]=kitWidths(k,kind).map(w=>({w, ...d}));
-  }
-  });
-  });
+  kitKeys().forEach(k=>KIT_ROWS.forEach(kind=>{
+  const lk=kitListKey(kind);
+  if(!KIT_W[k][lk].length) KIT_W[k][lk]=kitWidths(k,kind).map(w=>kitNewUnit(kind,w));
+  else KIT_W[k][lk]=KIT_W[k][lk].map(u=>kitFixUnit(u,kind));
+  }));
 }
-function kitResetPlans(){ kitKeys().forEach(k=>{ KIT_W[k].bu=[]; KIT_W[k].wu=[]; }); }
+function kitResetPlans(){ kitKeys().forEach(k=>KIT_ROWS.forEach(kind=>{ KIT_W[k][kitListKey(kind)]=[]; })); }
+/* ارتفاع داخل یونیت که بلوک‌ها تقسیمش می‌کنند */
+function kitIsGap(b){ return b && (b.type==='fridge'||b.type==='oven'||b.type==='empty'); }
+function kitInner(kind,blocks){
+  const H=kitRowH(kind);
+  const bl=blocks||[];
+  const allGap=bl.length>0 && bl.every(kitIsGap);
+  const noFloor=allGap || kitIsGap(bl[0]);              // دستگاه روی زمین، کف ندارد
+  const noTop=allGap;
+  let h=H;
+  if(!noFloor) h-=T;
+  if(kind!=='base' && !noTop) h-=T;
+  return Math.max(0,h);
+}
+/* ارتفاع هر بلوک، با پرکردن خودکار */
+function kitBlockHeights(blocks,kind){
+  const inner=kitInner(kind,blocks), gaps=Math.max(0,blocks.length-1)*T;
+  const fixed=blocks.reduce((a,b)=>a+(+b.h>0?+b.h:0),0);
+  const autos=blocks.filter(b=>!(+b.h>0)).length;
+  const left=Math.max(0, inner-gaps-fixed);
+  const each=autos>0?Math.round(left/autos):0;
+  return blocks.map(b=> (+b.h>0) ? +b.h : each);
+}
 
-/* ---------- بلوک دیوارها (مثل کمد) ---------- */
+/* ---------- بلوک دیوارها ---------- */
 function kitRenderWalls(){
   const host=document.getElementById('kitWallsBox'); if(!host) return;
   const inp='width:100%;padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-family:inherit';
-  const btn='border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:7px;width:30px;height:34px;cursor:pointer;font-size:16px;line-height:1';
-  const btnP='border:1px solid var(--accent);background:none;color:var(--accent);border-radius:7px;width:30px;height:34px;cursor:pointer;font-size:16px;line-height:1';
+  const bt='border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:7px;width:30px;height:34px;cursor:pointer;font-size:16px;line-height:1';
+  const btP='border:1px solid var(--accent);background:none;color:var(--accent);border-radius:7px;width:30px;height:34px;cursor:pointer;font-size:16px;line-height:1';
   let html='';
   if(KIT_SHAPE==='L'){
   html+=`<div class="field"><label>${t('l_side')}</label>
@@ -1766,17 +2020,20 @@ function kitRenderWalls(){
   </div></div>`;
   }
   const rowUI=(k,kind)=>{
-  const on=kitHas(k,kind), f=kind==='base'?'b':'w';
-  const nf=kind==='base'?'nb':'nw', xf=kind==='base'?'exb':'exw', sf=kind==='base'?'exbs':'exws';
-  const head=`<label class="tvchk" style="font-size:12px;font-weight:600"><input type="checkbox" data-kwc="${k}" data-f="${f}" ${on?'checked':''}> ${t(kind==='base'?'kit_base':'kit_wall')}</label>`;
-  if(!on) return `<div style="margin-top:7px">${head}</div>`;
+  if(!kitRowOn(kind)) return '';
+  const on=kitHas(k,kind), f=kind==='base'?'b':(kind==='tall'?'t':'w');
+  const nf=kitF(kind,'n'), xf=kitF(kind,'ex'), sf=xf+'s';
+  const nm=t(kind==='base'?'kit_base':(kind==='tall'?'kit_tall_s':'kit_wall'));
+  const head=`<label class="tvchk" style="font-size:12px;font-weight:600"><input type="checkbox" data-kwc="${k}" data-f="${f}" ${on?'checked':''}> ${nm}</label>`;
+  if(!on) return `<div style="margin-top:8px">${head}</div>`;
   const ws=kitUnits(k,kind).map(u=>u.w);
   return `<div style="margin-top:8px">
   ${head}
+  <div style="font-size:11px;color:var(--muted);margin-top:4px">${kitEq(k,kind)}</div>
   <div style="display:flex;gap:4px;align-items:center;margin-top:5px">
-  <button data-kmin="${k}" data-r="${nf}" style="${btn}">−</button>
+  <button data-kmin="${k}" data-r="${nf}" data-k2="${kind}" style="${bt}">−</button>
   <input type="number" data-kn="${k}" data-f="${nf}" value="${KIT_W[k][nf]||''}" placeholder="${kitCount(k,kind)}" min="1" max="14" style="flex:1;min-width:0;padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-family:inherit;text-align:center">
-  <button data-kplus="${k}" data-r="${nf}" style="${btnP}">+</button>
+  <button data-kplus="${k}" data-r="${nf}" data-k2="${kind}" style="${btP}">+</button>
   </div>
   <div style="font-size:11px;color:var(--accent);margin-top:5px;line-height:1.7">${ws.join(' + ')}</div>
   <div style="display:flex;gap:6px;margin-top:5px">
@@ -1793,9 +2050,7 @@ function kitRenderWalls(){
   <div style="font-size:12px;color:var(--accent);font-weight:600;margin-bottom:6px">${kitWallName(k)}${(k==='A'&&kitCorners()>0)?' ⌐':''}</div>
   <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px">${t('len')} (mm)</label>
   <input type="number" data-kw="${k}" value="${KIT_W[k].len}" style="${inp}">
-  <div style="font-size:11px;color:var(--muted);margin-top:5px">${kitEq(k)}</div>
-  ${kitOn('kitBaseOn')?rowUI(k,'base'):''}
-  ${kitOn('kitWallOn')?rowUI(k,'wall'):''}
+  ${rowUI(k,'base')}${rowUI(k,'tall')}${rowUI(k,'wall')}
   </div>`;
   });
   host.innerHTML=html;
@@ -1807,12 +2062,10 @@ function kitRenderWalls(){
   host.querySelectorAll('[data-kxs]').forEach(el=>el.onchange=e=>{ KIT_W[e.target.dataset.kxs][e.target.dataset.f]=e.target.value; redraw(); });
   host.querySelectorAll('[data-kwc]').forEach(el=>el.onchange=e=>{ KIT_W[e.target.dataset.kwc][e.target.dataset.f]=e.target.checked; redraw(); });
   host.querySelectorAll('[data-kplus]').forEach(el=>el.onclick=e=>{
-  const k=e.target.dataset.kplus, f=e.target.dataset.r, kind=f==='nb'?'base':'wall';
-  KIT_W[k][f]=Math.min(14, kitCount(k,kind)+1); redraw();
+  const b=e.target; KIT_W[b.dataset.kplus][b.dataset.r]=Math.min(14, kitCount(b.dataset.kplus,b.dataset.k2)+1); redraw();
   });
   host.querySelectorAll('[data-kmin]').forEach(el=>el.onclick=e=>{
-  const k=e.target.dataset.kmin, f=e.target.dataset.r, kind=f==='nb'?'base':'wall';
-  KIT_W[k][f]=Math.max(1, kitCount(k,kind)-1); redraw();
+  const b=e.target; KIT_W[b.dataset.kmin][b.dataset.r]=Math.max(1, kitCount(b.dataset.kmin,b.dataset.k2)-1); redraw();
   });
   const ls=document.getElementById('kitLSideSeg');
   if(ls) ls.querySelectorAll('button').forEach(b=>b.onclick=()=>{ KIT_LSIDE=b.dataset.kls; redraw(); });
@@ -1824,147 +2077,186 @@ function kitRenderWalls(){
   kitSummary();
 }
 
-/* ---------- طراح هر یونیت ---------- */
+/* ---------- طراح هر یونیت و بلوک‌های داخلش ---------- */
 function kitRenderDesigner(){
   const host=document.getElementById('kitDesigner'); if(!host) return;
   if(KIT_DESIGN!=='perunit'){ host.innerHTML=''; return; }
   kitBuildPlans();
+  const sm='padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-family:inherit;font-size:12.5px;width:100%';
+  const types=['door','drawer','open','fridge','oven','empty'];
+  const blockUI=(k,lk,ui,bi,b,hs,kind)=>{
+  const gap=(b.type==='fridge'||b.type==='oven'||b.type==='empty');
+  return `<div style="display:grid;grid-template-columns:1.35fr .8fr .55fr .55fr 18px;gap:4px;align-items:center;margin-bottom:4px">
+  <select data-kb2="${k}" data-lk="${lk}" data-u="${ui}" data-b="${bi}" data-f="type" style="${sm}">
+  ${types.map(ty=>`<option value="${ty}" ${b.type===ty?'selected':''}>${t('kb_'+ty)}</option>`).join('')}
+  </select>
+  <input type="number" data-kb2="${k}" data-lk="${lk}" data-u="${ui}" data-b="${bi}" data-f="h" value="${b.h||''}" placeholder="${hs}" min="0" title="${t('tv_h')}" style="${sm};text-align:center">
+  <input type="number" data-kb2="${k}" data-lk="${lk}" data-u="${ui}" data-b="${bi}" data-f="n" value="${b.n}" min="0" max="12" title="${t('kit_cnt')}" ${gap?'disabled':''} style="${sm};text-align:center">
+  <input type="number" data-kb2="${k}" data-lk="${lk}" data-u="${ui}" data-b="${bi}" data-f="doors" value="${b.doors}" min="0" max="4" title="${t('kit_doors2')}" ${(gap||b.type==='drawer'||b.type==='open')?'disabled':''} style="${sm};text-align:center">
+  <button data-kbdel="${k}" data-lk="${lk}" data-u="${ui}" data-b="${bi}" style="border:none;background:none;color:#c2703d;cursor:pointer;font-size:14px;padding:0">×</button>
+  </div>`;
+  };
   const rowBlock=(k,kind)=>{
   if(!kitHas(k,kind)) return '';
-  const f=kind==='base'?'bu':'wu', list=KIT_W[k][f];
-  const us=kitUsable(k), sum=list.reduce((a,u)=>a+(+u.w||0),0);
-  const col = sum===us ? 'var(--accent)' : '#c2703d';
-  const rows=list.map((u,i)=>`
-  <div style="display:grid;grid-template-columns:1fr 1.25fr .62fr .62fr 20px;gap:4px;align-items:center;margin-bottom:4px">
-  <input type="number" data-ku="${k}" data-kr="${f}" data-i="${i}" data-f="w" value="${u.w}" title="${t('kit_wid')}" style="padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-family:inherit;font-size:12.5px;width:100%">
-  <select data-ku="${k}" data-kr="${f}" data-i="${i}" data-f="type" style="padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-family:inherit;font-size:12.5px;width:100%">
-  <option value="shelf" ${u.type==='shelf'?'selected':''}>${t('kit_k_shelf')}</option>
-  <option value="drawer" ${u.type==='drawer'?'selected':''}>${t('kit_k_drawer')}</option>
-  <option value="open" ${u.type==='open'?'selected':''}>${t('kit_k_open')}</option>
-  </select>
-  <input type="number" data-ku="${k}" data-kr="${f}" data-i="${i}" data-f="n" value="${u.n}" min="0" max="10" title="${t('kit_cnt')}" style="padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-family:inherit;font-size:12.5px;width:100%;text-align:center">
-  <input type="number" data-ku="${k}" data-kr="${f}" data-i="${i}" data-f="doors" value="${u.doors}" min="0" max="4" title="${t('kit_doors2')}" ${u.type==='drawer'?'disabled':''} style="padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-family:inherit;font-size:12.5px;width:100%;text-align:center">
-  <button data-kdel="${k}" data-kr="${f}" data-i="${i}" style="border:none;background:none;color:#c2703d;cursor:pointer;font-size:15px;padding:0">×</button>
-  </div>`).join('');
-  return `<div style="margin-top:8px">
-  <div style="font-size:11.5px;font-weight:600;color:var(--ink);margin-bottom:4px">${t(kind==='base'?'kit_base':'kit_wall')}</div>
-  <div style="display:grid;grid-template-columns:1fr 1.25fr .62fr .62fr 20px;gap:4px;font-size:10.5px;color:var(--muted);margin-bottom:3px">
-  <span>${t('kit_wid')}</span><span>${t('kit_type')}</span><span>${t('kit_cnt')}</span><span>${t('kit_doors2')}</span><span></span></div>
-  ${rows}
-  <div style="display:flex;gap:6px;align-items:center;margin-top:5px;flex-wrap:wrap">
-  <button data-kadd="${k}" data-kr="${f}" style="border:1px dashed var(--line);background:none;color:var(--muted);border-radius:7px;padding:4px 9px;cursor:pointer;font-family:inherit;font-size:11.5px">${t('kit_add')}</button>
-  <button data-keq="${k}" data-kr="${f}" style="border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:7px;padding:4px 9px;cursor:pointer;font-family:inherit;font-size:11.5px">${t('kit_equal')}</button>
-  <span style="font-size:11.5px;color:${col}">${t('kit_sum')}: ${sum} / ${us}</span>
+  const lk=kitListKey(kind), list=KIT_W[k][lk];
+  const us=kitUsable(k,kind), sum=list.reduce((a,u)=>a+(+u.w||0),0);
+  const free=(kind==='tall');                       // ستون قدبلند هدف ثابت ندارد
+  const col = (free||sum===us) ? 'var(--accent)' : '#c2703d';
+  const units=list.map((u,ui)=>{
+  const inner=kitInner(kind,u.blocks);
+  const hs=kitBlockHeights(u.blocks,kind);
+  const used=hs.reduce((a,h)=>a+h,0)+Math.max(0,u.blocks.length-1)*T;
+  const hcol = used===inner ? 'var(--muted)' : '#c2703d';
+  return `<div style="border:1px dashed var(--line);border-radius:8px;padding:8px;margin-bottom:6px">
+  <div style="display:flex;gap:6px;align-items:center;margin-bottom:5px">
+  <span style="font-size:11.5px;color:var(--muted);min-width:46px">${t('kit_unit')} ${ui+1}</span>
+  <input type="number" data-ku="${k}" data-lk="${lk}" data-u="${ui}" data-f="w" value="${u.w}" style="${sm};flex:1" title="${t('kit_wid')}">
+  <button data-kudel="${k}" data-lk="${lk}" data-u="${ui}" style="border:none;background:none;color:#c2703d;cursor:pointer;font-size:15px;padding:0 2px">×</button>
+  </div>
+  <div style="display:grid;grid-template-columns:1.35fr .8fr .55fr .55fr 18px;gap:4px;font-size:10px;color:var(--muted);margin-bottom:3px">
+  <span>${t('kit_type')}</span><span>${t('tv_h')}</span><span>${t('kit_cnt')}</span><span>${t('kit_doors2')}</span><span></span></div>
+  ${u.blocks.map((b,bi)=>blockUI(k,lk,ui,bi,b,hs[bi],kind)).join('')}
+  <div style="display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap">
+  <button data-kbadd="${k}" data-lk="${lk}" data-u="${ui}" style="border:1px dashed var(--line);background:none;color:var(--muted);border-radius:7px;padding:3px 8px;cursor:pointer;font-family:inherit;font-size:11px">${t('kit_addblock')}</button>
+  <span style="font-size:11px;color:${hcol}">${t('tv_h')}: ${used} / ${inner}</span>
+  </div>
+  </div>`;
+  }).join('');
+  return `<div style="margin-top:9px">
+  <div style="font-size:11.5px;font-weight:600;color:var(--ink);margin-bottom:5px">${t(kind==='base'?'kit_base':(kind==='tall'?'kit_tall_s':'kit_wall'))}</div>
+  ${units}
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+  <button data-kadd="${k}" data-lk="${lk}" data-k2="${kind}" style="border:1px dashed var(--line);background:none;color:var(--muted);border-radius:7px;padding:4px 9px;cursor:pointer;font-family:inherit;font-size:11.5px">${t('kit_add')}</button>
+  <button data-keq="${k}" data-lk="${lk}" data-k2="${kind}" style="border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:7px;padding:4px 9px;cursor:pointer;font-family:inherit;font-size:11.5px">${t('kit_equal')}</button>
+  <span style="font-size:11.5px;color:${col}">${t('kit_sum')}: ${sum}${free?'':' / '+us}</span>
   </div></div>`;
   };
   host.innerHTML=kitOrder().map(k=>`
   <div style="border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:8px;background:var(--paper)">
   <div style="font-size:12px;font-weight:600;color:var(--accent)">${kitWallName(k)}</div>
-  ${kitOn('kitBaseOn')?rowBlock(k,'base'):''}
-  ${kitOn('kitWallOn')?rowBlock(k,'wall'):''}
+  ${KIT_ROWS.map(kind=>rowBlock(k,kind)).join('')}
   </div>`).join('');
 
   const again=()=>{ kitRenderDesigner(); kitRenderWalls(); if(window.__preview) preview(); };
   host.querySelectorAll('[data-ku]').forEach(el=>{
-  const u=KIT_W[el.dataset.ku][el.dataset.kr][+el.dataset.i]; if(!u) return;
-  const fld=el.dataset.f;
-  el.onchange=()=>{ u[fld] = (fld==='type') ? el.value : (+el.value||0); again(); };
+  const u=KIT_W[el.dataset.ku][el.dataset.lk][+el.dataset.u]; if(!u) return;
+  el.onchange=()=>{ u.w=+el.value||0; again(); };
+  });
+  host.querySelectorAll('[data-kb2]').forEach(el=>{
+  const u=KIT_W[el.dataset.kb2][el.dataset.lk][+el.dataset.u]; if(!u) return;
+  const b=u.blocks[+el.dataset.b]; if(!b) return;
+  const f=el.dataset.f;
+  el.onchange=()=>{
+  if(f==='type'){
+  const fresh=kitNewBlock(el.dataset.lk==='wu'?'wall':'base', el.value);
+  b.type=el.value; b.n=fresh.n; b.doors=fresh.doors;
+  if(fresh.h>0) b.h=fresh.h;
+  } else b[f]=+el.value||0;
+  again();
+  };
+  });
+  host.querySelectorAll('[data-kbadd]').forEach(b=>b.onclick=()=>{
+  const u=KIT_W[b.dataset.kbadd][b.dataset.lk][+b.dataset.u];
+  u.blocks.push(kitNewBlock(b.dataset.lk==='wu'?'wall':'base')); again();
+  });
+  host.querySelectorAll('[data-kbdel]').forEach(b=>b.onclick=()=>{
+  const u=KIT_W[b.dataset.kbdel][b.dataset.lk][+b.dataset.u];
+  if(u.blocks.length>1) u.blocks.splice(+b.dataset.b,1); again();
   });
   host.querySelectorAll('[data-kadd]').forEach(b=>b.onclick=()=>{
-  const list=KIT_W[b.dataset.kadd][b.dataset.kr];
-  const kind=b.dataset.kr==='bu'?'base':'wall';
-  list.push({w:Math.round(kitUsable(b.dataset.kadd)/(list.length+1)), ...kitRowDefaults(kind)});
-  again();
+  const list=KIT_W[b.dataset.kadd][b.dataset.lk];
+  list.push(kitNewUnit(b.dataset.k2, kitUsable(b.dataset.kadd,b.dataset.k2)/(list.length+1))); again();
   });
   host.querySelectorAll('[data-keq]').forEach(b=>b.onclick=()=>{
-  const list=KIT_W[b.dataset.keq][b.dataset.kr], us=kitUsable(b.dataset.keq);
-  list.forEach(u=>u.w=Math.round(us/list.length));
-  again();
+  const list=KIT_W[b.dataset.keq][b.dataset.lk], us=kitUsable(b.dataset.keq,b.dataset.k2);
+  list.forEach(u=>u.w=Math.round(us/list.length)); again();
   });
-  host.querySelectorAll('[data-kdel]').forEach(b=>b.onclick=()=>{
-  const list=KIT_W[b.dataset.kdel][b.dataset.kr];
-  if(list.length>1) list.splice(+b.dataset.i,1);
-  again();
+  host.querySelectorAll('[data-kudel]').forEach(b=>b.onclick=()=>{
+  const list=KIT_W[b.dataset.kudel][b.dataset.lk];
+  if(list.length>1) list.splice(+b.dataset.u,1); again();
   });
 }
 
 function kitSummary(){
-  const el=document.getElementById('kitSum'); if(!el) return;
-  el.innerHTML = kitOrder().map(k=>`<b>${kitWallName(k)}</b> ${t('usable')} ${kitUsable(k)}`).join(' • ');
+  const el=document.getElementById('kitSum');
+  const bi=document.getElementById('kitBaseInfo');
+  if(bi) bi.innerHTML=`${t('kit_bodyh')}: <b>${kitBaseBody()}</b> = ${kitBaseTotal()} − ${kitLegH()} − ${kitTopTh()}`;
+  const wi=document.getElementById('kitWallInfo');
+  if(wi) wi.innerHTML=`${t('kit_autoh')}: <b>${kitWallAuto()}</b> = ${kitTotalH()} − ${kitBaseTotal()} − ${kitGap()}`;
+  if(el) el.innerHTML=kitOrder().map(k=>`<b>${kitWallName(k)}</b> ${t('usable')} ${kitUsable(k,'base')}`).join(' • ');
 }
 
+/* ---------- محاسبه ---------- */
 function calcKitchen(){
   const sheetLen=+document.getElementById('sheet').value.split('x')[0];
   const parts=[];
   const P=(key,L,Wd,q,grain,mat)=>{ if(L>0&&Wd>0&&q>0) parts.push({key,L:Math.round(L),W:Math.round(Wd),q,grain,mat:mat||'mdf'}); };
-  const legH=kitVal('kitLegH',0), dwCut=kitVal('kitDwCut',100);
+  const legH=kitLegH(), dwCut=kitVal('kitDwCut',100), shared=(KIT_BODY==='shared');
 
-  const rowDefs=[];
-  if(kitOn('kitBaseOn')) rowDefs.push({kind:'base', H:kitVal('kitBaseH',720), D:kitVal('kitBaseD',600)});
-  if(kitOn('kitWallOn')) rowDefs.push({kind:'wall', H:kitVal('kitWallH',720), D:kitVal('kitWallD',320)});
-
-  const unit=(H,D,uw,u,isBase)=>{
-  const iw=uw-2*T;
-  P('p_body', H, D, 2, 'v');
-  P('p_floor', iw, D, 1, 'h');
-  if(isBase) P('p_rail_k', iw, KIT_RAIL, 2, 'h');     // دو کلاف بالا، زیر صفحه
-  else P('p_ceil', iw, D, 1, 'h');
-  addBackFiber(P, H-BACK_INSET, uw-BACK_INSET, 1);
-  const n=Math.max(0,+u.n||0);
-  if(u.type==='drawer'){
+  /* یک یونیت: صافی، بلوک‌ها، کف میانی، درب و کشو */
+  const isGap=b=>b.type==='fridge'||b.type==='oven'||b.type==='empty';
+  const unit=(kind,H,D,uw,clear,u)=>{
+  const hs=kitBlockHeights(u.blocks,kind);
+  const allGap=u.blocks.every(isGap);
+  if(!isGap(u.blocks[0])) P('p_floor', clear, D, 1, 'h');     // دستگاه روی زمین می‌نشیند، کف ندارد
+  if(kind==='base'){ if(!allGap) P('p_rail_k', clear, KIT_RAIL, 2, 'h'); }
+  else if(!allGap) P('p_ceil', clear, D, 1, 'h');
+  if(!allGap) addBackFiber(P, H-BACK_INSET, uw-BACK_INSET, 1);
+  if(u.blocks.length>1) P('p_hdiv', clear, D, u.blocks.length-1, 'h');   // کف میانی بین بلوک‌ها
+  u.blocks.forEach((b,i)=>{
+  const bh=hs[i], n=Math.max(0,+b.n||0);
+  if(bh<=0) return;
+  if(b.type==='drawer'){
   if(n>0){
   const dwD=Math.max(0, D-dwCut);
-  const faceH=Math.round(H/n)-3;
+  const faceH=Math.round(bh/n)-3;
   const bx=boxSideH(faceH);
   P('p_head', uw-HEAD_CUT, faceH, n, 'h', 'mdf_pvc');
-  P('p_fb', iw-FB_RAIL_CUT, bx, 2*n, 'h');
+  P('p_fb', clear-FB_RAIL_CUT, bx, 2*n, 'h');
   P('p_lr', dwD-LR_CUT-LR_PUSH, bx, 2*n, 'h');
   }
-  } else {
-  if(n>0) P('p_shelf', iw-SHELF_CLEAR, D-SHELF_DEPTH_GAP, n, 'h');
-  const dc=(u.type==='open')?0:Math.max(0,+u.doors||0);
-  if(dc>0) P('p_door', H-4, Math.round(uw/dc)-4, dc, 'v', 'door');
+  } else if(b.type==='door'||b.type==='open'){
+  if(n>0) P('p_shelf', clear-SHELF_CLEAR, D-SHELF_DEPTH_GAP, n, 'h');
+  const dc=(b.type==='open')?0:Math.max(0,+b.doors||0);
+  if(dc>0) P('p_door', bh-4, Math.round(uw/dc)-4, dc, 'v', 'door');
   }
+  // fridge / oven / empty: فقط فضای خالی
+  });
   };
 
   const walls=kitKeys().map(k=>{
-  const o={key:k, name:kitWallName(k), len:+KIT_W[k].len||0, usable:kitUsable(k), rows:[]};
-  rowDefs.forEach(rd=>{
-  if(!kitHas(k, rd.kind)) return;
-  const list=kitUnits(k, rd.kind).map(u=>({...u}));
+  const o={key:k, name:kitWallName(k), len:+KIT_W[k].len||0, rows:[]};
+  KIT_ROWS.forEach(kind=>{
+  if(!kitHas(k,kind)) return;
+  const H=kitRowH(kind), D=kitRowD(kind);
+  const list=kitUnits(k,kind).map(u=>({w:+u.w||0, blocks:u.blocks.map(b=>({...b}))}));
+  const n=list.length;
   const off=(k==='A') ? kitCornerCut() : 0;
-  o.rows.push({...rd, units:list, off});
-  list.forEach(u=> unit(rd.H, rd.D, +u.w||0, u, rd.kind==='base'));
+  const run=list.reduce((a,u)=>a+u.w,0);
+  o.rows.push({kind, H, D, units:list, off, run, inner:kitInner(kind,list[0]?list[0].blocks:[])});
+  // بدنه‌ها
+  if(shared){ P('p_body', H, D, 2, 'v'); if(n>1) P('p_midpanel', H, D, n-1, 'v'); }
+  else P('p_body', H, D, 2*n, 'v');
+  list.forEach((u,i)=> unit(kind, H, D, u.w, kitClear(u.w,i,n), u));
   });
   return o;
   });
 
-  let tallRow=null;
-  if(kitOn('kitTallOn')){
-  tallRow={kind:'tall', H:kitVal('kitTallH',2200), D:kitVal('kitTallD',600),
-  n:Math.max(1,kitVal('kitTallN',1)), uw:kitVal('kitTallW',600),
-  shelf:kitVal('kitTallShelf',0), doors:kitVal('kitTallDoors',0)};
-  for(let i=0;i<tallRow.n;i++)
-  unit(tallRow.H, tallRow.D, tallRow.uw, {type:'shelf', n:tallRow.shelf, doors:tallRow.doors}, false);
-  }
-
+  // پاتی و صفحه‌ی کار
   const topD=kitVal('kitTopD',620);
-  if(kitOn('kitBaseOn')){
   walls.forEach(wl=>{
-  if(!kitHas(wl.key,'base')) return;
-  const run=wl.rows.find(r2=>r2.kind==='base');
-  const runW=run?run.units.reduce((a,u)=>a+(+u.w||0),0):0;
-  const len=runW + (wl.key==='A'?kitTallW():0);
-  if(legH>0){
-  if(len<=sheetLen) P('p_kick', len, legH, 1, 'h');
-  else P('p_kick', Math.round(len/2), legH, 2, 'h');
+  const base=wl.rows.find(r2=>r2.kind==='base');
+  const tall=wl.rows.find(r2=>r2.kind==='tall');
+  const kickLen=(base?base.run:0)+(tall?tall.run:0);
+  if(kickLen>0 && legH>0){
+  if(kickLen<=sheetLen) P('p_kick', kickLen, legH, 1, 'h');
+  else P('p_kick', Math.round(kickLen/2), legH, 2, 'h');
   }
-  if(kitOn('kitTopOn')){
-  if(runW<=sheetLen) P('p_counter', runW, topD, 1, 'h', 'counter');
-  else P('p_counter', Math.round(runW/2), topD, 2, 'h', 'counter');
+  if(base && kitOn('kitTopOn')){
+  if(base.run<=sheetLen) P('p_counter', base.run, topD, 1, 'h', 'counter');
+  else P('p_counter', Math.round(base.run/2), topD, 2, 'h', 'counter');
   }
   });
-  }
 
   const [sw,sh]=document.getElementById('sheet').value.split('x').map(Number);
   const sheetArea=sw*sh; let used=0;
@@ -1972,98 +2264,110 @@ function calcKitchen(){
   const sheetsRough=Math.max(1,Math.ceil(used/sheetArea/0.82));
   const wastePct=Math.round((1-used/(sheetsRough*sheetArea))*100);
 
-  const baseDef=rowDefs.find(r=>r.kind==='base'), wallDef=rowDefs.find(r=>r.kind==='wall');
-  const gap=kitVal('kitGap',600), topTh=kitVal('kitTopTh',40);
-  const H=Math.max(tallRow?tallRow.H:0,
-  legH+(baseDef?baseDef.H:0)+(kitOn('kitTopOn')?topTh:0)+gap+(wallDef?wallDef.H:0));
-  return {kitchen:true, solo:false, shape:KIT_SHAPE, corners:kitCorners(), walls, tallRow, tallW:kitTallW(),
-  legH, gap, topTh, hasTop:kitOn('kitTopOn'), baseDef, wallDef,
-  wall:Math.max(...walls.map(w=>w.len)), H,
+  return {kitchen:true, solo:false, shape:KIT_SHAPE, corners:kitCorners(), walls,
+  tallSide:(document.getElementById('kitTallSide')||{}).value||'end',
+  legH, gap:kitGap(), topTh:kitTopTh(), hasTop:kitOn('kitTopOn'),
+  baseTotal:kitBaseTotal(), shared,
+  wall:Math.max(...walls.map(w=>w.len)), H:kitTotalH(),
   n:walls.reduce((a,w)=>a+w.rows.reduce((x,r)=>x+r.units.length,0),0),
-  uw:0, bodyH:baseDef?baseDef.H:(wallDef?wallDef.H:0), depthBody:baseDef?baseDef.D:(wallDef?wallDef.D:0),
+  uw:0, bodyH:kitBaseBody(), depthBody:kitVal('kitBaseD',600),
   floorDepth:0, pattyH:legH, pattyMode:'front', pattySplit:'connected', cornice:0, ceilTh:T,
   parts, sheetsRough, wastePct, shelves:0, hasRail:false, drawerInfo:null};
 }
 
-/* نمای روبه‌رو — هر دیوار یک نوار جدا، زیر هم */
+/* ---------- نمای روبه‌رو: هر دیوار یک نوار ---------- */
 function drawKitchen(r){
-  const VW=900,padL=62,padR=30,padT=36,padB=18,gapY=50;
+  const VW=900,padL=62,padR=30,padT=36,padB=20,gapY=52;
   const maxLen=Math.max(1,...r.walls.map(w=>w.len));
   const sc=Math.min((VW-padL-padR)/maxLen, 430/Math.max(1,r.H));
   const box=(x,y,w,h,fill,stroke)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke||'#8a7557'}" stroke-width="1"/>`;
   const lbl=(x,y,txt,sz,col)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz||11}" fill="${col||'#5d4f3c'}">${txt}</text>`;
-  const drawUnit=(x,y,w,h,u)=>{
-  let o=box(x,y,w,h,'url(#wFront)');
-  const n=Math.max(0,+u.n||0);
-  if(u.type==='drawer' && n>0){
-  const dh=h/n;
-  for(let i=0;i<n;i++){
-  o+=`<rect x="${x+2}" y="${y+i*dh+1.5}" width="${w-4}" height="${dh-3}" rx="1.5" fill="url(#wDoor)" stroke="#8a6d3a" stroke-width=".9"/>`;
-  o+=`<rect x="${x+w/2-13}" y="${y+i*dh+dh/2-2}" width="26" height="3.2" rx="1.6" fill="#6f5f47"/>`;
+  const GAPF={fridge:'#e8e4da', oven:'#ddd6c8', empty:'#eceadf'};
+  /* یک یونیت با بلوک‌هایش، از پایین به بالا */
+  const drawUnit=(x,yTop,w,h,u,kind)=>{
+  let o=box(x,yTop,w,h,'url(#wFront)');
+  const hs=kitBlockHeights(u.blocks,kind);
+  const scale=sc;
+  let yb=yTop+h;                       // از پایین بالا می‌رویم
+  u.blocks.forEach((b,i)=>{
+  const bh=hs[i]*scale; if(bh<=0) return;
+  const y=yb-bh;
+  if(b.type==='drawer'){
+  const n=Math.max(1,+b.n||1), dh=bh/n;
+  for(let d=0;d<n;d++){
+  o+=`<rect x="${x+2}" y="${y+d*dh+1.5}" width="${w-4}" height="${dh-3}" rx="1.5" fill="url(#wDoor)" stroke="#8a6d3a" stroke-width=".9"/>`;
+  o+=`<rect x="${x+w/2-12}" y="${y+d*dh+dh/2-2}" width="24" height="3" rx="1.5" fill="#6f5f47"/>`;
   }
-  } else if(u.type!=='open' && +u.doors>0){
-  const dc=+u.doors, dw=w/dc;
-  for(let i=0;i<dc;i++) o+=`<rect x="${x+i*dw+2}" y="${y+2}" width="${dw-4}" height="${h-4}" rx="1.5" fill="url(#wDoor)" stroke="#8a6d3a" stroke-width=".9"/>`;
+  } else if(b.type==='door'){
+  const dc=Math.max(1,+b.doors||1), dw=w/dc;
+  for(let d=0;d<dc;d++) o+=`<rect x="${x+d*dw+2}" y="${y+2}" width="${dw-4}" height="${bh-4}" rx="1.5" fill="url(#wDoor)" stroke="#8a6d3a" stroke-width=".9"/>`;
+  } else if(b.type==='open'){
+  const sn=Math.max(0,+b.n||0);
+  for(let d=1;d<=sn;d++) o+=`<line x1="${x+3}" y1="${y+bh*d/(sn+1)}" x2="${x+w-3}" y2="${y+bh*d/(sn+1)}" stroke="#b08d5f" stroke-width="2"/>`;
   } else {
-  const sn=Math.max(0,+u.n||0);
-  for(let i=1;i<=sn;i++) o+=`<line x1="${x+3}" y1="${y+h*i/(sn+1)}" x2="${x+w-3}" y2="${y+h*i/(sn+1)}" stroke="#b08d5f" stroke-width="2"/>`;
+  o+=`<rect x="${x+2}" y="${y+2}" width="${w-4}" height="${bh-4}" fill="${GAPF[b.type]||'#eceadf'}" stroke="#b5ab96" stroke-width=".8" stroke-dasharray="5 4"/>`;
+  if(bh>18&&w>54) o+=lbl(x+w/2, y+bh/2+4, t('kb_'+b.type), 9.5, '#8a8377');
   }
+  if(i<u.blocks.length-1) o+=`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" stroke="#8a7557" stroke-width="1.4"/>`;
+  yb=y-T*scale;
+  });
   return o;
   };
-  const runOf=row=>row.units.reduce((a,u)=>a+(+u.w||0),0);
   const hOf=wl=>{
-  const b=wl.rows.find(x=>x.kind==='base'), w2=wl.rows.find(x=>x.kind==='wall');
-  const counter=r.legH+(b?b.H:0)+((r.hasTop&&b)?r.topTh:0);
+  const b=wl.rows.find(x=>x.kind==='base'), w2=wl.rows.find(x=>x.kind==='wall'), tl=wl.rows.find(x=>x.kind==='tall');
+  const counter=r.legH+(b?b.H:0)+(r.hasTop&&b?r.topTh:0);
   let h=counter;
   if(w2) h=counter+(r.gap||0)+w2.H;
-  if(wl.key==='A'&&r.tallRow) h=Math.max(h,r.tallRow.H);
+  if(tl) h=Math.max(h, r.legH+tl.H);
   return Math.max(h,1);
   };
   const hs=r.walls.map(hOf);
-  const VH=Math.round(padT+hs.reduce((a,h)=>a+h*sc+42+gapY,0)-gapY+padB);
+  const VH=Math.round(padT+hs.reduce((a,h)=>a+h*sc+44+gapY,0)-gapY+padB);
   let s=`<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" font-family="inherit">`+woodDefs();
 
   let yCur=padT;
   r.walls.forEach((wl,wi)=>{
   const x0=padL, hW=hs[wi], yBot=yCur+hW*sc, y0=yCur;
-  const baseR=wl.rows.find(x=>x.kind==='base'), wallR=wl.rows.find(x=>x.kind==='wall');
+  const baseR=wl.rows.find(x=>x.kind==='base'), wallR=wl.rows.find(x=>x.kind==='wall'), tallR=wl.rows.find(x=>x.kind==='tall');
   const isA=wl.key==='A';
-  const tallPx=(isA?r.tallW:0)*sc;
   const legPx=(r.legH||0)*sc;
   const cn=Math.max(1,r.corners||1);
-  const per=row=>(isA&&r.corners>0)?row.off/cn:0;
-  const baseOff=baseR?per(baseR):(wallR?per(wallR):0);
+  const cornerOff=(isA&&r.corners>0)?(baseR?baseR.off:(wallR?wallR.off:0))/cn:0;
+  const offPx=cornerOff*sc;
+  const tallPx=(tallR?tallR.run:0)*sc;
 
-  if(isA && r.tallRow && tallPx>0){
-  const h=r.tallRow.H*sc, y=yBot-h, tx=x0+(baseOff+(baseR?runOf(baseR):0))*sc;
-  s+=box(tx,y,tallPx,h,'url(#wFront)');
-  const uwp=tallPx/r.tallRow.n;
-  for(let i=0;i<r.tallRow.n;i++)
-  s+=drawUnit(tx+i*uwp, y, uwp, h, {type:'shelf', n:r.tallRow.shelf, doors:r.tallRow.doors});
-  if(tallPx>40) s+=lbl(tx+tallPx/2, yBot+17, `${r.tallRow.n} × ${r.tallRow.uw}`, 10.5);
+  // ستون قدبلند، بعد از ردیف زمینی
+  const tallLeft=(r.tallSide==='start');
+  const baseX=x0+offPx+((tallLeft&&tallR)?tallPx:0);
+  if(tallR){
+  const h=tallR.H*sc, y=yBot-legPx-h, tx=tallLeft ? x0+offPx : baseX+(baseR?baseR.run*sc:0);
+  let cx=tx;
+  tallR.units.forEach(u=>{ const uw=u.w*sc; s+=drawUnit(cx,y,uw,h,u,'tall');
+  if(uw>42) s+=lbl(cx+uw/2, yBot+17, u.w, 10); cx+=uw; });
   }
 
   let counterTopY=yBot-legPx;
   if(baseR){
-  const bx=x0+baseOff*sc, bw=runOf(baseR)*sc, bh=baseR.H*sc, by=yBot-legPx-bh;
+  const bx=baseX, bw=baseR.run*sc, bh=baseR.H*sc, by=yBot-legPx-bh;
   let cx=bx;
-  baseR.units.forEach(u=>{ const uw=(+u.w||0)*sc; s+=drawUnit(cx,by,uw,bh,u);
+  baseR.units.forEach(u=>{ const uw=u.w*sc; s+=drawUnit(cx,by,uw,bh,u,'base');
   if(uw>42) s+=lbl(cx+uw/2, yBot+17, u.w, 10); cx+=uw; });
-  if(legPx>0){ s+=box(bx,yBot-legPx,bw+tallPx,legPx,'#c9bfa9','#1a1815');
+  if(legPx>0){ s+=box(x0+offPx,yBot-legPx,bw+tallPx,legPx,'#c9bfa9','#1a1815');
   if(legPx>12) s+=lbl(bx+bw/2, yBot-legPx/2+4, r.legH, 10); }
   counterTopY=by;
   if(r.hasTop){ const tp=r.topTh*sc; s+=box(bx,by-tp,bw,tp,'#d9cdb5'); counterTopY=by-tp; }
-  if(baseOff>0) s+=lbl(x0+baseOff*sc/2, yBot-legPx-bh/2, Math.round(baseOff), 9.5, '#b08d5f');
+  } else if(tallR && legPx>0){
+  s+=box(x0+offPx,yBot-legPx,tallPx,legPx,'#c9bfa9','#1a1815');
   }
 
   if(wallR){
-  const woff=per(wallR), wx=x0+woff*sc, wh=wallR.H*sc, wy=counterTopY-(r.gap||0)*sc-wh;
+  const wx=baseX, wh=wallR.H*sc, wy=counterTopY-(r.gap||0)*sc-wh;
   let cx=wx;
-  wallR.units.forEach(u=>{ const uw=(+u.w||0)*sc; s+=drawUnit(cx,wy,uw,wh,u);
+  wallR.units.forEach(u=>{ const uw=u.w*sc; s+=drawUnit(cx,wy,uw,wh,u,'wall');
   if(uw>42) s+=lbl(cx+uw/2, wy-6, u.w, 10); cx+=uw; });
-  if((r.gap||0)*sc>14) s+=lbl(wx+runOf(wallR)*sc/2, wy+wh+((r.gap*sc)/2)+4, r.gap, 10, '#8a8377');
-  if(woff>0) s+=lbl(x0+woff*sc/2, wy+wh/2, Math.round(woff), 9.5, '#b08d5f');
+  if((r.gap||0)*sc>14) s+=lbl(wx+wallR.run*sc/2, wy+wh+((r.gap*sc)/2)+4, r.gap, 10, '#8a8377');
   }
+  if(offPx>0) s+=lbl(x0+offPx/2, yBot-legPx-20, Math.round(cornerOff), 9.5, '#b08d5f');
 
   const dx=x0-16;
   s+=`<line x1="${dx}" y1="${y0}" x2="${dx}" y2="${yBot}" stroke="#1a1815" stroke-width="1"/>
@@ -2072,7 +2376,7 @@ function drawKitchen(r){
   <text x="${dx-7}" y="${(y0+yBot)/2}" text-anchor="middle" font-size="11" fill="#1a1815"
   transform="rotate(-90 ${dx-7} ${(y0+yBot)/2})">${Math.round(hW)}</text>`;
   s+=`<text x="${x0}" y="${y0-10}" font-size="12" font-weight="600" fill="#3f6b5e">${wl.name} — ${wl.len} mm</text>`;
-  yCur = yBot + 42 + gapY;
+  yCur = yBot + 44 + gapY;
   });
   return s+`</svg>`;
 }
@@ -2110,10 +2414,15 @@ function calcWardrobe(o){
 
   const sheetLenForBody = (o.sheetLen!==undefined?o.sheetLen:+document.getElementById('sheet').value.split('x')[0]);
   // تاج همان است که وارد شده؛ فقط اگر خودِ بدنه از طول ورق بلندتر شود، بدنه سقف می‌خورد و باقی‌مانده می‌رود توی تاج
-  const bodyPlain = H - ceilTh - cornice;
+  /* تاج روی سقف ۱۸ می‌نشیند (above) یا جلوی لبه‌ی آن را می‌پوشاند (front)؛
+     در حالت front آن ۱۸ از ارتفاع بدنه کم نمی‌شود */
+  const corniceFront = (o.corniceFront!==undefined) ? o.corniceFront
+  : ((document.getElementById('corniceMode')||{value:'above'}).value==='front');
+  const ceilCut = corniceFront ? 0 : ceilTh;
+  const bodyPlain = H - ceilCut - cornice;
   const isTall = bodyPlain > sheetLenForBody;
   const bodyH = isTall ? sheetLenForBody : bodyPlain;
-  const effCornice = isTall ? (H - ceilTh - sheetLenForBody) : cornice;
+  const effCornice = isTall ? (H - ceilCut - sheetLenForBody) : cornice;
   const boxTopSel = (o.boxTop!==undefined) ? o.boxTop
   : ((document.querySelector('#boxtopSeg button.on')||{dataset:{}}).dataset.bt||'single');
   const boxTopMat = (boxTopSel==='double') ? 'mdf_double' : 'mdf';   // سقف باکس کشو: سینگل یا دوبل
@@ -2126,14 +2435,17 @@ function calcWardrobe(o){
   const innerW = uw - 2*BT;                         // عرض داخلی
 
   const floorHidden = (o.floorHidden!==undefined?o.floorHidden:document.querySelector('#floorSeg button.on').dataset.fl==='front');
-  let floorDepth = depthBody;
-  if(pattyMode==='inside_out') floorDepth = depthBody + T;      // کف جلوتر، 18 بدنه پایین دیده می‌شود
-  else if(pattyH>0 && floorHidden) floorDepth = depthBody - T;  // کف روبه‌رو (18 پنهان): لبه‌ی کف پشت پاتی می‌رود
+  /* «۱۸ پاتی پایین»: دیده می‌شود → کف هم‌عمق بدنه • پنهان → ۱۸ کمتر. در هر سه محل پاتی */
+  let floorDepth = (pattyH>0 && floorHidden) ? (depthBody - T) : depthBody;
   const shelfDepth = depthBody - SHELF_DEPTH_GAP;
   const pattyLenFull = (pattyMode==='front');
   const pattySplit = (o.pattySplit!==undefined?o.pattySplit:document.querySelector('#pattySplitSeg button.on').dataset.ps);
   const doorInset = (o.doorInset!==undefined?o.doorInset:document.querySelector('#doorMountSeg button.on').dataset.dm2==='inset');
   const sheetLen = (o.sheetLen!==undefined?o.sheetLen:+document.getElementById('sheet').value.split('x')[0]);
+  /* پایینِ در: اگر ۱۸ کف پنهان باشد در روی تخته‌ی کف می‌نشیند، وگرنه ۱۸ را می‌پوشاند */
+  const doorBottomCut = (shape!=='I' && cornerOwner()==='front')
+  ? (floorHidden ? T : 0)
+  : (doorInset ? T : 0);
 
   const parts=[];
   const P=(key,L,W,q,grain,mat)=>parts.push({key,L,W,q,grain,mat});
@@ -2142,7 +2454,9 @@ function calcWardrobe(o){
   const usableIn = bodyH - floorOcc;
 
   if(designMode==='perunit' && unitPlans.length===n){
+  const layoutU=unitLayout(), endIdxU=frontEndUnits(layoutU), frontIdxU=frontWallUnits(layoutU), gU=frontEndGeom(depthBody);
   unitPlans.forEach((plan,idx)=>{
+  const isEndU=endIdxU.includes(idx);
   const w=+plan.width||uw;
   const iw=w-2*BT;
   P('p_body', bodyH, depthBody, 2, 'v', bodyMat);
@@ -2150,23 +2464,31 @@ function calcWardrobe(o){
   P('p_floor', iw, floorDepth, 1, 'h', 'mdf');
   addBackFiber(P, bodyH-BACK_INSET, w-BACK_INSET, 1);
   const mid=+plan.midPanel||0;
-  if(mid>0) P('p_midpanel', bodyH, depthBody, mid, 'v', 'mdf');
+  /* بدنه‌ی وسط: ارتفاع بدنه − پاتی پایین (که کف را هم دارد) − ۱۸ سقف */
+  if(mid>0) P('p_midpanel', Math.max(0, bodyH - pattyH - T), depthBody, mid, 'v', 'mdf');
   const cellW = mid>0 ? Math.round((iw - mid*T)/(mid+1)) : iw;
   const cells = plan.cells || [plan.segs||[]];
   const planDoors=(plan.doorCount!==undefined?plan.doorCount:2);
-  for(let c=0;c<=mid;c++) layoutSegs(cells[c]||cells[0]||[], cellW, usableIn, depthBody, P, planDoors>0, boxTopMat, dwTh, dwMat);
-  if(plan.filler && plan.filler!=='none'){
-  P('p_sidefiller', bodyH, +plan.fillerW||18, 1, 'v', 'mdf');
+  for(let c=0;c<=mid;c++) layoutSegs(cells[c]||cells[0]||[], cellW, usableIn, frontIdxU.includes(idx)?(depthBody-T):depthBody, P, planDoors>0, boxTopMat, dwTh, dwMat);
+  if(plan.filler && plan.filler!=='none' && !plan.fillerAuto){
+  P('p_sidefiller', bodyH, +plan.fillerW||18, plan.filler==='both'?2:1, 'v', 'mdf');
   }
   const perDoors=(plan.doorCount!==undefined?plan.doorCount:2);
   if(perDoors>0){
-  const dW=Math.round((doorInset?iw:w)/perDoors)-4;
+  const dW = isEndU
+  ? Math.max(0, w - gU.hide - gU.out)/perDoors - 4
+  : (doorInset?iw:w)/perDoors-4;
   const doorMat = plan.door==='mirror'?'mirror':plan.door==='glass'?'glass':'door';
-  P('p_door', H-effCornice-pattyH-5, dW, perDoors, 'v', doorMat);
+  const dH2=H-effCornice-pattyH-doorBottomCut-5;
+  P('p_door', dH2, Math.max(0, Math.round(dW)), perDoors, 'v', doorMat);
   }
   });
   if(effCornice>0){
-  if(wall<=sheetLen) P('p_cornice', wall, effCornice, 1, 'h', 'mdf');
+  if(wallTagged()){
+  /* هر یونیت تاج خودش، با نام دیوارش */
+  const fk=frontWallKey();
+  unitLayout().forEach(u=>P(u.wallKey===fk?'p_cornice_f':'p_cornice_s', u.width, effCornice, 1, 'h', 'mdf'));
+  } else if(wall<=sheetLen) P('p_cornice', wall, effCornice, 1, 'h', 'mdf');
   else P('p_cornice', Math.round(wall/2), effCornice, 2, 'h', 'mdf');
   P('p_cornice_side', depthBody, effCornice, 2, 'h', 'mdf');
   }
@@ -2179,7 +2501,14 @@ function calcWardrobe(o){
   if(shape!=='I'){
   const cf=+document.getElementById('cornerFiller').value||50;
   const corners = shape==='L' ? 1 : 2;
-  if(cf>0) P('p_cornerfiller', bodyH, cf, corners, 'v', 'mdf');
+  if(cornerOwner()==='front'){
+  /* دیوار تا دیوار: پاتی گوشه عرضش فیلر + ۱۸ است و از کف تا سقف می‌رود */
+  /* هر کمد کناری دو فیلر: یکی سر گوشه، یکی سر باز */
+  if(cf>0) P('p_cornerfiller', bodyH, cf+(fillerSeenHidden()?T:0), 2*corners, 'v', 'mdf');
+  const ffw=+document.getElementById('frontFillerW').value||0;
+  /* از روی لند (پاتی) تا زیر سقف */
+  if(ffw>0) P('p_frontfiller', Math.max(0,bodyH-pattyH), ffw, corners, 'v', 'mdf');
+  } else if(cf>0) P('p_cornerfiller', bodyH, cf, corners, 'v', 'mdf');
   }
 
   const [sw,sh]=document.getElementById('sheet').value.split('x').map(Number);
@@ -2194,21 +2523,35 @@ function calcWardrobe(o){
   const nTotal=layout.length;
   const innerWidths=[];
   const doorsPer=(o.doorsPer!==undefined?o.doorsPer:+document.getElementById('doorsPer').value||2);
-  const doorH = H - effCornice - pattyH - 5;
-  layout.forEach(u=>{
+  const doorH = H - effCornice - pattyH - doorBottomCut - 5;
+  const endIdxS=frontEndUnits(layout), frontIdxS=frontWallUnits(layout), gS=frontEndGeom(depthBody);
+  layout.forEach((u,ui)=>{
+  const isEnd=endIdxS.includes(ui);
   const w=u.width, iw=w-2*BT;
   innerWidths.push(iw);
   P('p_body', bodyH, depthBody, 2, 'v', bodyMat);
   P('p_ceil', w, depthBody, 1, 'h', 'mdf');
   P('p_floor', iw, floorDepth, 1, 'h', 'mdf');
-  if(shelves>0) P('p_shelf', iw - SHELF_CLEAR, shelfDepth, shelves, 'h', 'mdf');
+  /* سرِ دیوار روبه‌رو: پاتی ۱۵۰ داخل است، پس عمق رف ۱۸ کم می‌شود */
+  if(shelves>0) P('p_shelf', iw - SHELF_CLEAR, frontIdxS.includes(ui)?(shelfDepth-T):shelfDepth, shelves, 'h', 'mdf');
   addBackFiber(P, bodyH - BACK_INSET, w - BACK_INSET, 1);
   if(hasRail) P('p_rail', iw, 30, 1, 'h', 'mdf');
+  let dW0;
+  if(isEnd){
+  const openW=Math.max(0, w - gS.hide - gS.out);   // جای باز جلوی در
+  dW0=Math.max(0, Math.round(openW/doorsPer) - 4);
+  } else {
   const baseW = doorInset ? iw : w;
-  P('p_door', doorH, Math.round(baseW/doorsPer)-4, doorsPer, 'v', 'door');
+  dW0 = Math.max(0, Math.round(baseW/doorsPer) - 4);
+  }
+  P('p_door', doorH, dW0, doorsPer, 'v', 'door');
   });
   if(effCornice>0){
-  if(wall<=sheetLen) P('p_cornice', wall, effCornice, 1, 'h', 'mdf');
+  if(wallTagged()){
+  /* هر یونیت تاج خودش، با نام دیوارش */
+  const fk=frontWallKey();
+  unitLayout().forEach(u=>P(u.wallKey===fk?'p_cornice_f':'p_cornice_s', u.width, effCornice, 1, 'h', 'mdf'));
+  } else if(wall<=sheetLen) P('p_cornice', wall, effCornice, 1, 'h', 'mdf');
   else P('p_cornice', Math.round(wall/2), effCornice, 2, 'h', 'mdf');
   P('p_cornice_side', depthBody, effCornice, 2, 'h', 'mdf');
   }
@@ -2245,7 +2588,13 @@ function calcWardrobe(o){
   const cf=+document.getElementById('cornerFiller').value||50;
   const cmf=+document.getElementById('cornerMidFiller').value||0;
   const corners = shape==='L' ? 1 : 2;
-  if(cf>0) P('p_cornerfiller', bodyH, cf, corners, 'v', 'mdf');
+  if(cornerOwner()==='front'){
+  /* هر کمد کناری دو فیلر: یکی سر گوشه، یکی سر باز */
+  if(cf>0) P('p_cornerfiller', bodyH, cf+(fillerSeenHidden()?T:0), 2*corners, 'v', 'mdf');
+  const ffw=+document.getElementById('frontFillerW').value||0;
+  /* از روی لند (پاتی) تا زیر سقف */
+  if(ffw>0) P('p_frontfiller', Math.max(0,bodyH-pattyH), ffw, corners, 'v', 'mdf');
+  } else if(cf>0) P('p_cornerfiller', bodyH, cf, corners, 'v', 'mdf');
   if(cmf>0) P('p_cornermid', bodyH, cmf, corners, 'v', 'mdf');
   }
 
@@ -2423,28 +2772,43 @@ function drawPlan(r){
   const cab=(x,y,w,h,label)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#wFront)" stroke="#8a7557" stroke-width="1.2"/>
   <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#grain)" opacity=".45"/>`+
   (label?`<text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="11" fill="#5d4f3c">${label}</text>`:'');
+  const rotLbl=(cx,cy,v)=>`<text x="${cx}" y="${cy}" text-anchor="middle" font-size="11" fill="#5d4f3c" transform="rotate(-90 ${cx} ${cy})">${v}</text>`;
+  const fw = cornerOwner()==='front';
+  const cfP=(+document.getElementById('cornerFiller').value||50)*sc;   // فاصله‌ی فیلر گوشه
+  const dpF=(depth+T)*sc;        // عمق کامل کمد روبه‌رو (بدنه + درب)
+  const off=dpF+cfP;             // کمدهای کناری بعد از این شروع می‌شوند
 
   const frontLen = shape==='I'?segs[0].len:(segs.find(x=>x.key==='B')||segs.find(x=>x.key==='A')).len;
   if(shape==='I'){
   s+=cab(x0,y0,rw,dp,`${segs[0].len}`);
   } else if(shape==='L'){
   const front=segs.find(x=>x.key==='A'), side=segs.find(x=>x.key==='B');
-  if(lSide==='left'){
-  s+=cab(x0,y0,dp,rd,'');               // دیوار کناری چپ
-  s+=cab(x0+dp,y0,rw-dp,dp,`${front.len}`);
-  s+=`<text x="${x0+dp/2}" y="${y0+rd/2}" text-anchor="middle" font-size="11" fill="#5d4f3c" transform="rotate(-90 ${x0+dp/2} ${y0+rd/2})">${side.len}</text>`;
+  const left=(lSide==='left');
+  const sx = left ? x0 : x0+rw-dp;
+  if(fw){
+  s+=cab(x0,y0,rw,dpF,`${front.len}`);            // روبه‌رو دیوار تا دیوار (۶۰۰)
+  s+=cab(sx,y0+off,dp,rd-off,'');                 // کناری بعد از عمق + فیلر
+  s+=rotLbl(sx+dp/2, y0+off+(rd-off)/2, side.len);
   } else {
-  s+=cab(x0+rw-dp,y0,dp,rd,'');         // دیوار کناری راست
-  s+=cab(x0,y0,rw-dp,dp,`${front.len}`);
-  s+=`<text x="${x0+rw-dp/2}" y="${y0+rd/2}" text-anchor="middle" font-size="11" fill="#5d4f3c" transform="rotate(-90 ${x0+rw-dp/2} ${y0+rd/2})">${side.len}</text>`;
+  s+=cab(sx,y0,dp,rd,'');                         // کناری سرتاسری
+  s+=cab(left?x0+dp:x0, y0, rw-dp, dp, `${front.len}`);
+  s+=rotLbl(sx+dp/2, y0+rd/2, side.len);
   }
   } else {
   const L=segs.find(x=>x.key==='A'), F=segs.find(x=>x.key==='B'), R=segs.find(x=>x.key==='C');
-  s+=cab(x0,y0,rw,dp,`${F.len}`);                     // روبه‌رو
-  s+=cab(x0,y0+dp,dp,rd-dp,'');                        // چپ
-  s+=cab(x0+rw-dp,y0+dp,dp,rd-dp,'');                  // راست
-  s+=`<text x="${x0+dp/2}" y="${y0+dp+(rd-dp)/2}" text-anchor="middle" font-size="11" fill="#5d4f3c" transform="rotate(-90 ${x0+dp/2} ${y0+dp+(rd-dp)/2})">${L.len}</text>`;
-  s+=`<text x="${x0+rw-dp/2}" y="${y0+dp+(rd-dp)/2}" text-anchor="middle" font-size="11" fill="#5d4f3c" transform="rotate(-90 ${x0+rw-dp/2} ${y0+dp+(rd-dp)/2})">${R.len}</text>`;
+  if(fw){
+  s+=cab(x0,y0,rw,dpF,`${F.len}`);                     // روبه‌رو دیوار تا دیوار (۶۰۰)
+  s+=cab(x0,y0+off,dp,rd-off,'');                       // چپ
+  s+=cab(x0+rw-dp,y0+off,dp,rd-off,'');                 // راست
+  s+=rotLbl(x0+dp/2, y0+off+(rd-off)/2, L.len);
+  s+=rotLbl(x0+rw-dp/2, y0+off+(rd-off)/2, R.len);
+  } else {
+  s+=cab(x0,y0,dp,rd,'');                              // چپ سرتاسری
+  s+=cab(x0+rw-dp,y0,dp,rd,'');                        // راست سرتاسری
+  s+=cab(x0+dp,y0,Math.max(0,rw-2*dp),dp,`${F.len}`);  // روبه‌رو بین آن دو
+  s+=rotLbl(x0+dp/2, y0+rd/2, L.len);
+  s+=rotLbl(x0+rw-dp/2, y0+rd/2, R.len);
+  }
   }
   s+=`<text x="${x0+rw/2}" y="${H-16}" text-anchor="middle" font-size="12" fill="#8a8377">${t('depth')} ${depth} mm</text>`;
   s+=`</svg>`;
@@ -2677,7 +3041,7 @@ function drawInside(r){
   [...r.unitPlans].reverse().forEach((plan,i)=>{   // یونیت ۱ سمت راست
   const w=(+plan.width||r.uw)*scale;
   let bx=cx, bw=w;
-  if(plan.filler && plan.filler!=='none'){
+  if(plan.filler && plan.filler!=='none' && !plan.fillerAuto){
   const fwPx=(+plan.fillerW||18)*scale;
   const fH=(y0+r.H*scale)-zoneTop;   // تا پایین کمد
   if(plan.filler==='left'){
@@ -2844,13 +3208,13 @@ function t(k){return I18N[LANG][k];}
 /* [تعداد لبه‌های طول ، تعداد لبه‌های عرض] — یک خط یعنی یک طرف، دو خط یعنی دو طرف */
 const EDGE = {
   p_head:[2,2], p_door:[2,2],
-  p_boxtop:[1,2], p_toppanel:[1,2], p_topin:[1,2], p_counter:[1,0], p_kick:[1,0], p_rail_k:[1,0], p_ceil:[1,2], p_floor:[2,0],
+  p_boxtop:[1,2], p_toppanel:[1,2], p_topin:[1,2], p_counter:[1,0], p_kick:[1,0], p_rail_k:[1,0], p_hdiv:[1,0], p_ceil:[1,2], p_floor:[2,0],
   p_side:[1,2], p_dw:[1,2], p_body:[1,2], p_midpanel:[1,0],
   p_shelf:[1,0], p_dwshelf:[1,0], p_shoe:[1,0],
   p_fb:[0,0], p_lr:[0,0],
-  p_patty:[1,0], p_patty_side:[1,0], p_skirt:[1,0], p_tvpanel:[2,2], p_desk:[2,2], p_mirror:[0,0], p_gapfiller:[2,2],
+  p_patty:[1,0], p_patty_side:[1,0], p_cornice_f:[1,0], p_cornice_s:[1,0], p_patty_f:[1,0], p_patty_s:[1,0], p_skirt:[1,0], p_tvpanel:[2,2], p_desk:[2,2], p_mirror:[0,0], p_gapfiller:[2,2],
   p_cornice:[1,0], p_cornice_side:[1,0],
-  p_sidefiller:[1,0], p_cornerfiller:[1,0], p_cornermid:[1,0],
+  p_sidefiller:[1,0], p_cornerfiller:[1,0], p_cornermid:[1,0], p_frontfiller:[1,0],
   p_back:[0,0], p_rail:[0,0], p_dwrail:[0,0]
 };
 const EDGE_OVERRIDE = {};   // انتخاب دستی کاربر برای هر ردیف جدول
@@ -2873,11 +3237,12 @@ const GROUP = {
   p_side:'g_body', p_dw:'g_body', p_midpanel:'g_body', p_boxtop:'g_body', p_toppanel:'g_body', p_topin:'g_body', p_ceil:'g_body',
   p_floor:'g_body', p_body:'g_body', p_shelf:'g_body', p_shoe:'g_body', p_rail:'g_body',
   p_back:'g_body', p_patty:'g_body', p_patty_side:'g_body', p_cornice:'g_body',
-  p_cornice_side:'g_body', p_sidefiller:'g_body', p_cornerfiller:'g_body', p_cornermid:'g_body',
+  p_cornice_f:'g_body', p_cornice_s:'g_body', p_patty_f:'g_body', p_patty_s:'g_body',
+  p_cornice_side:'g_body', p_sidefiller:'g_body', p_cornerfiller:'g_body', p_cornermid:'g_body', p_frontfiller:'g_body',
   p_head:'g_drawer', p_fb:'g_drawer', p_lr:'g_drawer', p_dwshelf:'g_drawer', p_dwrail:'g_drawer',
   p_skirt:'g_body', p_tvpanel:'g_body', p_desk:'g_body', p_mirror:'g_body', p_gapfiller:'g_body',
   p_door:'g_door',
-  p_counter:'g_body', p_kick:'g_body', p_rail_k:'g_body'
+  p_counter:'g_body', p_kick:'g_body', p_rail_k:'g_body', p_hdiv:'g_body'
 };
 const GROUP_ORDER = ['g_body','g_drawer','g_door','g_other'];
 function groupOf(key){ return GROUP[key] || 'g_other'; }
@@ -3035,13 +3400,24 @@ function draw2d(r){
   const widths0 = plans ? plans.map(u=>+u.width||r.uw) : Array.from({length:r.n},()=>r.uw);
   const RT=rtlUnits(widths0, plans), widths=RT.widths, plansR=RT.plans;
 
+  /* بخش پوشیده‌ی یونیت‌های سرِ دیوار روبه‌رو — کمد کناری جلویش ایستاده */
+  let cover = widths0.map(()=>null);
+  if(shape!=='I' && cornerOwner()==='front'){
+  const lay=unitLayout(), fk=frontWallKey(), g=frontEndGeom(r.depthBody||582);
+  const idx=[]; lay.forEach((u,i)=>{ if(u.wallKey===fk) idx.push(i); });
+  const covW=g.hide+g.out;
+  if(idx.length===1) cover[idx[0]]={w:covW, both:true};
+  else if(idx.length>1){ cover[idx[0]]={w:covW, side:'left'}; cover[idx[idx.length-1]]={w:covW, side:'right'}; }
+  }
+  const coverR = RT.idx.map(i=>cover[i]);
+
   let cx=x0;
   widths.forEach((wMm,ui)=>{
   const uwPx=wMm*scale;
   const plan=plansR?plansR[ui]:null;
   const design=plan?plan.door:'plain';
   let dxStart=cx, dUwPx=uwPx;
-  if(plan && plan.filler && plan.filler!=='none'){
+  if(plan && plan.filler && plan.filler!=='none' && !plan.fillerAuto){
   const fwPx=(+plan.fillerW||18)*scale;
   const fTop=doorTop, fH=(y0+r.H*scale)-doorTop;   // تا پایین کمد
   if(plan.filler==='left'){
@@ -3052,8 +3428,22 @@ function draw2d(r){
   dUwPx=uwPx-fwPx;
   }
   }
+  const cv=coverR[ui];
+  if(cv){
+  const covPx=Math.max(0, Math.min(dUwPx, cv.w*scale));
+  const box=(x,wd)=>`<rect x="${x}" y="${doorTop}" width="${wd}" height="${doorH}" fill="#ded6c6" stroke="#8a8377" stroke-width="1" stroke-dasharray="5 4"/>`;
+  if(cv.both){
+  const half=Math.max(0, Math.min(dUwPx/2, cv.w*scale/2));
+  s+=box(dxStart,half)+box(dxStart+dUwPx-half,half);
+  dxStart+=half; dUwPx-=2*half;
+  } else {
+  /* نما آینه‌ای کشیده می‌شود، پس چپ و راست جابه‌جا */
+  if(cv.side==='right'){ s+=box(dxStart,covPx); dxStart+=covPx; dUwPx-=covPx; }
+  else { s+=box(dxStart+dUwPx-covPx,covPx); dUwPx-=covPx; }
+  }
+  }
   const nDoors = plan && plan.doorCount!==undefined ? plan.doorCount : doorsPer;
-  if(nDoors>0){
+  if(nDoors>0 && dUwPx>4){
   const gap=3;
   const dW=(dUwPx-gap*(nDoors+1))/nDoors;
   for(let d=0;d<nDoors;d++){
@@ -3242,11 +3632,11 @@ function applyLang(){
   const map={'t-brand':'brand','t-sub':'sub','t-input':'input','t-wall':'wall','t-height':'height',
   't-units':'units','t-unithint':'unithint','t-unitwidth':'unitwidth_i','t-sheet':'sheet','t-bodydepth':'bodydepth',
   't-bodydepthhint':'bodydepthhint','t-bodyth':'bodyth','t-bodyth-s':'bodyth_s','t-bodyth-d':'bodyth_d','t-bodythhint':'bodythhint',
-  't-ceilth':'ceilth','t-cornice':'cornice','t-pattyh':'pattyh','t-pattymode':'pattymode',
+  't-ceilth':'ceilth','t-cornicemode':'cornicemode','t-cm-above':'cm_above','t-cm-front':'cm_front','t-cornice':'cornice','t-pattyh':'pattyh','t-pattymode':'pattymode',
   't-patty-io':'pattyio','t-patty-in':'pattyin','t-patty-fr':'pattyfr','t-patty-un':'pattyun',
   't-solo-inset':'solo_inset','t-solo-insethint':'solo_insethint','t-pattyhhint':'pattyhhint',
   't-project':'project','t-proj':'proj_title','t-pj-k':'pjk',
-  't-kit-dwcut':'kit_dwcut','t-kit-design':'kit_design','t-kit-dsimple':'kit_dsimple','t-kit-dper':'kit_dper','t-kit-designhint':'kit_designhint','t-kit-shape':'kit_shape','t-kit-si':'kit_si','t-kit-sl':'kit_sl','t-kit-su':'kit_su',
+  't-kit-dwcut':'kit_dwcut','t-kit-tallside':'kit_tallside','t-kit-tside-r':'side_end','t-kit-tside-l':'side_start','t-kit-totalh':'kit_totalh','t-kit-body':'kit_body','t-kit-bshared':'kit_bshared','t-kit-bsep':'kit_bsep','t-kit-bodyhint':'kit_bodyhint','t-kit-design':'kit_design','t-kit-dsimple':'kit_dsimple','t-kit-dper':'kit_dper','t-kit-designhint':'kit_designhint','t-kit-shape':'kit_shape','t-kit-si':'kit_si','t-kit-sl':'kit_sl','t-kit-su':'kit_su',
   't-kit-corner':'kit_corner','t-kit-cornerhint':'kit_cornerhint','t-kit-gap':'kit_gap','t-kit-base':'kit_base','t-kit-baseh':'kit_baseh','t-kit-based':'kit_based',
   't-kit-basen':'kit_basen','t-kit-legh':'kit_legh','t-kit-baseshelf':'kit_baseshelf','t-kit-basedoors':'kit_basedoors',
   't-kit-basehint':'kit_basehint','t-kit-wall':'kit_wall','t-kit-wallh':'kit_wallh','t-kit-walld':'kit_walld',
@@ -3254,6 +3644,9 @@ function applyLang(){
   't-kit-tallh':'kit_tallh','t-kit-talld':'kit_talld','t-kit-tallw':'kit_tallw','t-kit-talln':'kit_talln',
   't-kit-tallshelf':'kit_tallshelf','t-kit-talldoors':'kit_talldoors','t-kit-tallhint':'kit_tallhint',
   't-kit-top':'kit_top','t-kit-topd':'kit_topd','t-kit-topth':'kit_topth','t-pj-w':'pjw','t-pj-d':'pjd','t-solo-w':'solo_w','t-solo-h':'solo_h','t-solo-d':'solo_d','t-solo-n':'solo_n','t-solo-boxes':'solo_boxes','t-solo-top':'solo_top','t-solo-side':'solo_side','t-solo-dh':'solo_dh','t-solo-hm':'solo_hm','t-solo-topmode':'solo_topmode','t-solo-topout':'solo_topout','t-solo-topin':'solo_topin','t-solo-hin':'solo_hin','t-solo-hov':'solo_hov','t-solo-hint':'solo_hint','t-shape':'shape','t-shape-i':'shapei','t-shape-l':'shapel','t-shape-u':'shapeu',
+  't-frontfiller':'frontfiller','t-cornerdoorcut':'cornerdoorcut','t-frontfillerhint':'frontfillerhint',
+  't-fillerseen':'fillerseen','t-fs-hidden':'fs_hidden','t-fs-seen':'fs_seen',
+  't-cornerowner':'cornerowner','t-co-side':'co_side','t-co-front':'co_front','t-cornerownerhint':'cornerownerhint',
   't-cornerfiller':'cornerfiller','t-cornermin':'cornermin','t-cornermid':'cornermid','t-cornermidhint':'cornermidhint','t-wallclear':'wallclear',
   't-doormount':'doormount','t-dm-ov':'dmov','t-dm-in':'dmin','t-doormounthint':'doormounthint',
   't-pattysplit':'pattysplit','t-psplit-u':'psplitu','t-psplit-c':'psplitc','t-psplit-b':'psplitb',
@@ -3307,7 +3700,7 @@ document.querySelectorAll('#pattySplitSeg button').forEach(b=>b.onclick=()=>{
   b.classList.add('on');
 });
 /* corner fields — تغییرشان معادله را دوباره حساب می‌کند */
-['cornerMin','cornerFiller','wallClear','cornerMidFiller'].forEach(id=>{
+['cornerMin','cornerFiller','wallClear','cornerMidFiller','cornerOwner','frontFillerW','cornerDoorCut','corniceMode','fillerSeen'].forEach(id=>{
   const el=document.getElementById(id);
   if(el) ['change','input'].forEach(ev=>el.addEventListener(ev,()=>{
   unitPlans=[]; manualUnits=false; renderWalls(); renderUnitSeg(); renderDesigner();
@@ -3355,7 +3748,7 @@ function applyProjectVis(){
   if(kit){ kitRenderWalls(); kitRenderDesigner(); }
   if(solo) renderSoloDH();
   ['shapeField','wallsBox','cornerBox','wallClearField','wallField','unitsField','sheetKeep',
-  'drawerBlock','designField','designerPanel','doorMountField','ceilCorniceRow'].forEach(id=>{
+  'drawerBlock','designField','designerPanel','doorMountField','ceilCorniceRow','cornerOwnerBox'].forEach(id=>{
   const el=document.getElementById(id);
   if(el) el.style.display = (solo||tv)?'none':'';
   });
@@ -3409,6 +3802,17 @@ document.querySelectorAll('#projectSeg button').forEach(b=>b.onclick=()=>{
   if(el) el.addEventListener('input',renderSoloDH);
   });
 })();
+/* انتخاب گوشه: پیش‌نمایش را هم تازه کن */
+(function(){ ['cornerOwner','corniceMode','fillerSeen'].forEach(id=>{ const el=document.getElementById(id);
+  if(el) el.addEventListener('change',()=>{ if(window.__preview) preview(); }); });
+  /* ۱۸ دیده شود → در روکار (خودش ۱۸ را می‌پوشاند) • ۱۸ پنهان → در توکار */
+  const fs=document.getElementById('fillerSeen');
+  if(fs) fs.addEventListener('change',()=>{
+  const want = fs.value==='seen' ? 'overlay' : 'inset';
+  const b=document.querySelector(`#doorMountSeg button[data-dm2="${want}"]`);
+  if(b && !b.classList.contains('on')) b.click();
+  });
+})();
 ['pattyInset'].forEach(id=>{
   const el=document.getElementById(id);
   if(el) el.addEventListener('input',()=>{ if(window.__preview) preview(); });
@@ -3460,6 +3864,13 @@ document.querySelectorAll('#kitShapeSeg button').forEach(b=>b.onclick=()=>{
   kitRenderWalls(); kitRenderDesigner();
   if(window.__preview) preview();
 });
+document.querySelectorAll('#kitBodySeg button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#kitBodySeg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  KIT_BODY=b.dataset.kb;
+  kitRenderWalls(); kitRenderDesigner();
+  if(window.__preview) preview();
+});
 document.querySelectorAll('#kitDesignSeg button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#kitDesignSeg button').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');
@@ -3468,9 +3879,9 @@ document.querySelectorAll('#kitDesignSeg button').forEach(b=>b.onclick=()=>{
   kitRenderWalls(); kitRenderDesigner();
   if(window.__preview) preview();
 });
-['kitGap','kitCorner','kitBaseOn','kitBaseH','kitBaseD','kitLegH','kitBaseShelf','kitBaseDoors',
+['kitTotalH','kitGap','kitCorner','kitBaseOn','kitBaseH','kitBaseD','kitLegH','kitBaseShelf','kitBaseDoors',
  'kitWallOn','kitWallH','kitWallD','kitWallShelf','kitWallDoors','kitDwCut',
- 'kitTallOn','kitTallH','kitTallD','kitTallW','kitTallN','kitTallShelf','kitTallDoors',
+ 'kitTallOn','kitTallH','kitTallD','kitTallW','kitTallSide',
  'kitTopOn','kitTopD','kitTopTh'].forEach(id=>{
   const el=document.getElementById(id); if(!el) return;
   el.addEventListener('input',()=>{ if(projectType==='kitchen') kitSummary(); });
@@ -3509,7 +3920,7 @@ function projSnapshot(){
   return {v:1, saved:new Date().toISOString(),
   fields:projFields(), segs:projSegs(),
   state:{projectType, shape, lSide, wallLens, wallUnitCounts, wallUnitWidth, wallExtraSide,
-  extraSideI, chosenN, manualUnits, designMode, unitPlans, SOLO_COL, SOLO_DH, SET_QTY, KIT_SHAPE, KIT_LSIDE, KIT_DESIGN, KIT_W}};
+  extraSideI, chosenN, manualUnits, designMode, unitPlans, SOLO_COL, SOLO_DH, SET_QTY, KIT_SHAPE, KIT_LSIDE, KIT_DESIGN, KIT_BODY, KIT_W}};
 }
 function projApply(p){
   if(!p) return;
@@ -3533,6 +3944,7 @@ function projApply(p){
   if(st.KIT_SHAPE) KIT_SHAPE=st.KIT_SHAPE;
   if(st.KIT_LSIDE) KIT_LSIDE=st.KIT_LSIDE;
   if(st.KIT_DESIGN) KIT_DESIGN=st.KIT_DESIGN;
+  if(st.KIT_BODY) KIT_BODY=st.KIT_BODY;
   if(st.KIT_W) Object.keys(KIT_W).forEach(k=>{ if(st.KIT_W[k]) Object.assign(KIT_W[k], st.KIT_W[k]); });
   Object.entries(p.fields||{}).forEach(([id,v])=>{
   const el=document.getElementById(id); if(!el) return;
@@ -3550,6 +3962,8 @@ function projApply(p){
   if(ksg){ document.querySelectorAll('#kitShapeSeg button').forEach(x=>x.classList.remove('on')); ksg.classList.add('on'); }
   const kdg=document.querySelector(`#kitDesignSeg button[data-kd="${KIT_DESIGN}"]`);
   if(kdg){ document.querySelectorAll('#kitDesignSeg button').forEach(x=>x.classList.remove('on')); kdg.classList.add('on'); }
+  const kbg=document.querySelector(`#kitBodySeg button[data-kb="${KIT_BODY}"]`);
+  if(kbg){ document.querySelectorAll('#kitBodySeg button').forEach(x=>x.classList.remove('on')); kbg.classList.add('on'); }
   if(typeof kitRenderWalls==='function'){ kitRenderWalls(); kitRenderDesigner(); }
   renderWalls(); renderUnitSeg(); renderDesigner(); renderSoloDH();
   syncPattyUnder();
