@@ -855,6 +855,8 @@ function renderWalls(){
   singleWall.style.display='none';
   unitField.style.display='none';
   cbox.style.display='block'; if(cobox) cobox.style.display='block';
+  const wcf=document.getElementById('wallClearField');
+  if(wcf) wcf.style.display = (cornerOwner()==='front') ? 'none' : '';
 
   const segs=wallSegments();
   let html='';
@@ -1014,11 +1016,11 @@ function wallSegments(){
   }
   const fw = cornerOwner()==='front';            // دیوار روبه‌رو سرتاسری
   const fullD = depth + T;   // عمق کامل کمد روبه‌رو؛ انتخاب ۱۸ فیلر روی سایز کمد اثر ندارد
-  /* کسر پاتی کناری (پیش‌فرض ۱۰۰) هر دو پاتی را پوشانده: ۵۰ سر باز + ۵۰ گوشه،
-     پس فیلر گوشه دوباره کم نمی‌شود */
-  const sideLen=(raw)=> fw ? Math.max(0, cut(raw)-fullD) : cut(raw);
+  /* کمد کناری: از هر سر یک فاصله‌ی گوشه کم می‌شود، پس هر عددی که برای
+     فاصله‌ی گوشه بزنی مستقیم روی عرض کمد کناری اثر می‌گذارد */
+  const sideLen=(raw)=> fw ? Math.max(0, raw - 2*cf - fullD) : cut(raw);
   const sideEq=(raw)=> fw
-  ? `${raw}${wc?` − ${wc}`:''} − ${depth} − ${T} = ${sideLen(raw)}`
+  ? `${raw}${cf?` − ${cf} − ${cf}`:''} − ${depth} − ${T} = ${sideLen(raw)}`
   : `${raw}${wc?` − ${wc}`:''} = ${cut(raw)}`;
   if(shape==='L'){
   const fCut = fw ? cornerDoorCut() : 0;   // کسر جاگذاری کمد روبه‌رو
@@ -3692,6 +3694,9 @@ function applyLang(){
   for(const id in map){const e=document.getElementById(id); if(e)e.textContent=d[map[id]];}
   document.getElementById('previewBtn').textContent=d.preview;
   renderWalls();
+  /* طراح یونیت‌ها هم باید با زبان تازه دوباره کشیده شود */
+  if(typeof renderUnitSeg==='function') renderUnitSeg();
+  if(typeof renderDesigner==='function') renderDesigner();
   if(typeof applyProjectVis==='function') applyProjectVis();   // فیلدهای مخصوص هر پروژه بعد از تعویض زبان
   const pn=document.getElementById('projName'), ps=document.getElementById('projSave'), pi=document.getElementById('projImport');
   if(pn) pn.placeholder=d.proj_name;
