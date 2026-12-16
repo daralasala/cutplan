@@ -2485,9 +2485,17 @@ function calcWardrobe(o){
   });
   if(effCornice>0){
   if(wallTagged()){
-  /* هر یونیت تاج خودش، با نام دیوارش */
-  const fk=frontWallKey();
-  unitLayout().forEach(u=>P(u.wallKey===fk?'p_cornice_f':'p_cornice_s', u.width, effCornice, 1, 'h', 'mdf'));
+  /* هر یونیت تاج خودش، با نام دیوارش. تاج روی فیلر کناری هم می‌رود،
+     چون فیلر هم‌راستای سقف است، پس عرض فیلر از تاج کم نمی‌شود. */
+  /* تاج هر دیوار یک تکه به طول کامل همان دیوار؛ سر کار کوتاهش می‌کنند */
+  const fk=frontWallKey(), lay=unitLayout();
+  [...new Set(lay.map(u=>u.wallKey))].forEach(k=>{
+  const key = (k===fk) ? 'p_cornice_f' : 'p_cornice_s';
+  const len = +wallLens[k]||0;
+  if(len<=0) return;
+  if(len<=sheetLen) P(key, len, effCornice, 1, 'h', 'mdf');
+  else P(key, Math.round(len/2), effCornice, 2, 'h', 'mdf');
+  });
   } else if(wall<=sheetLen) P('p_cornice', wall, effCornice, 1, 'h', 'mdf');
   else P('p_cornice', Math.round(wall/2), effCornice, 2, 'h', 'mdf');
   P('p_cornice_side', depthBody, effCornice, 2, 'h', 'mdf');
@@ -2504,7 +2512,8 @@ function calcWardrobe(o){
   if(cornerOwner()==='front'){
   /* دیوار تا دیوار: پاتی گوشه عرضش فیلر + ۱۸ است و از کف تا سقف می‌رود */
   /* هر کمد کناری دو فیلر: یکی سر گوشه، یکی سر باز */
-  if(cf>0) P('p_cornerfiller', bodyH, cf+(fillerSeenHidden()?T:0), 2*corners, 'v', 'mdf');
+  /* ۱۸ بلندتر تا هم‌راستای روی سقف بشود و تاج رویش بنشیند */
+  if(cf>0) P('p_cornerfiller', bodyH+T, cf+(fillerSeenHidden()?T:0), 2*corners, 'v', 'mdf');
   const ffw=+document.getElementById('frontFillerW').value||0;
   /* از روی لند (پاتی) تا زیر سقف */
   if(ffw>0) P('p_frontfiller', Math.max(0,bodyH-pattyH), ffw, corners, 'v', 'mdf');
@@ -2548,9 +2557,17 @@ function calcWardrobe(o){
   });
   if(effCornice>0){
   if(wallTagged()){
-  /* هر یونیت تاج خودش، با نام دیوارش */
-  const fk=frontWallKey();
-  unitLayout().forEach(u=>P(u.wallKey===fk?'p_cornice_f':'p_cornice_s', u.width, effCornice, 1, 'h', 'mdf'));
+  /* هر یونیت تاج خودش، با نام دیوارش. تاج روی فیلر کناری هم می‌رود،
+     چون فیلر هم‌راستای سقف است، پس عرض فیلر از تاج کم نمی‌شود. */
+  /* تاج هر دیوار یک تکه به طول کامل همان دیوار؛ سر کار کوتاهش می‌کنند */
+  const fk=frontWallKey(), lay=unitLayout();
+  [...new Set(lay.map(u=>u.wallKey))].forEach(k=>{
+  const key = (k===fk) ? 'p_cornice_f' : 'p_cornice_s';
+  const len = +wallLens[k]||0;
+  if(len<=0) return;
+  if(len<=sheetLen) P(key, len, effCornice, 1, 'h', 'mdf');
+  else P(key, Math.round(len/2), effCornice, 2, 'h', 'mdf');
+  });
   } else if(wall<=sheetLen) P('p_cornice', wall, effCornice, 1, 'h', 'mdf');
   else P('p_cornice', Math.round(wall/2), effCornice, 2, 'h', 'mdf');
   P('p_cornice_side', depthBody, effCornice, 2, 'h', 'mdf');
@@ -2590,7 +2607,8 @@ function calcWardrobe(o){
   const corners = shape==='L' ? 1 : 2;
   if(cornerOwner()==='front'){
   /* هر کمد کناری دو فیلر: یکی سر گوشه، یکی سر باز */
-  if(cf>0) P('p_cornerfiller', bodyH, cf+(fillerSeenHidden()?T:0), 2*corners, 'v', 'mdf');
+  /* ۱۸ بلندتر تا هم‌راستای روی سقف بشود و تاج رویش بنشیند */
+  if(cf>0) P('p_cornerfiller', bodyH+T, cf+(fillerSeenHidden()?T:0), 2*corners, 'v', 'mdf');
   const ffw=+document.getElementById('frontFillerW').value||0;
   /* از روی لند (پاتی) تا زیر سقف */
   if(ffw>0) P('p_frontfiller', Math.max(0,bodyH-pattyH), ffw, corners, 'v', 'mdf');
