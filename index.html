@@ -2712,13 +2712,18 @@ function exportViewPng(r){
 function exportViewPdf(r){
   const svg=currentViewSvg();
   if(!svg){ alert(t('png_nosvg')); return; }
-  const {url}=svgToDataUrl(svg);
+  /* خود SVG را داخل صفحه می‌گذاریم تا چاپ منتظر بارگذاری عکس نماند */
+  const clone=svg.cloneNode(true);
+  clone.removeAttribute('width'); clone.removeAttribute('height');
+  clone.setAttribute('style','width:100%;height:auto;display:block');
   const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>naghshe-${r.wall}x${r.H}</title>
   <style>@page{size:A4 landscape;margin:10mm}
   body{margin:0;font-family:sans-serif;background:#fff;display:flex;flex-direction:column;align-items:center}
   h3{font-size:13px;color:#3f6b5e;margin:6px 0}
-  img{width:100%;max-width:1100px;height:auto}</style></head>
-  <body><h3>Dar Al-Asala — ${r.wall} × ${r.H} mm</h3><img src="${url}"></body></html>`;
+  .wrap{width:100%;max-width:1100px}
+  svg{width:100%;height:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head>
+  <body><h3>Dar Al-Asala — ${r.wall} × ${r.H} mm</h3><div class="wrap">${clone.outerHTML}</div></body></html>`;
   const printed=printHtml(html);
   if(!printed || inFrame()){
   showModal(`naghshe-${r.wall}x${r.H}`,
@@ -3523,9 +3528,17 @@ function printHtml(html){
     document.body.appendChild(f);
     const doc=f.contentWindow.document;
     doc.open(); doc.write(html); doc.close();
-    f.contentWindow.focus();
-    f.contentWindow.print();               // اگر بلاک باشد استثنا می‌دهد
-    setTimeout(()=>{ try{f.remove();}catch(e){} }, 60000);
+    /* تا عکس‌ها بار نشوند چاپ خالی در می‌آید */
+    const go=()=>{ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){} };
+    const imgs=[...doc.images];
+    const pending=imgs.filter(im=>!im.complete || !im.naturalWidth);
+    if(pending.length){
+    let left=pending.length, done=false;
+    const fire=()=>{ if(!done && --left<=0){ done=true; go(); } };
+    pending.forEach(im=>{ im.addEventListener('load',fire); im.addEventListener('error',fire); });
+    setTimeout(()=>{ if(!done){ done=true; go(); } }, 3000);   // سقف انتظار
+    } else setTimeout(go, 60);
+    setTimeout(()=>{ try{f.remove();}catch(e){} }, 120000);
     return true;
   }catch(e){
     if(f){ try{f.remove();}catch(_){} }
