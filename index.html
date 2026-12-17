@@ -1127,6 +1127,16 @@ function applyAutoFillers(){
   u.filler=auto[i]||'none'; u.fillerW=fw; u.fillerAuto=true;
   });
 }
+/* عرض هر خانه‌ی داخل یک یونیت — plan.cellW عددهای دستی، خالی یعنی خودکار */
+function cellWidths(plan, iw, mid){
+  const n=mid+1, inner=iw-mid*T;
+  const man=(plan&&plan.cellW)||[];
+  const val=i=>{ const v=+man[i]; return (v>0)?v:0; };
+  const fixed=Array.from({length:n},(_,i)=>val(i)).reduce((a,b)=>a+b,0);
+  const autos=Array.from({length:n},(_,i)=>val(i)).filter(v=>!v).length;
+  const each=autos>0?Math.round((inner-fixed)/autos):0;
+  return Array.from({length:n},(_,i)=> val(i) || Math.max(0,each));
+}
 function ensureUnitPlans(){
   const layout=unitLayout();
   if(manualUnits && unitPlans.length){
@@ -1180,7 +1190,9 @@ function renderDesigner(){
   lastWall=u.wallKey;
   } else if(shape==='I' && i===0){
   const wall=totalUsableWall();
-  const sumW=unitPlans.reduce((a,x)=>a+(+x.width||0),0);
+  /* در کمد صاف، فیلر کنار یونیت می‌نشیند و جزو عرض دیوار حساب می‌شود */
+  const fWof=x=>(x.filler&&x.filler!=='none')?((+x.fillerW||0)*(x.filler==='both'?2:1)):0;
+  const sumW=unitPlans.reduce((a,x)=>a+(+x.width||0)+fWof(x),0);
   const diff=wall-sumW;
   html+=`<div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0">
   <span style="font-size:12px;color:${diff===0?'var(--accent)':'#c2703d'}">
@@ -1205,7 +1217,12 @@ function renderDesigner(){
   if(u.cells.length>mid+1) u.cells.length=mid+1;
   u.cells.forEach((cellSegs,c)=>{
   if(mid>0){
-  html+=`<div style="font-size:11.5px;color:var(--accent);font-weight:600;margin:8px 0 5px;padding-bottom:3px;border-bottom:1px solid var(--accent-soft)">${t('cell')} ${c+1}</div>`;
+  const cwv=(u.cellW&&u.cellW[c]>0)?u.cellW[c]:'';
+  html+=`<div style="display:flex;gap:6px;align-items:center;margin:8px 0 5px;padding-bottom:3px;border-bottom:1px solid var(--accent-soft)">
+  <span style="font-size:11.5px;color:var(--accent);font-weight:600;flex:1">${t('cell')} ${c+1}</span>
+  <input type="number" data-ucw="${i}-${c}" value="${cwv}" placeholder="${t('tv_auto')}" min="0"
+  style="width:86px;padding:5px 7px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-family:inherit;font-size:12.5px;text-align:center">
+  </div>`;
   } else {
   html+=`<div style="font-size:11px;color:var(--muted);margin-bottom:6px">${t('from_bottom')}:</div>`;
   }
@@ -1259,6 +1276,12 @@ function renderDesigner(){
 
   panel.querySelectorAll('[data-uf]').forEach(el=>el.onchange=e=>{const u=unitPlans[+e.target.dataset.uf];u.filler=e.target.value;u.fillerAuto=false;renderDesigner();});
   panel.querySelectorAll('[data-ufw]').forEach(el=>el.onchange=e=>{const u=unitPlans[+e.target.dataset.ufw];u.fillerW=+e.target.value||18;u.fillerAuto=false;});
+  panel.querySelectorAll('[data-ucw]').forEach(el=>el.onchange=e=>{
+  const [ui,ci]=e.target.dataset.ucw.split('-').map(Number);
+  const u=unitPlans[ui]; if(!u) return;
+  u.cellW=u.cellW||[]; u.cellW[ci]=Math.max(0,+e.target.value||0);
+  renderDesigner();
+  });
   panel.querySelectorAll('[data-ud]').forEach(el=>el.onchange=e=>{unitPlans[+e.target.dataset.ud].door=e.target.value;});
   panel.querySelectorAll('[data-udc]').forEach(el=>el.onchange=e=>{unitPlans[+e.target.dataset.udc].doorCount=+e.target.value;renderDesigner();});
   panel.querySelectorAll('[data-uhd]').forEach(el=>el.onchange=e=>{
@@ -2468,10 +2491,11 @@ function calcWardrobe(o){
   const mid=+plan.midPanel||0;
   /* بدنه‌ی وسط: ارتفاع بدنه − پاتی پایین (که کف را هم دارد) − ۱۸ سقف */
   if(mid>0) P('p_midpanel', Math.max(0, bodyH - pattyH - T), depthBody, mid, 'v', 'mdf');
-  const cellW = mid>0 ? Math.round((iw - mid*T)/(mid+1)) : iw;
+  /* عرض خانه‌ها: هر خانه می‌تواند عدد خودش را داشته باشد، خالی = بقیه را بین خودشان تقسیم کن */
+  const cellWs = cellWidths(plan, iw, mid);
   const cells = plan.cells || [plan.segs||[]];
   const planDoors=(plan.doorCount!==undefined?plan.doorCount:2);
-  for(let c=0;c<=mid;c++) layoutSegs(cells[c]||cells[0]||[], cellW, usableIn, frontIdxU.includes(idx)?(depthBody-T):depthBody, P, planDoors>0, boxTopMat, dwTh, dwMat);
+  for(let c=0;c<=mid;c++) layoutSegs(cells[c]||cells[0]||[], cellWs[c], usableIn, frontIdxU.includes(idx)?(depthBody-T):depthBody, P, planDoors>0, boxTopMat, dwTh, dwMat);
   if(plan.filler && plan.filler!=='none' && !plan.fillerAuto){
   P('p_sidefiller', bodyH, +plan.fillerW||18, plan.filler==='both'?2:1, 'v', 'mdf');
   }
