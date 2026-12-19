@@ -1114,7 +1114,13 @@ function frontEndGeom(depthBody){
 }
 function autoFillers(layout){
   const out=layout.map(()=>'none');
-  if(shape==='I' || cornerOwner()!=='front') return out;
+  if(shape==='I'){
+  /* کمد صاف: هرچه در «کسر فاصله» بزنی یک فیلر کنار آخرین یونیت می‌شود */
+  const wc=+(document.getElementById('wallClear')||{}).value||0;
+  if(wc>0 && layout.length) out[layout.length-1]='right';
+  return out;
+  }
+  if(cornerOwner()!=='front') return out;
   wallSegments().filter(sg=>!sg.corner).forEach(sg=>{
   const idx=[]; layout.forEach((u,i)=>{ if(u.wallKey===sg.key) idx.push(i); });
   if(!idx.length) return;
@@ -1124,6 +1130,7 @@ function autoFillers(layout){
   return out;
 }
 function autoFillerW(){
+  if(shape==='I') return +(document.getElementById('wallClear')||{}).value||0;
   const cf=+(document.getElementById('cornerFiller')||{value:50}).value||0;
   return cf + (fillerSeenHidden()?T:0);
 }
@@ -1137,8 +1144,8 @@ function applyAutoFillers(){
   });
 }
 /* عرض هر خانه‌ی داخل یک یونیت — plan.cellW عددهای دستی، خالی یعنی خودکار */
-function cellWidths(plan, iw, mid){
-  const n=mid+1, inner=iw-mid*T;
+function cellWidths(plan, iw, mid, gross){
+  const n=mid+1, inner=(gross!==undefined?gross:(iw-mid*T));
   const man=(plan&&plan.cellW)||[];
   const val=i=>{ const v=+man[i]; return (v>0)?v:0; };
   const fixed=Array.from({length:n},(_,i)=>val(i)).reduce((a,b)=>a+b,0);
@@ -1198,7 +1205,7 @@ function renderDesigner(){
   </div>`;
   lastWall=u.wallKey;
   } else if(shape==='I' && i===0){
-  const wall=totalUsableWall();
+  const wall=(+(document.getElementById('wallW')||{}).value||0) || totalUsableWall();
   /* در کمد صاف، فیلر کنار یونیت می‌نشیند و جزو عرض دیوار حساب می‌شود */
   const fWof=x=>(x.filler&&x.filler!=='none')?((+x.fillerW||0)*(x.filler==='both'?2:1)):0;
   const sumW=unitPlans.reduce((a,x)=>a+(+x.width||0)+fWof(x),0);
@@ -1278,7 +1285,7 @@ function renderDesigner(){
   ${u.filler!=='none'?`<input type="number" data-ufw="${i}" value="${u.fillerW}" title="${t('wid')}" style="width:64px;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-family:inherit;font-size:12.5px">`:'<span style="width:64px"></span>'}
   </div>
   </div>`;
-  html+=`<div style="margin-top:8px">
+  if(mid===0) html+=`<div style="margin-top:8px">
   <div style="font-size:11px;color:var(--muted);margin-bottom:4px">${t('door_design')}:</div>
   <div style="display:flex;gap:6px">
   <select data-ud="${i}" style="flex:1;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-family:inherit;font-size:12.5px">
@@ -1294,6 +1301,7 @@ function renderDesigner(){
   <input type="number" data-udc="${i}" value="${u.doorCount||0}" min="0" max="4" title="${t('doors')}" style="width:52px;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-family:inherit;font-size:12.5px${(u.doorCount||0)===0?';opacity:.45':''}">
   </div>
   </div>`;
+  /* با بدنه وسط، درب از خود خانه‌ها می‌آید */
   html+=`</div>`;
   });
   panel.innerHTML=html;
@@ -2524,25 +2532,24 @@ function calcWardrobe(o){
   /* بدنه‌ی وسط: ارتفاع بدنه − پاتی پایین (که کف را هم دارد) − ۱۸ سقف */
   if(mid>0) P('p_midpanel', Math.max(0, bodyH - pattyH - T), depthBody, mid, 'v', 'mdf');
   /* عرض خانه‌ها: هر خانه می‌تواند عدد خودش را داشته باشد، خالی = بقیه را بین خودشان تقسیم کن */
-  const cellWs = cellWidths(plan, iw, mid);
+  const cellWs = cellWidths(plan, iw, mid, w);   // باقی‌مانده از عرض کامل یونیت
   const cells = plan.cells || [plan.segs||[]];
   const planDoors=(plan.doorCount!==undefined?plan.doorCount:2);
   for(let c=0;c<=mid;c++) layoutSegs(cells[c]||cells[0]||[], cellWs[c], usableIn, frontIdxU.includes(idx)?(depthBody-T):depthBody, P, planDoors>0, boxTopMat, dwTh, dwMat);
-  if(plan.filler && plan.filler!=='none' && !plan.fillerAuto){
+  if(plan.filler && plan.filler!=='none' && (!plan.fillerAuto || shape==='I')){
   P('p_sidefiller', bodyH, +plan.fillerW||18, plan.filler==='both'?2:1, 'v', 'mdf');
   }
   const dH2x=H-effCornice-pattyH-doorBottomCut-5;
   const matOf=v=> v==='mirror'?'mirror':v==='glass'?'glass':'door';
-  const hasCellDoors = mid>0 && Array.isArray(plan.cellDoor) && plan.cellDoor.some(x=>x&&x.n!==undefined);
+  const hasCellDoors = mid>0;
   if(hasCellDoors){
   /* هر خانه درب خودش: روکار سهم جلوی همان خانه را می‌پوشاند */
   cellWs.forEach((cw,c)=>{
-  const cd=plan.cellDoor[c]||{};
+  const cd=(plan.cellDoor&&plan.cellDoor[c])||{};
   const nd=(cd.n!==undefined)?cd.n:1;
   if(nd<=0) return;
-  const left  = (c===0) ? BT : T/2;
-  const right = (c===mid) ? BT : T/2;
-  const share = doorInset ? cw : (cw + left + right);
+  const sumCW = cellWs.reduce((x,y)=>x+y,0)||1;
+  const share = doorInset ? cw : (w * cw / sumCW);
   P('p_door', dH2x, Math.max(0, Math.round(share/nd - 4)), nd, 'v', matOf(cd.door||plan.door));
   });
   } else {
@@ -3138,7 +3145,7 @@ function drawInside(r){
   [...r.unitPlans].reverse().forEach((plan,i)=>{   // یونیت ۱ سمت راست
   const w=(+plan.width||r.uw)*scale;
   let bx=cx, bw=w;
-  if(plan.filler && plan.filler!=='none' && !plan.fillerAuto){
+  if(plan.filler && plan.filler!=='none' && (!plan.fillerAuto || shape==='I')){
   const fwPx=(+plan.fillerW||18)*scale;
   const fH=(y0+r.H*scale)-zoneTop;   // تا پایین کمد
   if(plan.filler==='left'){
@@ -3517,7 +3524,7 @@ function draw2d(r){
   const plan=plansR?plansR[ui]:null;
   const design=plan?plan.door:'plain';
   let dxStart=cx, dUwPx=uwPx;
-  if(plan && plan.filler && plan.filler!=='none' && !plan.fillerAuto){
+  if(plan && plan.filler && plan.filler!=='none' && (!plan.fillerAuto || shape==='I')){
   const fwPx=(+plan.fillerW||18)*scale;
   const fTop=doorTop, fH=(y0+r.H*scale)-doorTop;   // تا پایین کمد
   if(plan.filler==='left'){
@@ -3542,12 +3549,31 @@ function draw2d(r){
   else { s+=box(dxStart+dUwPx-covPx,covPx); dUwPx-=covPx; }
   }
   }
-  const nDoors = plan && plan.doorCount!==undefined ? plan.doorCount : doorsPer;
-  if(nDoors>0 && dUwPx>4){
+  /* با بدنه وسط، هر خانه درهای خودش را دارد */
+  const midU = plan ? (+plan.midPanel||0) : 0;
+  const groups=[];
+  if(midU>0){
+  const cws=cellWidths(plan, wMm-2*(r.bodyTh||T), midU, wMm);
+  const tot=cws.reduce((x,y)=>x+y,0)||1;
+  let off=0;
+  cws.forEach((cw,c)=>{
+  const cd=(plan.cellDoor&&plan.cellDoor[c])||{};
+  const nd=(cd.n!==undefined)?cd.n:1;
+  const wpx=dUwPx*cw/tot;
+  groups.push({x:dxStart+off, w:wpx, n:nd, design:(cd.door||plan.door||'plain')});
+  off+=wpx;
+  });
+  } else {
+  const nD = plan && plan.doorCount!==undefined ? plan.doorCount : doorsPer;
+  groups.push({x:dxStart, w:dUwPx, n:nD, design:design});
+  }
+  groups.forEach(G=>{
+  const nDoors=G.n, design=G.design;
+  if(!(nDoors>0 && G.w>4)) return;
   const gap=3;
-  const dW=(dUwPx-gap*(nDoors+1))/nDoors;
+  const dW=(G.w-gap*(nDoors+1))/nDoors;
   for(let d=0;d<nDoors;d++){
-  const dx=dxStart+gap+d*(dW+gap);
+  const dx=G.x+gap+d*(dW+gap);
   let fill='url(#wDoor)';
   if(design==='mirror') fill='url(#wMirror)';
   else if(design==='glass') fill='url(#wGlass)';
@@ -3563,7 +3589,7 @@ function draw2d(r){
   const hx = d<nDoors/2 ? dx+dW-5 : dx+3;
   s+=`<rect x="${hx}" y="${doorTop+doorH/2-16}" width="3" height="32" rx="1.5" fill="#8a8377"/>`;
   }
-  }
+  });
   if(pattyPx>0 && drawPattyPerUnit){
   const bodyPx=(r.bodyTh||T)*scale;
   s+=`<rect x="${dxStart+bodyPx}" y="${y0+r.H*scale-pattyPx}" width="${dUwPx-2*bodyPx}" height="${pattyPx}" fill="#c9bfa9" stroke="#1a1815" stroke-width="1"/>`;
