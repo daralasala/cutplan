@@ -1131,7 +1131,9 @@ function applyAutoFillers(){
   const layout=unitLayout(), auto=autoFillers(layout), fw=autoFillerW();
   unitPlans.forEach((u,i)=>{
   if(u.fillerAuto===false) return;          // دستی عوض شده، دست نزن
-  u.filler=auto[i]||'none'; u.fillerW=fw; u.fillerAuto=true;
+  const a=auto[i]||'none';
+  u.filler=a; u.fillerAuto=true;
+  if(a!=='none') u.fillerW=fw;              // در کمد صاف عرض دست‌نخورده می‌ماند
   });
 }
 /* عرض هر خانه‌ی داخل یک یونیت — plan.cellW عددهای دستی، خالی یعنی خودکار */
@@ -2959,14 +2961,16 @@ function draw3d(r, openMode){
   fill="url(#shelfTop)"/>`;
   const cells=(plan&&(plan.cells||[plan.segs]))||[[{type:'shelf',count:3}]];
   const mid=plan?(+plan.midPanel||0):0;
-  const cellW=mid>0?(inW-mid*Tpx)/(mid+1):inW;
+  const cwMm3=mid>0?cellWidths(plan, inW/scale, mid):[inW/scale];
+  let cX=inX;
   for(let c=0;c<=mid;c++){
-  const cX=inX+c*(cellW+Tpx);
+  const cellW=cwMm3[c]*scale;
   if(c<mid){
   s+=`<polygon points="${cX+cellW},${doorTop} ${cX+cellW+dx},${doorTop-dy} ${cX+cellW+dx},${doorTop+doorH-dy} ${cX+cellW},${doorTop+doorH}"
   fill="#a8916d" stroke="#8a7557" stroke-width=".5"/>`;
   }
   s+=draw3dCell(cells[c]||cells[0]||[], cX, cellW, doorTop, doorTop+doorH, r.usableIn||(doorH/scale), scale, dx, dy);
+  cX+=cellW+Tpx;
   }
   cx+=uw;
   });
@@ -3119,11 +3123,14 @@ function drawInside(r){
   const mid=+plan.midPanel||0;
   const cells = plan.cells || [plan.segs||[]];
   if(mid>0){
-  const cellW=(inW-mid*T*scale)/(mid+1);
+  /* عرض خانه‌ها از همان عددهایی که در طراح زده شده */
+  const cwMm=cellWidths(plan, inW/scale, mid);
+  let cx2=inX;
   for(let c=0;c<=mid;c++){
-  const cx2=inX+c*(cellW+T*scale);
+  const cellW=cwMm[c]*scale;
   drawUnitContent(cells[c]||cells[0]||[], cx2, cellW, zoneTop, zoneBot, r.usableIn||zoneH/scale, scale, (str)=>{s+=str;}, r.dwTh);
   if(c<mid) s+=`<rect x="${cx2+cellW}" y="${zoneTop}" width="${T*scale}" height="${zoneH}" fill="#e5ddcb" stroke="#8a8377" stroke-width=".5"/>`;
+  cx2+=cellW+T*scale;
   }
   } else {
   drawUnitContent(cells[0]||[], inX, inW, zoneTop, zoneBot, r.usableIn||zoneH/scale, scale, (str)=>{s+=str;}, r.dwTh);
