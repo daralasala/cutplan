@@ -1250,6 +1250,21 @@ function renderDesigner(){
   html+=`<button data-segdel="${i}-${c}-${j}" style="border:none;background:none;color:#c2703d;cursor:pointer;font-size:16px;padding:0 4px">×</button></div>`;
   });
   html+=`<button data-segadd="${i}-${c}" style="margin-top:4px;margin-bottom:6px;border:1px dashed var(--accent);background:none;color:var(--accent);border-radius:7px;padding:5px 10px;cursor:pointer;font-family:inherit;font-size:12px">+ ${t('add_seg')}</button>`;
+  if(mid>0){
+  /* هر خانه درب خودش را دارد */
+  const cd=(u.cellDoor&&u.cellDoor[c])||{};
+  const cdn=(cd.n!==undefined)?cd.n:1, cdt=cd.door||u.door||'plain';
+  html+=`<div style="display:flex;gap:6px;margin:2px 0 8px">
+  <select data-ucd="${i}-${c}" style="flex:1;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-family:inherit;font-size:12.5px">
+  <option value="plain" ${cdt==='plain'?'selected':''}>${t('door_plain')}</option>
+  <option value="glass" ${cdt==='glass'?'selected':''}>${t('door_glass')}</option>
+  <option value="frame" ${cdt==='frame'?'selected':''}>${t('door_frame')}</option>
+  <option value="mirror" ${cdt==='mirror'?'selected':''}>${t('door_mirror')}</option>
+  </select>
+  <input type="number" data-ucdn="${i}-${c}" value="${cdn}" min="0" max="4" title="${t('doors')}"
+  style="width:56px;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-family:inherit;font-size:12.5px;text-align:center${cdn===0?';opacity:.45':''}">
+  </div>`;
+  }
   });
   html+=`<div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)">
   <div style="font-size:11px;color:var(--muted);margin-bottom:4px">${t('side_filler')}:</div>
@@ -1291,6 +1306,11 @@ function renderDesigner(){
   u.cellW=u.cellW||[]; u.cellW[ci]=Math.max(0,+e.target.value||0);
   renderDesigner();
   });
+  const cellDoorOf=(ui,ci)=>{const u=unitPlans[ui];u.cellDoor=u.cellDoor||[];u.cellDoor[ci]=u.cellDoor[ci]||{};return u.cellDoor[ci];};
+  panel.querySelectorAll('[data-ucd]').forEach(el=>el.onchange=e=>{
+  const [ui,ci]=e.target.dataset.ucd.split('-').map(Number); cellDoorOf(ui,ci).door=e.target.value; });
+  panel.querySelectorAll('[data-ucdn]').forEach(el=>el.onchange=e=>{
+  const [ui,ci]=e.target.dataset.ucdn.split('-').map(Number); cellDoorOf(ui,ci).n=Math.max(0,+e.target.value||0); renderDesigner(); });
   panel.querySelectorAll('[data-ud]').forEach(el=>el.onchange=e=>{unitPlans[+e.target.dataset.ud].door=e.target.value;});
   panel.querySelectorAll('[data-udc]').forEach(el=>el.onchange=e=>{unitPlans[+e.target.dataset.udc].doorCount=+e.target.value;renderDesigner();});
   panel.querySelectorAll('[data-uhd]').forEach(el=>el.onchange=e=>{
@@ -2511,14 +2531,28 @@ function calcWardrobe(o){
   if(plan.filler && plan.filler!=='none' && !plan.fillerAuto){
   P('p_sidefiller', bodyH, +plan.fillerW||18, plan.filler==='both'?2:1, 'v', 'mdf');
   }
+  const dH2x=H-effCornice-pattyH-doorBottomCut-5;
+  const matOf=v=> v==='mirror'?'mirror':v==='glass'?'glass':'door';
+  const hasCellDoors = mid>0 && Array.isArray(plan.cellDoor) && plan.cellDoor.some(x=>x&&x.n!==undefined);
+  if(hasCellDoors){
+  /* هر خانه درب خودش: روکار سهم جلوی همان خانه را می‌پوشاند */
+  cellWs.forEach((cw,c)=>{
+  const cd=plan.cellDoor[c]||{};
+  const nd=(cd.n!==undefined)?cd.n:1;
+  if(nd<=0) return;
+  const left  = (c===0) ? BT : T/2;
+  const right = (c===mid) ? BT : T/2;
+  const share = doorInset ? cw : (cw + left + right);
+  P('p_door', dH2x, Math.max(0, Math.round(share/nd - 4)), nd, 'v', matOf(cd.door||plan.door));
+  });
+  } else {
   const perDoors=(plan.doorCount!==undefined?plan.doorCount:2);
   if(perDoors>0){
   const dW = isEndU
   ? Math.max(0, w - gU.hide - gU.out)/perDoors - 4
   : (doorInset?iw:w)/perDoors-4;
-  const doorMat = plan.door==='mirror'?'mirror':plan.door==='glass'?'glass':'door';
-  const dH2=H-effCornice-pattyH-doorBottomCut-5;
-  P('p_door', dH2, Math.max(0, Math.round(dW)), perDoors, 'v', doorMat);
+  P('p_door', dH2x, Math.max(0, Math.round(dW)), perDoors, 'v', matOf(plan.door));
+  }
   }
   });
   if(effCornice>0){
