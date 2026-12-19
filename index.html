@@ -2507,6 +2507,9 @@ function calcWardrobe(o){
   const pattySplit = (o.pattySplit!==undefined?o.pattySplit:document.querySelector('#pattySplitSeg button.on').dataset.ps);
   const doorInset = (o.doorInset!==undefined?o.doorInset:document.querySelector('#doorMountSeg button.on').dataset.dm2==='inset');
   const sheetLen = (o.sheetLen!==undefined?o.sheetLen:+document.getElementById('sheet').value.split('x')[0]);
+  /* بدون اسکارتینگ پایین: کف زیر بدنه‌ها می‌نشیند (مثل سقف) و ۱۸ از ارتفاع بدنه کم می‌شود */
+  const floorFull = (pattyH<=0);
+  const bodyNoPatty = Math.max(0, bodyH - (floorFull?T:0));
   /* پایینِ در: اگر ۱۸ کف پنهان باشد در روی تخته‌ی کف می‌نشیند، وگرنه ۱۸ را می‌پوشاند */
   const doorBottomCut = (shape!=='I' && cornerOwner()==='front')
   ? (floorHidden ? T : 0)
@@ -2524,9 +2527,9 @@ function calcWardrobe(o){
   const isEndU=endIdxU.includes(idx);
   const w=+plan.width||uw;
   const iw=w-2*BT;
-  P('p_body', bodyH, depthBody, 2, 'v', bodyMat);
+  P('p_body', bodyNoPatty, depthBody, 2, 'v', bodyMat);
   P('p_ceil', w, depthBody, 1, 'h', 'mdf');
-  P('p_floor', iw, floorDepth, 1, 'h', 'mdf');
+  P('p_floor', floorFull?w:iw, floorDepth, 1, 'h', 'mdf');
   addBackFiber(P, bodyH-BACK_INSET, w-BACK_INSET, 1);
   const mid=+plan.midPanel||0;
   /* بدنه‌ی وسط: ارتفاع بدنه − پاتی پایین (که کف را هم دارد) − ۱۸ سقف */
@@ -2617,9 +2620,9 @@ function calcWardrobe(o){
   const isEnd=endIdxS.includes(ui);
   const w=u.width, iw=w-2*BT;
   innerWidths.push(iw);
-  P('p_body', bodyH, depthBody, 2, 'v', bodyMat);
+  P('p_body', bodyNoPatty, depthBody, 2, 'v', bodyMat);
   P('p_ceil', w, depthBody, 1, 'h', 'mdf');
-  P('p_floor', iw, floorDepth, 1, 'h', 'mdf');
+  P('p_floor', floorFull?w:iw, floorDepth, 1, 'h', 'mdf');
   /* سرِ دیوار روبه‌رو: پاتی ۱۵۰ داخل است، پس عمق رف ۱۸ کم می‌شود */
   if(shelves>0) P('p_shelf', iw - SHELF_CLEAR, frontIdxS.includes(ui)?(shelfDepth-T):shelfDepth, shelves, 'h', 'mdf');
   addBackFiber(P, bodyH - BACK_INSET, w - BACK_INSET, 1);
