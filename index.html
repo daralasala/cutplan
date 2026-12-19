@@ -1143,15 +1143,25 @@ function applyAutoFillers(){
   if(a!=='none') u.fillerW=fw;              // در کمد صاف عرض دست‌نخورده می‌ماند
   });
 }
-/* عرض هر خانه‌ی داخل یک یونیت — plan.cellW عددهای دستی، خالی یعنی خودکار */
-function cellWidths(plan, iw, mid, gross){
-  const n=mid+1, inner=(gross!==undefined?gross:(iw-mid*T));
+/* عرض خانه‌ها — عددی که کاربر می‌زند «بیرون تا بیرون» است و کل عرض یونیت را تقسیم می‌کند */
+function cellGross(plan, w, mid){
+  const n=mid+1;
   const man=(plan&&plan.cellW)||[];
   const val=i=>{ const v=+man[i]; return (v>0)?v:0; };
-  const fixed=Array.from({length:n},(_,i)=>val(i)).reduce((a,b)=>a+b,0);
-  const autos=Array.from({length:n},(_,i)=>val(i)).filter(v=>!v).length;
-  const each=autos>0?Math.round((inner-fixed)/autos):0;
-  return Array.from({length:n},(_,i)=> val(i) || Math.max(0,each));
+  const arr=Array.from({length:n},(_,i)=>val(i));
+  const fixed=arr.reduce((a,b)=>a+b,0);
+  const autos=arr.filter(v=>!v).length;
+  const each=autos>0?Math.round((w-fixed)/autos):0;
+  return arr.map(v=> v || Math.max(0,each));
+}
+/* عرض خالص داخل هر خانه: بدنه‌ی کناری و بدنه‌ی وسط از آن کم می‌شود */
+function cellWidths(plan, w, mid, bt){
+  const BT=bt||T;
+  return cellGross(plan, w, mid).map((g,c)=>{
+  const left  = (c===0) ? BT : 0;        // بدنه‌ی کناری چپ
+  const right = (c===mid) ? BT : T;      // بدنه‌ی کناری راست یا بدنه‌ی وسط
+  return Math.max(0, g - left - right);
+  });
 }
 function ensureUnitPlans(){
   const layout=unitLayout();
@@ -2535,7 +2545,7 @@ function calcWardrobe(o){
   /* بدنه‌ی وسط: ارتفاع بدنه − پاتی پایین (که کف را هم دارد) − ۱۸ سقف */
   if(mid>0) P('p_midpanel', Math.max(0, bodyH - pattyH - T), depthBody, mid, 'v', 'mdf');
   /* عرض خانه‌ها: هر خانه می‌تواند عدد خودش را داشته باشد، خالی = بقیه را بین خودشان تقسیم کن */
-  const cellWs = cellWidths(plan, iw, mid, w);   // باقی‌مانده از عرض کامل یونیت
+  const cellWs = cellWidths(plan, w, mid, BT);   // عرض خالص هر خانه از عدد بیرون‌تابیرون
   const cells = plan.cells || [plan.segs||[]];
   const planDoors=(plan.doorCount!==undefined?plan.doorCount:2);
   for(let c=0;c<=mid;c++) layoutSegs(cells[c]||cells[0]||[], cellWs[c], usableIn, frontIdxU.includes(idx)?(depthBody-T):depthBody, P, planDoors>0, boxTopMat, dwTh, dwMat);
@@ -2551,8 +2561,8 @@ function calcWardrobe(o){
   const cd=(plan.cellDoor&&plan.cellDoor[c])||{};
   const nd=(cd.n!==undefined)?cd.n:1;
   if(nd<=0) return;
-  const sumCW = cellWs.reduce((x,y)=>x+y,0)||1;
-  const share = doorInset ? cw : (w * cw / sumCW);
+  const gr = cellGross(plan, w, mid);
+  const share = doorInset ? cw : gr[c];
   P('p_door', dH2x, Math.max(0, Math.round(share/nd - 4)), nd, 'v', matOf(cd.door||plan.door));
   });
   } else {
@@ -3005,7 +3015,7 @@ function draw3d(r, openMode){
   fill="url(#shelfTop)"/>`;
   const cells=(plan&&(plan.cells||[plan.segs]))||[[{type:'shelf',count:3}]];
   const mid=plan?(+plan.midPanel||0):0;
-  const cwMm3=mid>0?cellWidths(plan, inW/scale, mid):[inW/scale];
+  const cwMm3=mid>0?cellWidths(plan, uw, mid, (r.bodyTh||T)):[inW/scale];
   let cX=inX;
   for(let c=0;c<=mid;c++){
   const cellW=cwMm3[c]*scale;
@@ -3168,7 +3178,7 @@ function drawInside(r){
   const cells = plan.cells || [plan.segs||[]];
   if(mid>0){
   /* عرض خانه‌ها از همان عددهایی که در طراح زده شده */
-  const cwMm=cellWidths(plan, inW/scale, mid);
+  const cwMm=cellWidths(plan, bw/scale, mid, (r.bodyTh||T));
   let cx2=inX;
   for(let c=0;c<=mid;c++){
   const cellW=cwMm[c]*scale;
@@ -3556,7 +3566,7 @@ function draw2d(r){
   const midU = plan ? (+plan.midPanel||0) : 0;
   const groups=[];
   if(midU>0){
-  const cws=cellWidths(plan, wMm-2*(r.bodyTh||T), midU, wMm);
+  const cws=cellGross(plan, wMm, midU);
   const tot=cws.reduce((x,y)=>x+y,0)||1;
   let off=0;
   cws.forEach((cw,c)=>{
